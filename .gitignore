@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+x64/
+x86/
+Debug/
+Release/
+Build/
+
+# Visual Studio & C++ generated files
+.vs/
+*.user
+*.userosscache
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.dll
+*.exe
+*.lib
+*.exp
+*.tlog
+*.lastbuildstate
