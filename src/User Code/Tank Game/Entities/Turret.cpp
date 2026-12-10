@@ -14,6 +14,8 @@
 #include "Colors.h"
 #include "MathTools.h"
 
+#include "UpdateComponent.h"
+
 const float Turret::MAX_HEALTH = 20.0f;
 
 #pragma region De/Initialization
@@ -27,6 +29,9 @@ Turret::Turret()
 	initializeTurretParts();
 	Model* pColliderModel = ModelManager::GetModel("TurretHead");
 	setColliderModel(pColliderModel, VolumeType::BSPHERE);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
 }
 
 void Turret::initializeTurretParts()
@@ -117,7 +122,7 @@ void Turret::alarm1()
 // ---> Scene Entry and Exit
 void Turret::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	submitDrawRegistration();
 
 	setCollidableGroup<Turret>();
@@ -128,7 +133,7 @@ void Turret::sceneEntry()
 
 void Turret::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	submitDrawDeregistration();
 
 	if (isRegisteredForAlarm(AlarmID::ALARM_1))

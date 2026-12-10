@@ -1,7 +1,7 @@
 #include "UpdateDeregistrationCommand.h"
 #include "UpdatableAttorney.h"
 
-UpdateDeregistrationCommand::UpdateDeregistrationCommand(Updatable* pUpdatable)
+UpdateDeregistrationCommand::UpdateDeregistrationCommand(UpdateComponent* pUpdatable)
 	: _pUpdatable(pUpdatable)
 {
 	assert(_pUpdatable != nullptr);

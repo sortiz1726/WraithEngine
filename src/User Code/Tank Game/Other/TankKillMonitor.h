@@ -34,7 +34,6 @@ public:
 	void setDrawText(bool);
 
 private:
-	virtual void update() override;
 	virtual void draw2D() override;
 	virtual void alarm0() override;
 

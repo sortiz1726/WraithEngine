@@ -1,12 +1,16 @@
 #include "SpaceFrigate.h"
 
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
 
+// include Tools header files
 #include "TimeManager.h"
-
 #include "Visualizer.h"
+
+// include Component header files
+#include "UpdateComponent.h"
 
 SpaceFrigate::SpaceFrigate()
 	: _pGraphicsObject_SpaceFrigate(nullptr),
@@ -56,7 +60,10 @@ SpaceFrigate::SpaceFrigate()
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
 	submitDrawRegistration();
 
 	//printCurrentTime();
@@ -264,13 +271,13 @@ void SpaceFrigate::toggleUpdate()
 	if (_canUpdate)
 	{
 		Trace::out("SpaceFrigate: (%s) Deregister Update\n", _name.c_str());
-		submitUpdateDeregistration();
+		_pUpdateComponent->submitDeregistration();
 		_canUpdate = false;
 	}
 	else
 	{
 		Trace::out("SpaceFrigate: (%s) Register Update\n", _name.c_str());
-		submitUpdateRegistration();
+		_pUpdateComponent->submitRegistration();
 		_canUpdate = true;
 	}
 }

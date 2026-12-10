@@ -57,7 +57,7 @@ public:
 	void collision(Bullet*);
 
 private:
-	virtual void update() override;
+	void update();
 	virtual void draw() override;
 	virtual void alarm1() override;
 
@@ -74,6 +74,9 @@ private:
 
 private:
 	static const float MAX_HEALTH;
+
+	UpdateComponent* _pUpdateComponent;
+
 	Tank* _pTarget;
 	float _health;
 	int _bulletCount;

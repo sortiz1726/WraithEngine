@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 
+#include "UpdateComponent.h"
+
 const TankControlType TankControllerAICharger::CONTROL_TYPE = TankControlType::AI_CHARGER_CONTROL;
 
 void TankControllerAICharger::initialize()
@@ -17,6 +19,9 @@ void TankControllerAICharger::initialize()
 	_pTank->setHealth(40.0f);
 	setFireDelay(2.0f);
 	submitSceneEntry();
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
 }
 
 void TankControllerAICharger::deinitialize()
@@ -102,13 +107,13 @@ Vect TankControllerAICharger::computeAimPosition(const Vect& targetPosition, con
 
 void TankControllerAICharger::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	resetFireBulletAlarm();
 }
 
 void TankControllerAICharger::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	cancelFireBulletAlarm();
 
 	_pTank = nullptr;

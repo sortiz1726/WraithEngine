@@ -1,7 +1,7 @@
 #ifndef _UpdatableAttorney
 #define _UpdatableAttorney
 
-#include "Updatable.h"
+#include "UpdateComponent.h"
 
 /**********************************************************************************************//**
  * <summary> A UpdatableAttorney giving access to certain Updatable functions
@@ -38,7 +38,7 @@ public:
 		 *
 		 * <param name="pUpdatable"> an Updatable pointer.</param>
 		 **************************************************************************************************/
-		static void Update(Updatable* pUpdatable) { pUpdatable->update(); }
+		static void Update(UpdateComponent* pUpdatable) { pUpdatable->update(); }
 	};
 
 	/**********************************************************************************************//**
@@ -58,7 +58,7 @@ public:
 		*
 		* <param name="pUpdatable"> an Updatable pointer.</param>
 		**************************************************************************************************/
-		static void RegisterToScene(Updatable* pUpdatable) { pUpdatable->registerToScene(); }
+		static void RegisterToScene(UpdateComponent* pUpdatable) { pUpdatable->registerToScene(); }
 
 		/**********************************************************************************************//**
 		* <summary> Registration access for connecting to the scene. </summary>
@@ -67,7 +67,7 @@ public:
 		*
 		* <param name="pUpdatable"> an Updatable pointer.</param>
 		**************************************************************************************************/
-		static void DeregisterFromScene(Updatable* pUpdatable) { pUpdatable->deregisterFromScene(); }
+		static void DeregisterFromScene(UpdateComponent* pUpdatable) { pUpdatable->deregisterFromScene(); }
 	};
 
 
@@ -88,7 +88,7 @@ public:
 		 * <param name="pUpdatable"> an Updatable pointer.</param>
 		 * <param name="deleteReference"> The delete reference.</param>
 		 **************************************************************************************************/
-		static void SetDeleteReference(Updatable* pUpdatable, const UpdatableManager::StorageListReference& deleteReference)
+		static void SetDeleteReference(UpdateComponent* pUpdatable, const UpdatableManager::StorageListReference& deleteReference)
 		{
 			pUpdatable->setDeleteReference(deleteReference);
 		}
@@ -102,7 +102,7 @@ public:
 		 *
 		 * <returns> The delete reference.</returns>
 		 **************************************************************************************************/
-		static UpdatableManager::StorageListReference GetDeleteReference(Updatable* pUpdatable)
+		static UpdatableManager::StorageListReference GetDeleteReference(UpdateComponent* pUpdatable)
 		{
 			return pUpdatable->getDeleteReference();
 		}

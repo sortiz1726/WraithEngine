@@ -19,7 +19,7 @@ public:
 	~TesterObject();
 
 private:
-	virtual void update() override;
+	void update();
 	virtual void draw() override;
 	virtual void draw2D() override;
 	virtual void keyPressed(AZUL_KEY) override;
@@ -32,6 +32,8 @@ private:
 	void drawSprites();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+
 	std::vector<GraphicsObject*> _graphicsObjects;
 	std::vector<Sprite*> _sprites;
 

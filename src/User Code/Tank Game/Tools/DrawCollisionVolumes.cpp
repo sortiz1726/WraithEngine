@@ -1,10 +1,13 @@
 #include "DrawCollisionVolumes.h"
 #include "Visualizer.h"
 
+#include "UpdateComponent.h"
 
 DrawCollisionVolumes::DrawCollisionVolumes()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+	_pUpdateComponent->submitRegistration();
 }
 
 void DrawCollisionVolumes::addCollisionVolume(const CollisionVolumeOBB& collisionVolume)

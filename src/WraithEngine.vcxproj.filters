@@ -451,6 +451,12 @@
     <Filter Include="Application\Wraith Engine\Managers\Octree Model Manager\Attorney">
       <UniqueIdentifier>{5a9ad581-a6fc-4b91-ba30-9887f60ce553}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component">
+      <UniqueIdentifier>{c779d434-b841-405c-a63e-fce08a873c1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Attorney">
+      <UniqueIdentifier>{8099ae99-64c9-4422-98ee-fa5f13536b6b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\dist\GLFW\include\GL\glfw.h">
@@ -659,9 +665,6 @@
     </ClInclude>
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Inputable.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Updatable.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Updatable</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable</Filter>
@@ -1248,6 +1251,15 @@
     <ClInclude Include="Wraith Engine\src\OctreeModelManagerAttorney.h">
       <Filter>Application\Wraith Engine\Managers\Octree Model Manager\Attorney</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\GameComponent.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\UpdateComponent.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\GameComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Attorney</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1344,9 +1356,6 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\TimeManager.cpp">
       <Filter>Application\Wraith Engine\Tools\Time Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\Updatable.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Updatable</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\UpdatableManager.cpp">
       <Filter>Application\Wraith Engine\Managers\Game Object\Update</Filter>
@@ -1848,6 +1857,12 @@
     </ClCompile>
     <ClCompile Include="User Code\Tank Game\Entities\FlatArch.cpp">
       <Filter>Application\User Code\Tank Game\Entities\Environment</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\GameComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\UpdateComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

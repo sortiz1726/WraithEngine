@@ -3,7 +3,7 @@
 
 #include "SceneRegistrationCommand.h"
 
-class Updatable;
+class UpdateComponent;
 
 /**********************************************************************************************//**
  * <summary> A update deregistration command.</summary>
@@ -29,7 +29,7 @@ public:
 	*
 	* <param name="pUpdatable"> an Updatable pointer.</param>
 	**************************************************************************************************/
-	UpdateDeregistrationCommand(Updatable* pUpdatable);
+	UpdateDeregistrationCommand(UpdateComponent* pUpdatable);
 
 	// Inherited via SceneRegistrationCommand
 	
@@ -41,7 +41,7 @@ public:
 	virtual void execute() override;
 
 private:
-	Updatable* _pUpdatable;
+	UpdateComponent* _pUpdatable;
 };
 #endif // !_UpdateDeregistrationCommand
 

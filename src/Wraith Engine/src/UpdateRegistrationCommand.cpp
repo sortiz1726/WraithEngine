@@ -1,7 +1,7 @@
 #include "UpdateRegistrationCommand.h"
 #include "UpdatableAttorney.h"
 
-UpdateRegistrationCommand::UpdateRegistrationCommand(Updatable* pUpdatable)
+UpdateRegistrationCommand::UpdateRegistrationCommand(UpdateComponent* pUpdatable)
 	: _pUpdatable(pUpdatable)
 {
 	assert(_pUpdatable != nullptr);

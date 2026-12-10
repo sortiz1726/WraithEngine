@@ -99,12 +99,12 @@ void Scene::submitCommand(SceneRegistrationCommand* pCommand)
 //-----------------------------------------------------------------------------------------------------------------------------
 
 // ---> Updatable
-void Scene::registerEntity(Updatable* pUpdatable)
+void Scene::registerEntity(UpdateComponent* pUpdatable)
 {
 	_updatableManager.registerEntity(pUpdatable);
 }
 
-void Scene::deregisterEntity(Updatable* pUpdatable)
+void Scene::deregisterEntity(UpdateComponent* pUpdatable)
 {
 	_updatableManager.deregisterEntity(pUpdatable);
 }

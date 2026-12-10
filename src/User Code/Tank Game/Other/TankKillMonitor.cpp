@@ -25,7 +25,6 @@ TankKillMonitor::TankKillMonitor()
 
 	_recycleTankStategy.setTankKillMonitor(this);
 
-	submitUpdateRegistration();
 	submitDraw2DRegistration();
 	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
 }
@@ -41,10 +40,6 @@ TankKillMonitor::~TankKillMonitor()
 }
 
 #pragma region GameObject Properties
-
-void TankKillMonitor::update()
-{
-}
 
 void TankKillMonitor::draw2D()
 {

@@ -9,6 +9,7 @@
 #include "Bullet.h"
 #include "vmath.h"
 #include "ScreenLog.h"
+#include "UpdateComponent.h"
 
 Bullet* pSOMEBULLET = nullptr;
 
@@ -26,7 +27,10 @@ Bomber::Bomber()
 	Matrix world = Matrix(IDENTITY);
 	_pTargetGraphicsObject->SetWorld(world);
 
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
 	submitDrawRegistration();
 	submitAlarmRegistration(_timer, AlarmID::ALARM_0);
 }

@@ -14,14 +14,16 @@ public:
 	DrawCollisionVolumes(DrawCollisionVolumes&&) = default;
 	DrawCollisionVolumes& operator=(DrawCollisionVolumes&&) = default;
 	// Is it a base class? Should it be virtual?
-	~DrawCollisionVolumes() = default;
+	virtual ~DrawCollisionVolumes() = default;
 
 	void addCollisionVolume(const CollisionVolumeOBB&);
 
 private:
-	virtual void update() override;
+	void update();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+
 	std::vector<CollisionVolumeOBB> _collisionVolumes;
 };
 #endif // !_DrawCollisionVolumes

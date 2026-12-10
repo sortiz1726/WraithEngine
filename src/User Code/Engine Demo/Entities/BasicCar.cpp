@@ -9,6 +9,9 @@
 #include "SceneManager.h"
 #include "Scene.h"
 
+// include Component header files
+#include "UpdateComponent.h"
+
 BasicCar::BasicCar()
 {
 	// Get Resources from Managers using user defined keys.
@@ -30,7 +33,10 @@ BasicCar::BasicCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations for update and draw
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
 	submitDrawRegistration();
 }
 

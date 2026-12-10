@@ -7,6 +7,8 @@
 #include <cmath>
 #include <string>
 
+#include "UpdateComponent.h"
+
 AlarmController::AlarmController()
 	: _pTimerSprite(nullptr),
 	_pMessage(nullptr)
@@ -22,7 +24,10 @@ AlarmController::AlarmController()
 
 	setTriggerTime(0.0f);
 
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+	_pUpdateComponent->submitRegistration();
+
 	submitDraw2DRegistration();
 }
 

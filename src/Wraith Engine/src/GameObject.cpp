@@ -14,6 +14,11 @@ GameObject::~GameObject()
 {
 	delete _pGameObjectEntryCommand;
 	delete _pGameObjectExitCommand;
+
+	for (GameComponent* gameComponent : _gameComponents)
+	{
+		delete gameComponent;
+	}
 }
 
 void GameObject::submitSceneEntry()

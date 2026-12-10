@@ -5,11 +5,15 @@
 #include "Wraith.h"
 #include "MissionFailed.h"
 
+#include "UpdateComponent.h"
+
 GameController::GameController()
 	: _pTarget(nullptr),
 	_pCurrentScene(nullptr), _pNextScene(new SceneSwitcher())
 {
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
 }
 
 GameController::~GameController()

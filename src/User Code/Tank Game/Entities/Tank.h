@@ -102,7 +102,7 @@ public:
 	virtual void terrainCollision() override;
 
 private:
-	virtual void update() override;
+	void update();
 	virtual void draw() override;
 	virtual void alarm1() override;
 
@@ -122,6 +122,8 @@ private:
 	static const float MAX_HEALTH;
 	static const float MAX_SPEED;
 	static const int MAX_BULLET_COUNT;
+
+	UpdateComponent* _pUpdateComponent;
 
 	TankController* _pController;
 	Tank* _pTarget;

@@ -17,6 +17,8 @@
 #include "Visualizer.h"
 #include "Colors.h"
 
+#include "UpdateComponent.h"
+
 Matrix gworld;
 
 #pragma region De/Initialization
@@ -39,7 +41,10 @@ TesterObject::TesterObject()
 	Collidable::setColliderModel(pModel, VolumeHierarchyType::OCTREE, 1);
 	Collidable::updateCollisionData(gworld);
 
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+	_pUpdateComponent->submitRegistration();
+
 	submitDrawRegistration();
 	submitDraw2DRegistration();
 	submitKeyRegistration(AZUL_KEY::KEY_0, InputEvent::KEY_PRESS);

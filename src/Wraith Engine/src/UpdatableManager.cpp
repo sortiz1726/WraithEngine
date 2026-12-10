@@ -1,5 +1,5 @@
 #include "UpdatableManager.h"
-#include "Updatable.h"
+#include "UpdateComponent.h"
 #include "UpdatableAttorney.h"
 
 UpdatableManager::~UpdatableManager()
@@ -7,14 +7,14 @@ UpdatableManager::~UpdatableManager()
 	_registeredEntities.clear();
 }
 
-void UpdatableManager::registerEntity(Updatable* pUpdatable)
+void UpdatableManager::registerEntity(UpdateComponent* pUpdatable)
 {
 	assert(pUpdatable != nullptr);
 	StorageListReference deleteReference = _registeredEntities.insert(_registeredEntities.end(), pUpdatable);
 	UpdatableAttorney::FieldAccess::SetDeleteReference(pUpdatable, deleteReference);
 }
 
-void UpdatableManager::deregisterEntity(Updatable* pUpdatable)
+void UpdatableManager::deregisterEntity(UpdateComponent* pUpdatable)
 {
 	assert(pUpdatable != nullptr);
 	StorageListReference deleteReference = UpdatableAttorney::FieldAccess::GetDeleteReference(pUpdatable);
@@ -23,7 +23,7 @@ void UpdatableManager::deregisterEntity(Updatable* pUpdatable)
 
 void UpdatableManager::processEntities()
 {
-	for (Updatable* pUpdatable : _registeredEntities)
+	for (UpdateComponent* pUpdatable : _registeredEntities)
 	{
 		UpdatableAttorney::UpdateAccess::Update(pUpdatable);
 	}

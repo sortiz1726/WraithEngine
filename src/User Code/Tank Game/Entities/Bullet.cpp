@@ -13,6 +13,8 @@
 #include "Visualizer.h"
 #include "Colors.h"
 
+#include "UpdateComponent.h"
+
 const float Bullet::MAX_LIFESPAN = 10.0f;
 const float Bullet::ADJUSTED_SCALE = 5.0f;
 
@@ -31,6 +33,9 @@ Bullet::Bullet()
 	_pBulletGraphicsObject = new GraphicsObject_TextureLight(pBulletModel, pBulletShader, pBulletTexture, lightColor, lightPosition);
 
 	setColliderModel(_pBulletGraphicsObject->getModel(), VolumeType::OBB);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
 }
 
 Bullet::~Bullet()
@@ -193,7 +198,7 @@ void Bullet::terrainCollision()
 // Scene Entry and Exit
 void Bullet::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	submitDrawDeregistration();
 
 	if (isRegisteredForAlarm(AlarmID::ALARM_0))
@@ -210,7 +215,7 @@ void Bullet::sceneExit()
 
 void Bullet::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	submitDrawRegistration();
 	submitAlarmRegistration(Bullet::MAX_LIFESPAN, AlarmID::ALARM_0);
 

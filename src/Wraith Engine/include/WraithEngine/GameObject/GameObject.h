@@ -2,7 +2,8 @@
 #define _GameObject
 
 #include "AzulCore.h"
-#include "Updatable.h"
+#include "GameComponent.h"
+#include "GameComponentAttorney.h"
 #include "Drawable.h"
 #include "Alarmable.h"
 #include "Inputable.h"
@@ -11,6 +12,8 @@
 
 class GameObjectEntryCommand;
 class GameObjectExitCommand;
+
+class UpdateComponent;
 
 /**********************************************************************************************//**
  * <summary> A game object.
@@ -25,7 +28,7 @@ class GameObjectExitCommand;
  * <remarks> remarks>
  **************************************************************************************************/
 
-class GameObject : public Updatable, public Drawable, public Alarmable, public Inputable, public Collidable
+class GameObject : public Drawable, public Alarmable, public Inputable, public Collidable
 {
 	friend class GameObjectAttorney;
 public:
@@ -49,6 +52,21 @@ public:
 	 * <remarks> Deinitializes its GameObjectEntryCommand and GameObjectExitCommand. </remarks>
 	 **************************************************************************************************/
 	virtual ~GameObject();
+
+	/**********************************************************************************************//**
+	 * <summary> Add new component to GameObject.</summary>
+	 * \ingroup GAMEOBJECT_INTERNALS
+	 * 
+	 * <remarks> Any GameObjects must be created by calling this function and should not manually be deleted. </remarks>
+	 **************************************************************************************************/
+	template<typename T, typename... Args>
+	T* AddNewComponent(Args&&... args)
+	{
+		T* component = new T(std::forward<Args>(args)...);
+		GameComponentAttorney::PropertyAccess::SetGameObject(component, this);
+		_gameComponents.push_back(component);
+		return component;
+	}
 
 	/**********************************************************************************************//**
 	 * <summary> Submit scene entry to current scene.</summary>
@@ -100,6 +118,8 @@ private:
 	virtual void sceneExit();
 
 private:
+	std::vector<GameComponent*> _gameComponents;
+
 	GameObjectEntryCommand* _pGameObjectEntryCommand;
 	GameObjectExitCommand* _pGameObjectExitCommand;
 

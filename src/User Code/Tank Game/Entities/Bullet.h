@@ -61,7 +61,7 @@ public:
 	void setBulletRotation(const Matrix& rotation);
 	
 private:
-	virtual void update() override;
+	void update();
 	virtual void draw() override;
 	virtual void alarm0() override;
 	
@@ -75,6 +75,8 @@ private:
 	static const float MAX_LIFESPAN;
 	static const float ADJUSTED_SCALE;
 	
+	UpdateComponent* _pUpdateComponent;
+
 	// Bullet Properties
 	float _speed;
 	float _damage;

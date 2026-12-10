@@ -34,7 +34,6 @@ OtherCollisionCar::OtherCollisionCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitUpdateRegistration();
 	submitDrawRegistration();
 
 	// Register for collisions

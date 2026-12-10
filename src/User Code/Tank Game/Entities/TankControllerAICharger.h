@@ -23,7 +23,7 @@ public:
 	void setFireDelay(float fireDelay);
 
 private:
-	virtual void update() override;
+	void update();
 	virtual void alarm0() override;
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
@@ -37,6 +37,8 @@ private:
 
 private:
 	static const TankControlType CONTROL_TYPE;
+
+	UpdateComponent* _pUpdateComponent;
 
 	Tank* _pTank;
 	float _fireDelay;

@@ -14,7 +14,7 @@
 #include "TerrainManager.h"
 
 class SceneRegistrationCommand;
-class Updatable;
+class UpdateComponent;
 class Drawable;
 class Alarmable;
 class Inputable;
@@ -217,8 +217,8 @@ private:
 	void submitCommand(SceneRegistrationCommand* pCommand);
 
 	// Entity Registration/Deregistration
-	void registerEntity(Updatable*);
-	void deregisterEntity(Updatable*);
+	void registerEntity(UpdateComponent*);
+	void deregisterEntity(UpdateComponent*);
 	
 	void registerEntity(Drawable*);
 	void deregisterEntity(Drawable*);

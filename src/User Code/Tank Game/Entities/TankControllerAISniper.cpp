@@ -7,7 +7,15 @@
 #include <algorithm>
 #include <cmath>
 
+#include "UpdateComponent.h"
+
 const TankControlType TankControllerAISniper::CONTROL_TYPE = TankControlType::AI_SNIPER_CONTROL;
+
+TankControllerAISniper::TankControllerAISniper()
+{
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+}
 
 void TankControllerAISniper::initialize()
 {
@@ -111,13 +119,13 @@ Vect TankControllerAISniper::computeAimPosition(const Vect& targetPosition, cons
 
 void TankControllerAISniper::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	resetFireBulletAlarm();
 }
 
 void TankControllerAISniper::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	cancelFireBulletAlarm();
 
 	_pTank = nullptr;

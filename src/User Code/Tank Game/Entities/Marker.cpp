@@ -80,14 +80,12 @@ void Marker::collision(Tank* pTank)
 // Scene Entry and Exit
 void Marker::sceneExit()
 {
-	submitUpdateDeregistration();
 	submitDrawDeregistration();
 	submitCollisionDeregistration();
 }
 
 void Marker::sceneEntry()
 {
-	submitUpdateRegistration();
 	submitDrawRegistration();
 
 	setCollidableGroup<Marker>();

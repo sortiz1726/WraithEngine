@@ -4,6 +4,8 @@
 
 #include "ScreenLog.h"
 
+#include "UpdateComponent.h"
+
 const TankControlType TankControllerPlayer::CONTROL_TYPE = TankControlType::PLAYER_CONTROL;
 
 #pragma region Key Inputs Settings
@@ -20,6 +22,12 @@ const AZUL_KEY TankControllerPlayer::KEY_BULLET_FIRE = AZUL_KEY::KEY_SPACE;
 const AZUL_KEY TankControllerPlayer::KEY_BULLET_RELOAD = AZUL_KEY::KEY_R;
 
 #pragma endregion
+
+TankControllerPlayer::TankControllerPlayer()
+{
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+}
 
 void TankControllerPlayer::initialize()
 {
@@ -123,7 +131,7 @@ void TankControllerPlayer::processBulletInputs(AZUL_KEY key)
 
 void TankControllerPlayer::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	registerKeyInputs();
 }
 
@@ -135,7 +143,7 @@ void TankControllerPlayer::registerKeyInputs()
 
 void TankControllerPlayer::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	deregisterKeyInputs();
 
 	_pTank = nullptr;

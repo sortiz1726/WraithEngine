@@ -1,17 +1,27 @@
 #include "CollisionTestObject.h"
-#include "CollisionVolumeOBB.h"
-#include "CollisionVolumeOctree.h"
+
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
+
+// include Scene Manager and Scene header files
 #include "SceneManager.h"
-#include "Visualizer.h"
+
+// include Collision header files
+#include "CollisionVolumeOBB.h"
+#include "CollisionVolumeOctree.h"
+
+// include Tool header files
 #include "Colors.h"
-#include "TimeManager.h"
 #include "MathTools.h"
+#include "TimeManager.h"
 #include "Triangle.h"
+#include "Visualizer.h"
 #include "vmath.h"
 
+// include Component header files
+#include "UpdateComponent.h"
 
 // global variables just for testin, just used to testing
 CollisionVolumeOctree* pGlobalOctree;
@@ -37,7 +47,10 @@ CollisionTestObject::CollisionTestObject()
 
 	_pLeaflessTreeGraphicsObject = new GraphicsObject_TextureLight(pLeaflessTreeModel, pLeaflessTreeShader, pLeaflessTreeTexture, lightColor, lightPosition);
 	
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
 	submitDrawRegistration();
 	submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
 	submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);

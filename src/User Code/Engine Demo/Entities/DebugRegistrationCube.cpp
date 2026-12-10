@@ -1,8 +1,14 @@
 #include "DebugRegistrationCube.h"
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
+
+// include Tools header files
 #include "TimeManager.h"
+
+// include Component header files
+#include "UpdateComponent.h"
 
 DebugRegistrationCube::DebugRegistrationCube()
 	: _pGraphicsObject_Cube(nullptr),
@@ -63,6 +69,9 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
 
 	setColliderModel(_pGraphicsObject_Cube->getModel(), VolumeType::BSPHERE);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
 }
 
 DebugRegistrationCube::~DebugRegistrationCube()
@@ -156,12 +165,13 @@ void DebugRegistrationCube::setCanUpdate(bool canUpdate)
 	if (_canUpdate)
 	{
 		//Trace::out("DebugRegistrationCube: (%s) Register Update\n", _name.c_str());
-		submitUpdateRegistration();
+
+		_pUpdateComponent->submitRegistration();
 	}
 	else
 	{
 		//Trace::out("DebugRegistrationCube: (%s) Deregister Update\n", _name.c_str());
-		submitUpdateDeregistration();
+		_pUpdateComponent->submitDeregistration();
 	}
 }
 

@@ -4,12 +4,12 @@
 
 #include <list>
 
-class Updatable;
+class UpdateComponent;
 
 class UpdatableManager
 {
 private:
-	typedef std::list<Updatable*> StorageList;
+	typedef std::list<UpdateComponent*> StorageList;
 public:
 	typedef StorageList::iterator StorageListReference;
 public:
@@ -28,7 +28,7 @@ public:
 	 *
 	 * <param name="pUpdatable"> the entity updatable.</param>
 	 **************************************************************************************************/
-	void registerEntity(Updatable* pUpdatable);
+	void registerEntity(UpdateComponent* pUpdatable);
 
 	/**********************************************************************************************//**
 	 * <summary> Deregisters an Updatable entity.</summary>
@@ -37,7 +37,7 @@ public:
 	 *
 	 * <param name="pUpdatable"> the updatable entity.</param>
 	 **************************************************************************************************/
-	void deregisterEntity(Updatable* pUpdatable);
+	void deregisterEntity(UpdateComponent* pUpdatable);
 
 	/**********************************************************************************************//**
 	 * <summary> Process the registered entities.</summary>

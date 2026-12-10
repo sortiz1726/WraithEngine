@@ -38,7 +38,7 @@ public:
 
 private:
 	// Inherited via GameObject Properties
-	virtual void update() override;
+	void update();
 	virtual void draw() override;
 	virtual void alarm0() override;
 	virtual void alarm1() override;
@@ -55,6 +55,8 @@ private:
 
 	void printCurrentTime() const;
 private:
+	UpdateComponent* _pUpdateComponent;
+
 	GraphicsObject_TextureLight* _pGraphicsObject_Cube;
 	// DebugRegistrationCube scale, rotation, position
 	Matrix _cubeScale;

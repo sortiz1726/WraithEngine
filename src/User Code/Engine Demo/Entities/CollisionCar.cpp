@@ -9,8 +9,12 @@
 #include "SceneManager.h"
 #include "Scene.h"
 
+// include Tool header files
 #include "Visualizer.h"
 #include "Colors.h"
+
+// include Component header files
+#include "UpdateComponent.h"
 
 CollisionCar::CollisionCar()
 {
@@ -33,7 +37,9 @@ CollisionCar::CollisionCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
 	submitDrawRegistration();
 
 	// Register for collisions

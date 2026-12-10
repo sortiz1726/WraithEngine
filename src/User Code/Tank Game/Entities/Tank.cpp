@@ -23,6 +23,8 @@
 
 #include "CollisionVolumeBSphere.h"
 
+#include "UpdateComponent.h"
+
 const float Tank::MAX_HEALTH = 100.0f;
 const float Tank::MAX_SPEED = 12.0f;
 const int Tank::MAX_BULLET_COUNT = 3;
@@ -43,6 +45,9 @@ Tank::Tank()
 	_cameraPositionOffset.set(Vect(0.0f, 4.0f, -20.0f));
 	_cameraLookAtOffset.set(Vect(0.0f, 1.0f, 1.0f));
 	_pThirdPersonCamera = CameraManager::CreateCamera(_cameraPositionOffset, _cameraLookAtOffset);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update();});
 }
 
 void Tank::initializeTankParts()
@@ -222,7 +227,7 @@ void Tank::sceneEntry()
 {
 	_pController->initialize();
 
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	submitDrawRegistration();
 
 	setCollidableGroup<Tank>();
@@ -233,7 +238,7 @@ void Tank::sceneExit()
 {
 	_pController->deinitialize();
 
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	submitDrawDeregistration();
 
 	if (isRegisteredForAlarm(AlarmID::ALARM_1))
