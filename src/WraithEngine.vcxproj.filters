@@ -1260,6 +1260,7 @@
     <ClInclude Include="Wraith Engine\src\DrawComponent.h">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\AlarmComponent.h" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1864,6 +1865,7 @@
     <ClCompile Include="DrawComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClCompile>
+    <ClCompile Include="AlarmComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Diagrams\Layout.cd">

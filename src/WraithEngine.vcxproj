@@ -294,6 +294,7 @@
     <ClInclude Include="Wraith Engine\src\AABBCellIndex.h" />
     <ClInclude Include="Wraith Engine\src\AlarmableAttorney.h" />
     <ClInclude Include="Wraith Engine\src\AlarmableManager.h" />
+    <ClInclude Include="Wraith Engine\src\AlarmComponent.h" />
     <ClInclude Include="Wraith Engine\src\AlarmDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\AlarmRegistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\CameraManager.h" />
@@ -394,6 +395,7 @@
     <Library Include="..\dist\SB6\lib\sb6_Debug.lib" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AlarmComponent.cpp" />
     <ClCompile Include="DrawComponent.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\AlarmCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\BasicCar.cpp" />
