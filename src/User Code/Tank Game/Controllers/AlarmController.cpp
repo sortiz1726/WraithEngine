@@ -31,7 +31,7 @@ AlarmController::AlarmController()
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback2D([this]() { draw2D(); });
-	_pDrawComponent->submitDrawRegistration();
+	_pDrawComponent->submitDraw2DRegistration();
 }
 
 AlarmController::~AlarmController()
