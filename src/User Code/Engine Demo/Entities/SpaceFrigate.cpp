@@ -11,6 +11,7 @@
 
 // include Component header files
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 SpaceFrigate::SpaceFrigate()
 	: _pGraphicsObject_SpaceFrigate(nullptr),
@@ -64,7 +65,9 @@ SpaceFrigate::SpaceFrigate()
 	_pUpdateComponent->setCallback([this](){ update(); });
 	_pUpdateComponent->submitRegistration();
 
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
 	//printCurrentTime();
 	//submitAlarmRegistration(1.0f, AlarmID::ALARM_0);
@@ -187,12 +190,12 @@ void SpaceFrigate::toggleDraw()
 		{
 			if (_currentlyBeingDrawn)
 			{
-				submitDrawDeregistration();
+				_pDrawComponent->submitDrawDeregistration();
 				_currentlyBeingDrawn = false;
 			}
 			else
 			{
-				submitDrawRegistration();
+				_pDrawComponent->submitDrawRegistration();
 				_currentlyBeingDrawn = true;
 			}
 		}

@@ -1,4 +1,5 @@
 #include "TerrainObject.h"
+
 #include "AABBCell.h"
 #include "AABBCellIndex.h"
 #include "TerrainRectangleArea.h"
@@ -16,6 +17,9 @@
 #include "ScreenLog.h"
 #include "Visualizer.h"
 #include "Colors.h"
+
+#include "DrawComponent.h"
+
 #include <array>
 #include <algorithm>
 
@@ -71,6 +75,9 @@ TerrainObject::TerrainObject(const char* fileName,
 	pShader = ShaderManager::GetDefaultShader(ShaderManager::DefaultShader::TEXTURE);
 	_pTerrainObjectGraphicsObject = new GraphicsObject_TextureFlat(_pTerrainObjectModel, pShader, pTexture);
 
+
+	_pDrawComponent = new DrawComponent();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 TerrainObject::~TerrainObject()
@@ -78,6 +85,7 @@ TerrainObject::~TerrainObject()
 	delete _pTerrainObjectModel;
 	delete _pTerrainObjectGraphicsObject;
 	delete _pTerrainObjectGraphicsObjectWire;
+	delete _pDrawComponent;
 }
 
 // NOT USED ANY MORE
@@ -279,12 +287,12 @@ Vect TerrainObject::computeNormalOnTerrainObject(const Vect& position) const
 
 void TerrainObject::submitTerrainDrawRegistration()
 {
-	Drawable::submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 }
 
 void TerrainObject::submitTerrainDrawDeregistration()
 {
-	Drawable::submitDrawDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 }
 
 // compute closest helpers

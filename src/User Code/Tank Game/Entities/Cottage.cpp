@@ -1,4 +1,6 @@
 #include "Cottage.h"
+
+#include "DrawComponent.h"
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
@@ -37,6 +39,9 @@ void Cottage::InitiailizeCottageGraphicsObject()
 	//Texture* pChimmneyTexture = TextureManager::GetTexture("ChimneyTexture");
 
 	//_pCottageGraphicsObject = new GraphicsObject_TextureLight(pCottageModel, pCottageShader, pBrickWallTexture, pRoofTexture, pCabinTexture, pChimmneyTexture, lightColor, lightPosition);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 Cottage::~Cottage()
@@ -60,7 +65,7 @@ void Cottage::initialize(const Vect& position, const Vect& rotation, const Vect&
 	setCollidableGroup<Cottage>();
 	updateCollisionData(_pCottageGraphicsObject->getWorld());
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 }
 

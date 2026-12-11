@@ -13,6 +13,9 @@
 #include "Visualizer.h"
 #include "Colors.h"
 
+// include Component header files
+#include "DrawComponent.h"
+
 OtherCollisionCar::OtherCollisionCar()
 {
 	// Get Resources from Managers using user defined keys.
@@ -34,7 +37,9 @@ OtherCollisionCar::OtherCollisionCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
 	// Register for collisions
 	setCollidableGroup<OtherCollisionCar>();

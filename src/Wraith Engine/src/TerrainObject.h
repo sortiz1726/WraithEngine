@@ -1,11 +1,14 @@
 #ifndef _TerrainObjectObject
 #define _TerrainObjectObject
 
-#include "GameObject.h"
+#include <vector>
 #include "Terrain.h"
+#include "AzulCore.h"
 
 struct AABBCell;
 struct AABBCellIndex;
+
+class DrawComponent;
 
 /**********************************************************************************************//**
  * <summary> A TerrainObject object used for storing TerrainObject model and texture.
@@ -17,7 +20,7 @@ struct AABBCellIndex;
  * <remarks> remarks>
  **************************************************************************************************/
 
-class TerrainObject : public Terrain, public Drawable
+class TerrainObject : public Terrain
 {
 private:
 	struct CellTriangle
@@ -126,9 +129,11 @@ private:
 	void outputBetaGamma(const Vect& target, const Vect& vertexQA, const Vect& vertexQB, const Vect& vertexQC, float& outBeta, float& outGamma) const;
 	void outputBetaGamma(const Vect& position, float& outBeta, float& outGamma) const;
 
-	virtual void draw() override;
+	void draw();
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	Model* _pTerrainObjectModel;
 
 	GraphicsObject* _pTerrainObjectGraphicsObject;

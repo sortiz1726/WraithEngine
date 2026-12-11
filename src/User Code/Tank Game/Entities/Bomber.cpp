@@ -10,6 +10,7 @@
 #include "vmath.h"
 #include "ScreenLog.h"
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 Bullet* pSOMEBULLET = nullptr;
 
@@ -31,7 +32,10 @@ Bomber::Bomber()
 	_pUpdateComponent->setCallback([this](){ update(); });
 	_pUpdateComponent->submitRegistration();
 
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
+
 	submitAlarmRegistration(_timer, AlarmID::ALARM_0);
 }
 

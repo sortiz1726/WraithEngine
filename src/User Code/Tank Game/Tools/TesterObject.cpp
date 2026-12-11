@@ -18,6 +18,7 @@
 #include "Colors.h"
 
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 Matrix gworld;
 
@@ -45,8 +46,12 @@ TesterObject::TesterObject()
 	_pUpdateComponent->setCallback([this]() { update(); });
 	_pUpdateComponent->submitRegistration();
 
-	submitDrawRegistration();
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDrawRegistration();
+	_pDrawComponent->submitDraw2DRegistration();
+
 	submitKeyRegistration(AZUL_KEY::KEY_0, InputEvent::KEY_PRESS);
 	submitKeyRegistration(AZUL_KEY::KEY_9, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_7, InputEvent::KEY_PRESS);

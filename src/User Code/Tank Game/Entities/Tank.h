@@ -103,7 +103,7 @@ public:
 
 private:
 	void update();
-	virtual void draw() override;
+	void draw();
 	virtual void alarm1() override;
 
 	void updateTankWorldMatrix();
@@ -124,6 +124,7 @@ private:
 	static const int MAX_BULLET_COUNT;
 
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	TankController* _pController;
 	Tank* _pTarget;

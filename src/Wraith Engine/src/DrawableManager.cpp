@@ -1,5 +1,5 @@
 #include "DrawableManager.h"
-#include "Drawable.h"
+#include "DrawComponent.h"
 #include "DrawableAttorney.h"
 
 DrawableManager::~DrawableManager()
@@ -10,27 +10,27 @@ DrawableManager::~DrawableManager()
 //-----------------------------------------------------------------------------------------------------------------------------
 //  Registration/Deregistration
 //-----------------------------------------------------------------------------------------------------------------------------
-void DrawableManager::registerEntity(Drawable* pDrawable)
+void DrawableManager::registerEntity(DrawComponent* pDrawComponent)
 {
-	assert(pDrawable != nullptr);
-	StorageListReference deleteReference = _registeredEntities.insert(_registeredEntities.end(), pDrawable);
-	DrawableAttorney::FieldAccess::SetDeleteReference(pDrawable, deleteReference);
+	assert(pDrawComponent != nullptr);
+	StorageListReference deleteReference = _registeredEntities.insert(_registeredEntities.end(), pDrawComponent);
+	DrawableAttorney::FieldAccess::SetDeleteReference(pDrawComponent, deleteReference);
 }
 
-void DrawableManager::deregisterEntity(Drawable* pDrawable)
+void DrawableManager::deregisterEntity(DrawComponent* pDrawComponent)
 {
-	assert(pDrawable != nullptr);
-	_registeredEntities.erase(DrawableAttorney::FieldAccess::GetDeleteReference(pDrawable));
+	assert(pDrawComponent != nullptr);
+	_registeredEntities.erase(DrawableAttorney::FieldAccess::GetDeleteReference(pDrawComponent));
 }
 
-void DrawableManager::register2DEntity(Drawable* pDrawable)
+void DrawableManager::register2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawable2DManager.registerEntity(pDrawable);
+	_drawable2DManager.registerEntity(pDrawComponent);
 }
 
-void DrawableManager::deregister2DEntity(Drawable* pDrawable)
+void DrawableManager::deregister2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawable2DManager.deregisterEntity(pDrawable);
+	_drawable2DManager.deregisterEntity(pDrawComponent);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
@@ -38,9 +38,9 @@ void DrawableManager::deregister2DEntity(Drawable* pDrawable)
 //-----------------------------------------------------------------------------------------------------------------------------
 void DrawableManager::processEntities()
 {
-	for (Drawable* pDrawable : _registeredEntities)
+	for (DrawComponent* pDrawComponent : _registeredEntities)
 	{
-		DrawableAttorney::DrawAccess::Draw(pDrawable);
+		DrawableAttorney::DrawAccess::Draw(pDrawComponent);
 	}
 
 	_drawable2DManager.processEntities();

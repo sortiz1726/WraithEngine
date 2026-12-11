@@ -8,6 +8,7 @@
 #include "MathTools.h"
 #include "vmath.h"
 #include "TimeManager.h"
+#include "DrawComponent.h"
 
 RoundArch::RoundArch()
 	: _pRoundArchGraphicsObject(nullptr),
@@ -19,6 +20,9 @@ RoundArch::RoundArch()
 	_canDrawDebug(false)
 {
 	InitiailizeRoundArchGraphicsObject();
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 void RoundArch::InitiailizeRoundArchGraphicsObject()
@@ -56,7 +60,7 @@ void RoundArch::initialize(const Vect& position, const Vect& rotation, const Vec
 	setCollidableGroup<RoundArch>();
 	updateCollisionData(_pRoundArchGraphicsObject->getWorld());
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 
 	//submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);

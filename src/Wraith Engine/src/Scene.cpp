@@ -110,24 +110,24 @@ void Scene::deregisterEntity(UpdateComponent* pUpdatable)
 }
 
 // ---> Drawable
-void Scene::registerEntity(Drawable* pDrawable)
+void Scene::registerEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.registerEntity(pDrawable);
+	_drawableManager.registerEntity(pDrawComponent);
 }
 
-void Scene::deregisterEntity(Drawable* pDrawable)
+void Scene::deregisterEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.deregisterEntity(pDrawable);
+	_drawableManager.deregisterEntity(pDrawComponent);
 }
 
-void Scene::register2DEntity(Drawable* pDrawable)
+void Scene::register2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.register2DEntity(pDrawable);
+	_drawableManager.register2DEntity(pDrawComponent);
 }
 
-void Scene::deregister2DEntity(Drawable* pDrawable)
+void Scene::deregister2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.deregister2DEntity(pDrawable);
+	_drawableManager.deregister2DEntity(pDrawComponent);
 }
 
 // ---> Alarmable

@@ -37,11 +37,6 @@ void GameController::update()
 	}
 }
 
-void GameController::draw2D()
-{
-	
-}
-
 void GameController::alarm0()
 {
 	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);

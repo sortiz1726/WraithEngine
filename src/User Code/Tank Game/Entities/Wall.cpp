@@ -8,6 +8,7 @@
 #include "Colors.h"
 #include "Tank.h"
 #include "vmath.h"
+#include "DrawComponent.h"
 
 #include <string>
 #include <vector>
@@ -20,6 +21,9 @@ Wall::Wall()
 	_localRotation(Matrix(IDENTITY)),
 	_localPosition(Vect(0.0f, 0.0f, 0.0f))
 {
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
 	InitiailizeWallGraphicsObject();
 }
 
@@ -66,7 +70,7 @@ void Wall::initialize(const Vect& position, const Vect& rotation, const Vect& sc
 	setCollidableGroup<Wall>();
 	updateCollisionData(_pWallGraphicsObject->getWorld());
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 }
 

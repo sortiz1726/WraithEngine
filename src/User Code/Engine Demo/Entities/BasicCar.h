@@ -15,10 +15,11 @@ public:
 
 private:
 	void update();
-	virtual void draw() override;
+	void draw();
 
 private:
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 };

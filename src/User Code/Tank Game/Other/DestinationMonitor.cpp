@@ -7,6 +7,7 @@
 #include "SceneSwitcher.h"
 #include "Wraith.h"
 #include "GameController.h"
+#include "DrawComponent.h"
 
 
 DestinationMonitor::DestinationMonitor()
@@ -15,7 +16,9 @@ DestinationMonitor::DestinationMonitor()
 {
 	_pMarkersLeftlCounter = new SpriteString();
 
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
 }
 
 DestinationMonitor::~DestinationMonitor()

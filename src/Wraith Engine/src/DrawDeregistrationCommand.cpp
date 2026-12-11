@@ -1,13 +1,13 @@
 #include "DrawDeregistrationCommand.h"
 #include "DrawableAttorney.h"
 
-DrawDeregistrationCommand::DrawDeregistrationCommand(Drawable* pDrawable)
-	: _pDrawable(pDrawable)
+DrawDeregistrationCommand::DrawDeregistrationCommand(DrawComponent* pDrawComponent)
+	: _pDrawComponent(pDrawComponent)
 {
-	assert(_pDrawable != nullptr);
+	assert(_pDrawComponent != nullptr);
 }
 
 void DrawDeregistrationCommand::execute()
 {
-	DrawableAttorney::RegistrationAccess::DeregisterFromScene(_pDrawable);
+	DrawableAttorney::RegistrationAccess::DeregisterFromScene(_pDrawComponent);
 }

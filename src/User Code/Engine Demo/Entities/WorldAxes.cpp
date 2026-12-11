@@ -1,8 +1,15 @@
 #include "WorldAxes.h"
+
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
+
+// include CameraManager header files
 #include "CameraManager.h"
+
+// include Component header files
+#include "DrawComponent.h"
 
 WorldAxes::WorldAxes()
 	: _pGraphicsObject_Axes(nullptr)
@@ -21,7 +28,9 @@ WorldAxes::WorldAxes()
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 }
 
 WorldAxes::~WorldAxes()

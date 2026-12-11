@@ -23,7 +23,7 @@ public:
 	void collision(Bullet*);
 
 private:
-	virtual void draw() override;
+	void draw();
 
 	// Setters/Getters
 	void setLocalScale(const Vect& localScale);
@@ -41,6 +41,8 @@ private:
 	
 private:
 	// Internals
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureLight* _pLeaflessTreeGraphicsObject;
 
 	Vect _localScale;

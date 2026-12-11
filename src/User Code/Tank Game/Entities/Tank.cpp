@@ -24,6 +24,7 @@
 #include "CollisionVolumeBSphere.h"
 
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 const float Tank::MAX_HEALTH = 100.0f;
 const float Tank::MAX_SPEED = 12.0f;
@@ -48,6 +49,9 @@ Tank::Tank()
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update();});
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 void Tank::initializeTankParts()
@@ -228,7 +232,7 @@ void Tank::sceneEntry()
 	_pController->initialize();
 
 	_pUpdateComponent->submitRegistration();
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 
 	setCollidableGroup<Tank>();
 	submitCollisionRegistration();
@@ -239,7 +243,7 @@ void Tank::sceneExit()
 	_pController->deinitialize();
 
 	_pUpdateComponent->submitDeregistration();
-	submitDrawDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 
 	if (isRegisteredForAlarm(AlarmID::ALARM_1))
 	{

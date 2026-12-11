@@ -4,6 +4,7 @@
 #include "Sprite.h"
 
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 HealthBar::HealthBar(Damagable* pDamagable)
 	: _pBackgroundBarSprite(nullptr), _pHealthBarSprite(nullptr),
@@ -17,7 +18,9 @@ HealthBar::HealthBar(Damagable* pDamagable)
 	setUniformScale(2.0f);
 	setPosition(Wraith::GetWindowWidth() - getImageWidth() - 10.0f, 30.0f);
 
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this]() { updateHealthSprite(); });

@@ -20,7 +20,7 @@ public:
 
 private:
 	void update();
-	virtual void draw() override;
+	void draw();
 	virtual void alarm0();
 
 	void aquirePosition(const Vect& position);
@@ -28,6 +28,7 @@ private:
 
 private:
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	Tank* _pTarget;
 	Vect _targetPosition;

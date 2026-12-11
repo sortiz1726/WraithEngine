@@ -3,12 +3,12 @@
 
 #include <list>
 
-class Drawable;
+class DrawComponent;
 
 class Drawable2DManager
 {
 private:
-	typedef std::list<Drawable*> StorageList;
+	typedef std::list<DrawComponent*> StorageList;
 public:
 	typedef StorageList::iterator StorageListReference;
 
@@ -21,22 +21,22 @@ public:
 	~Drawable2DManager();
 
 	/**********************************************************************************************//**
-	 * <summary> Registers a Drawable entity .</summary>
+	 * <summary> Registers a DrawComponent entity .</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pDrawable"> a drawable entity.</param>
+	 * <param name="pDrawComponent"> a DrawComponent entity.</param>
 	 **************************************************************************************************/
-	void registerEntity(Drawable* pDrawable);
+	void registerEntity(DrawComponent* pDrawComponent);
 
 	/**********************************************************************************************//**
-	 * <summary> Deregisters a Drawable entity.</summary>
+	 * <summary> Deregisters a DrawComponent entity.</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pDrawable"> a drawable entity.</param>
+	 * <param name="pDrawComponent"> a DrawComponent entity.</param>
 	 **************************************************************************************************/
-	void deregisterEntity(Drawable* pDrawable);
+	void deregisterEntity(DrawComponent* pDrawComponent);
 
 	/**********************************************************************************************//**
 	 * <summary> Process the registered entities.</summary>

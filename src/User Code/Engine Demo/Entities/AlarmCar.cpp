@@ -9,6 +9,9 @@
 #include "SceneManager.h"
 #include "Scene.h"
 
+// include Component header files
+#include "DrawComponent.h"
+
 AlarmCar::AlarmCar()
 {
 	// Get Resources from Managers using user defined keys.
@@ -30,7 +33,9 @@ AlarmCar::AlarmCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
 	// set the alarm0 to trigger in 3 seconds
 	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);

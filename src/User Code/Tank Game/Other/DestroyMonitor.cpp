@@ -5,13 +5,16 @@
 #include "SceneSwitcher.h"
 #include "Wraith.h"
 #include "GameController.h"
+#include "DrawComponent.h"
 
 DestroyMonitor::DestroyMonitor()
 	: _numberOfBuildings(0)
 {
 	_pBuildingLeftCounter = new SpriteString();
 
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
 }
 
 DestroyMonitor::~DestroyMonitor()

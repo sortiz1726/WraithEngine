@@ -62,7 +62,7 @@ public:
 	
 private:
 	void update();
-	virtual void draw() override;
+	void draw();
 	virtual void alarm0() override;
 	
 	virtual void sceneEntry() override;
@@ -76,6 +76,7 @@ private:
 	static const float ADJUSTED_SCALE;
 	
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	// Bullet Properties
 	float _speed;

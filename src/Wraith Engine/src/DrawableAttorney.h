@@ -1,7 +1,7 @@
 #ifndef _DrawableAttorney
 #define _DrawableAttorney
 
-#include "Drawable.h"
+#include "DrawComponent.h"
 
 class DrawableAttorney
 {
@@ -19,8 +19,8 @@ public:
 		friend class DrawableManager;
 		friend class Drawable2DManager;
 
-		static void Draw(Drawable* pDrawable) { pDrawable->draw(); }
-		static void Draw2D(Drawable* pDrawable) { pDrawable->draw2D(); };
+		static void Draw(DrawComponent* pDrawComponent) { pDrawComponent->draw(); }
+		static void Draw2D(DrawComponent* pDrawComponent) { pDrawComponent->draw2D(); };
 	};
 
 	class RegistrationAccess
@@ -30,10 +30,10 @@ public:
 		friend class Draw2DRegistrationCommand;
 		friend class Draw2DDeregistrationCommand;
 
-		static void RegisterToScene(Drawable* pDrawable) { pDrawable->registerToScene(); }
-		static void DeregisterFromScene(Drawable* pDrawable) { pDrawable->deregisterFromScene(); }
-		static void Register2DToScene(Drawable* pDrawable) { pDrawable->register2DToScene(); }
-		static void Deregister2DFromScene(Drawable* pDrawable) { pDrawable->deregister2DFromScene(); }
+		static void RegisterToScene(DrawComponent* pDrawComponent) { pDrawComponent->registerToScene(); }
+		static void DeregisterFromScene(DrawComponent* pDrawComponent) { pDrawComponent->deregisterFromScene(); }
+		static void Register2DToScene(DrawComponent* pDrawComponent) { pDrawComponent->register2DToScene(); }
+		static void Deregister2DFromScene(DrawComponent* pDrawComponent) { pDrawComponent->deregister2DFromScene(); }
 	};
 
 	class FieldAccess
@@ -41,24 +41,24 @@ public:
 		friend class DrawableManager;
 		friend class Drawable2DManager;
 
-		static void SetDeleteReference(Drawable* pDrawable, const DrawableManager::StorageListReference& deleteReference)
+		static void SetDeleteReference(DrawComponent* pDrawComponent, const DrawableManager::StorageListReference& deleteReference)
 		{
-			pDrawable->setDeleteReference(deleteReference);
+			pDrawComponent->setDeleteReference(deleteReference);
 		}
 
-		static DrawableManager::StorageListReference GetDeleteReference(Drawable* pDrawable)
+		static DrawableManager::StorageListReference GetDeleteReference(DrawComponent* pDrawComponent)
 		{
-			return pDrawable->getDeleteReference();
+			return pDrawComponent->getDeleteReference();
 		}
 
-		static void SetDeleteReference2D(Drawable* pDrawable, const Drawable2DManager::StorageListReference& deleteReference2D)
+		static void SetDeleteReference2D(DrawComponent* pDrawComponent, const Drawable2DManager::StorageListReference& deleteReference2D)
 		{
-			pDrawable->setDeleteReference2D(deleteReference2D);
+			pDrawComponent->setDeleteReference2D(deleteReference2D);
 		}
 
-		static Drawable2DManager::StorageListReference GetDeleteReference2D(Drawable* pDrawable)
+		static Drawable2DManager::StorageListReference GetDeleteReference2D(DrawComponent* pDrawComponent)
 		{
-			return pDrawable->getDeleteReference2D();
+			return pDrawComponent->getDeleteReference2D();
 		}
 	};
 

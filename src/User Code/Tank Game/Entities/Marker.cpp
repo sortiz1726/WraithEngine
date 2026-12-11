@@ -11,6 +11,8 @@
 #include "Visualizer.h"
 #include "Colors.h"
 
+#include "DrawComponent.h"
+
 Marker::Marker()
 	: _pMarkerGraphicsObject_Red(nullptr),
 	_pDestinationMonitor(nullptr)
@@ -30,6 +32,9 @@ Marker::Marker()
 	_pMarkerGraphicsObject = _pMarkerGraphicsObject_Red;
 
 	setColliderModel(_pMarkerGraphicsObject->getModel(), VolumeType::BSPHERE);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 Marker::~Marker()
@@ -80,13 +85,13 @@ void Marker::collision(Tank* pTank)
 // Scene Entry and Exit
 void Marker::sceneExit()
 {
-	submitDrawDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 	submitCollisionDeregistration();
 }
 
 void Marker::sceneEntry()
 {
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 
 	setCollidableGroup<Marker>();
 	submitCollisionRegistration();

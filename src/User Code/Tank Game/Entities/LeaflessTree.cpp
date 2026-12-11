@@ -6,6 +6,7 @@
 #include "Visualizer.h"
 #include "Colors.h"
 #include "vmath.h"
+#include "DrawComponent.h"
 
 const float LeaflessTree::adjustedScale = 0.5f;
 
@@ -17,6 +18,9 @@ LeaflessTree::LeaflessTree()
 {
 	InitiailizeLeaflessTreeGraphicsObject();
 	setColliderModel(_pLeaflessTreeGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 void LeaflessTree::InitiailizeLeaflessTreeGraphicsObject()
@@ -52,7 +56,7 @@ void LeaflessTree::initialize(const Vect& position, const Vect& rotation, const 
 	setCollidableGroup<LeaflessTree>();
 	updateCollisionData(_pLeaflessTreeGraphicsObject->getWorld());
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 }
 

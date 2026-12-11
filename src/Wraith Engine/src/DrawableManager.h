@@ -4,12 +4,12 @@
 #include <list>
 #include "Drawable2DManager.h"
 
-class Drawable;
+class DrawComponent;
 
 class DrawableManager
 {
 private:
-	typedef std::list<Drawable*> StorageList;
+	typedef std::list<DrawComponent*> StorageList;
 public:
 	typedef StorageList::iterator StorageListReference;
 
@@ -22,40 +22,40 @@ public:
 	~DrawableManager();
 
 	/**********************************************************************************************//**
-	 * <summary> Registers a Drawable entity for Drawable::draw(). </summary>
+	 * <summary> Registers a DrawComponent entity for DrawComponent::draw(). </summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pDrawable"> a drawable entity pointer.</param>
+	 * <param name="pDrawComponent"> a DrawComponent entity pointer.</param>
 	 **************************************************************************************************/
-	void registerEntity(Drawable* pDrawable);
+	void registerEntity(DrawComponent* pDrawComponent);
 
 	/**********************************************************************************************//**
-	 * <summary> Deregisters a Drawable entity from Drawable::draw(). </summary>
+	 * <summary> Deregisters a DrawComponent entity from DrawCopmonent::draw(). </summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pDrawable"> a drawable entity pointer. </param>
+	 * <param name="pDrawComponent"> a DrawComponent entity pointer. </param>
 	 **************************************************************************************************/
-	void deregisterEntity(Drawable* pDrawable);
+	void deregisterEntity(DrawComponent* pDrawComponent);
 
 	/**********************************************************************************************//**
-	 * <summary> Registers a Drawable entity for Drawable::draw2D(). </summary>
+	 * <summary> Registers a DrawComponent entity for DrawComponent::draw2D(). </summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pDrawable"> a drawable entity pointer. </param>
+	 * <param name="pDrawComponent"> a DrawComponent entity pointer. </param>
 	 **************************************************************************************************/
-	void register2DEntity(Drawable* pDrawable);
+	void register2DEntity(DrawComponent* pDrawComponent);
 
 	/**********************************************************************************************//**
-	 * <summary> Deregisters a Drawable entity from Drawable::draw2D(). </summary>
+	 * <summary> Deregisters a DrawComponent entity from DrawComponent::draw2D(). </summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pDrawable"> a drawable entity pointer. </param>
+	 * <param name="pDrawComponent"> a DrawComponent entity pointer. </param>
 	 **************************************************************************************************/
-	void deregister2DEntity(Drawable* pDrawable);
+	void deregister2DEntity(DrawComponent* pDrawComponent);
 
 	/**********************************************************************************************//**
 	 * <summary> Process the registered entities.</summary>

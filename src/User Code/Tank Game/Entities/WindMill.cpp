@@ -7,6 +7,7 @@
 #include "Colors.h"
 #include "MathTools.h"
 #include "vmath.h"
+#include "DrawComponent.h"
 
 const float WindMill::adjustedScale = 0.7f;
 
@@ -19,6 +20,9 @@ WindMill::WindMill()
 {
 	InitiailizeWindMillGraphicsObject();
 	setColliderModel(_pWindMillGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 void WindMill::InitiailizeWindMillGraphicsObject()
@@ -54,7 +58,7 @@ void WindMill::initialize(const Vect& position, const Vect& rotation, const Vect
 	setCollidableGroup<WindMill>();
 	updateCollisionData(_pWindMillGraphicsObject->getWorld());
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 
 	//submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);

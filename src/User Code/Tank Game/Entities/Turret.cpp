@@ -15,6 +15,7 @@
 #include "MathTools.h"
 
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 const float Turret::MAX_HEALTH = 20.0f;
 
@@ -32,6 +33,9 @@ Turret::Turret()
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 void Turret::initializeTurretParts()
@@ -123,7 +127,7 @@ void Turret::alarm1()
 void Turret::sceneEntry()
 {
 	_pUpdateComponent->submitRegistration();
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 
 	setCollidableGroup<Turret>();
 	submitCollisionRegistration();
@@ -134,7 +138,7 @@ void Turret::sceneEntry()
 void Turret::sceneExit()
 {
 	_pUpdateComponent->submitDeregistration();
-	submitDrawDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 
 	if (isRegisteredForAlarm(AlarmID::ALARM_1))
 	{

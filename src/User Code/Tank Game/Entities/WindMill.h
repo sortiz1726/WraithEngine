@@ -23,7 +23,7 @@ public:
 	void collision(Bullet*);
 
 private:
-	virtual void draw() override;
+	void draw();
 
 	virtual void keyPressed(AZUL_KEY) override;
 
@@ -43,6 +43,8 @@ private:
 	
 private:
 	// Internals
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureLight* _pWindMillGraphicsObject;
 
 	Vect _localScale;

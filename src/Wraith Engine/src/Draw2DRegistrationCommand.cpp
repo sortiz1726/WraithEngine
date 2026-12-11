@@ -1,13 +1,13 @@
 #include "Draw2DRegistrationCommand.h"
 #include "DrawableAttorney.h"
 
-Draw2DRegistrationCommand::Draw2DRegistrationCommand(Drawable* pDrawable)
-	: _pDrawable(pDrawable)
+Draw2DRegistrationCommand::Draw2DRegistrationCommand(DrawComponent* pDrawComponent)
+	: _pDrawComponent(pDrawComponent)
 {
-	assert(pDrawable != nullptr);
+	assert(pDrawComponent != nullptr);
 }
 
 void Draw2DRegistrationCommand::execute()
 {
-	DrawableAttorney::RegistrationAccess::Register2DToScene(_pDrawable);
+	DrawableAttorney::RegistrationAccess::Register2DToScene(_pDrawComponent);
 }

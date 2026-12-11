@@ -31,7 +31,6 @@ public:
 
 private:
 	void update();
-	virtual void draw2D() override;
 	virtual void alarm0() override;
 
 	void goToNextScene();

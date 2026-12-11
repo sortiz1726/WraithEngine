@@ -22,12 +22,14 @@ public:
 	void removeBuildingToDestroy(Damagable*);
 
 private:
-	virtual void draw2D() override;
+	void draw2D();
 
 	void setBuildingsLeft(int numberOfBuildings);
 	void offsetBuildingsLeft(int offset);
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	int _numberOfBuildings;
 	SpriteString* _pBuildingLeftCounter;
 

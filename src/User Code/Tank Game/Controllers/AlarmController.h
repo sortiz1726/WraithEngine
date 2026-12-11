@@ -24,7 +24,7 @@ public:
 
 private:
 	void update();
-	virtual void draw2D() override;
+	void draw2D();
 	virtual void alarm0() override;
 
 	void updateTimer();
@@ -32,6 +32,7 @@ private:
 
 private:
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	SpriteString* _pTimerSprite;
 	SpriteString* _pMessage;

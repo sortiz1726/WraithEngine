@@ -3,6 +3,7 @@
 #include "SpriteFontManager.h"
 #include "SpriteString.h"
 #include "Sprite.h"
+#include "DrawComponent.h"
 
 AmmoBar::AmmoBar()
 	: _pTank(nullptr),
@@ -17,7 +18,9 @@ AmmoBar::AmmoBar()
 	SpriteFont* _pFont = SpriteFontManager::GetSpriteFont("StencilWhiteFont");
 	_pAmmoStatus = new SpriteString(_pFont, "RELOADING", 25, static_cast<int>(_pBulletSprite->getHeight() * (2.0f / 3.0f)));
 
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
 }
 
 AmmoBar::~AmmoBar()

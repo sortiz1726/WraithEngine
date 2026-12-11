@@ -15,6 +15,7 @@
 
 // include Component header files
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 CollisionCar::CollisionCar()
 {
@@ -40,7 +41,10 @@ CollisionCar::CollisionCar()
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
 	_pUpdateComponent->submitRegistration();
-	submitDrawRegistration();
+	
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
 	// Register for collisions
 	setCollidableGroup<CollisionCar>();

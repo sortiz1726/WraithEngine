@@ -17,9 +17,11 @@ public:
 	GroundPlane(const std::string& textureName, int size, int Urepeat, int Vrepeat);
 
 private:
-	virtual void draw() override;
+	void draw();
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureFlat* _pGroundPlaneGraphicsObject;
 
 	const static int UV_LENGTH;

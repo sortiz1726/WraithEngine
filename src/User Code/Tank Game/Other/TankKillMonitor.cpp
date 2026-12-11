@@ -8,6 +8,7 @@
 #include "SceneSwitcher.h"
 #include "Wraith.h"
 #include "GameController.h"
+#include "DrawComponent.h"
 
 #include <cstdlib>
 
@@ -25,7 +26,10 @@ TankKillMonitor::TankKillMonitor()
 
 	_recycleTankStategy.setTankKillMonitor(this);
 
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
+
 	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
 }
 

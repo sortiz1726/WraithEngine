@@ -660,9 +660,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Collidable.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Collidable</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Drawable.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Inputable.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable</Filter>
     </ClInclude>
@@ -1260,6 +1257,9 @@
     <ClInclude Include="Wraith Engine\src\GameComponentAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Attorney</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\DrawComponent.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1302,9 +1302,6 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\Colors.cpp">
       <Filter>Application\Wraith Engine\Tools\Colors</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\Drawable.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Drawable</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\FreezeTime.cpp">
       <Filter>Application\Wraith Engine\Tools\Time Manager\Freeze Time</Filter>
@@ -1862,6 +1859,9 @@
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\UpdateComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClCompile>
+    <ClCompile Include="DrawComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClCompile>
   </ItemGroup>

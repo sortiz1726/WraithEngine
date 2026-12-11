@@ -6,6 +6,7 @@
 #include "Visualizer.h"
 #include "Colors.h"
 #include "vmath.h"
+#include "DrawComponent.h"
 
 FlatArch::FlatArch()
 	: _pFlatArchGraphicsObject(nullptr),
@@ -14,6 +15,9 @@ FlatArch::FlatArch()
 	_localPosition(Vect(0.0f, 0.0f, 0.0f))
 {
 	InitiailizeFlatArchGraphicsObject();
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 void FlatArch::InitiailizeFlatArchGraphicsObject()
@@ -51,7 +55,7 @@ void FlatArch::initialize(const Vect& position, const Vect& rotation, const Vect
 	setCollidableGroup<FlatArch>();
 	updateCollisionData(_pFlatArchGraphicsObject->getWorld());
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 }
 

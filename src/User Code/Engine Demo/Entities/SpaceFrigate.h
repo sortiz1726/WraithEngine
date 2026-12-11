@@ -18,7 +18,7 @@ public:
 
 	// Inherited via GameObject Properties
 	void update();
-	virtual void draw() override;
+	void draw();
 	virtual void alarm0() override;
 	virtual void keyPressed(AZUL_KEY) override;
 	virtual void keyReleased(AZUL_KEY) override;
@@ -33,6 +33,7 @@ private:
 	void printCurrentTime() const;
 private:
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	GraphicsObject_TextureLight* _pGraphicsObject_SpaceFrigate;
 	GraphicsObject_WireframeConstantColor* _pGraphicsObject_BoundingSphere;

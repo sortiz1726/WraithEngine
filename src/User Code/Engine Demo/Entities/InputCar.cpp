@@ -9,6 +9,9 @@
 #include "SceneManager.h"
 #include "Scene.h"
 
+// include Component header files
+#include "DrawComponent.h"
+
 InputCar::InputCar()
 {
 	// Get Resources from Managers using user defined keys.
@@ -30,7 +33,9 @@ InputCar::InputCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
 	// Submit key registrations. In this case both key pressed and released events
 	submitKeyRegistration(AZUL_KEY::KEY_W, InputEvent::KEY_PRESS);

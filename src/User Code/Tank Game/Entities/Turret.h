@@ -58,7 +58,7 @@ public:
 
 private:
 	void update();
-	virtual void draw() override;
+	void draw();
 	virtual void alarm1() override;
 
 	void updateTurretWorldMatrix();
@@ -76,6 +76,7 @@ private:
 	static const float MAX_HEALTH;
 
 	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
 
 	Tank* _pTarget;
 	float _health;

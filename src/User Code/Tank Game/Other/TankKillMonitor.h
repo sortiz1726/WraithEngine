@@ -34,7 +34,7 @@ public:
 	void setDrawText(bool);
 
 private:
-	virtual void draw2D() override;
+	void draw2D();
 	virtual void alarm0() override;
 
 	bool canSpawnTanks() const;
@@ -43,6 +43,8 @@ private:
 
 private:
 	static const int MAX_NUMBER_OF_ENEMY_TANKS;
+
+	DrawComponent* _pDrawComponent;
 
 	Tank* _pTarget;
 

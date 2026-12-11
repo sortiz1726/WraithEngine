@@ -11,6 +11,8 @@
 
 #include "vmath.h"
 
+#include "DrawComponent.h"
+
 const float Warehouse::adjustedScale = 1.0f / 5.0f;
 
 Warehouse::Warehouse()
@@ -29,6 +31,9 @@ Warehouse::Warehouse()
 
 	setCollidableGroup<Warehouse>();
 	setColliderModel(_pWarehouseGraphicsObject->getModel(), VolumeType::OBB);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 Warehouse::~Warehouse()
@@ -44,7 +49,7 @@ void Warehouse::initialize(const Vect& position, float rotationY, float uniformS
 
 	updateWorldMatrix();
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 	submitCollisionRegistration();
 }
 
@@ -99,7 +104,7 @@ void Warehouse::draw()
 void Warehouse::sceneExit()
 {
 	submitCollisionDeregistration();
-	submitDrawDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 }
 
 #pragma endregion
@@ -127,7 +132,7 @@ void Warehouse::applyDamage(float damage)
 			_pDestroyMonitor->removeBuildingToDestroy(this);
 		}
 		submitCollisionDeregistration();
-		submitDrawDeregistration();
+		_pDrawComponent->submitDrawDeregistration();
 	}
 }
 

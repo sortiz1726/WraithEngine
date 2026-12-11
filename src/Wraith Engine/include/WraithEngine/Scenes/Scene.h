@@ -15,7 +15,7 @@
 
 class SceneRegistrationCommand;
 class UpdateComponent;
-class Drawable;
+class DrawComponent;
 class Alarmable;
 class Inputable;
 class Collidable;
@@ -220,11 +220,11 @@ private:
 	void registerEntity(UpdateComponent*);
 	void deregisterEntity(UpdateComponent*);
 	
-	void registerEntity(Drawable*);
-	void deregisterEntity(Drawable*);
+	void registerEntity(DrawComponent*);
+	void deregisterEntity(DrawComponent*);
 
-	void register2DEntity(Drawable*);
-	void deregister2DEntity(Drawable*);
+	void register2DEntity(DrawComponent*);
+	void deregister2DEntity(DrawComponent*);
 
 	void registerEntity(Alarmable*, const float time, AlarmID);
 	void deregisterEntity(Alarmable*, AlarmID);

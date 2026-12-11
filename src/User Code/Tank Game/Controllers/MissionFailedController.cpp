@@ -1,4 +1,6 @@
 #include "MissionFailedController.h"
+
+#include "DrawComponent.h"
 #include "Sprite.h"
 #include "SpriteString.h"
 #include "SpriteFontManager.h"
@@ -28,8 +30,10 @@ MissionFailedController::MissionFailedController()
 	pSpriteString->set(pFont, "Press Enter to try again", (Wraith::GetWindowWidth() / 2) - 200, xPositionMessage);
 	_messages.push_back(pSpriteString);
 
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
 
-	submitDraw2DRegistration();
 	submitKeyRegistration(AZUL_KEY::KEY_ENTER, InputEvent::KEY_PRESS);
 }
 

@@ -18,7 +18,7 @@ public:
 
 private:
 	void update();
-	virtual void draw() override;
+	void draw();
 	virtual void keyPressed(AZUL_KEY) override;
 
 	void checkKeyboardInput();
@@ -26,6 +26,8 @@ private:
 	void drawTriangle(const Triangle&);
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	CollisionVolumeOBB* _pOBB;
 	GraphicsObject_TextureLight* _pLeaflessTreeGraphicsObject;
 	

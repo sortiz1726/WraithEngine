@@ -11,6 +11,7 @@
 
 // include Component header files
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 BasicCar::BasicCar()
 {
@@ -37,7 +38,9 @@ BasicCar::BasicCar()
 	_pUpdateComponent->setCallback([this](){ update(); });
 	_pUpdateComponent->submitRegistration();
 
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 }
 
 BasicCar::~BasicCar()

@@ -9,6 +9,7 @@
 
 // include Component header files
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 DebugRegistrationCube::DebugRegistrationCube()
 	: _pGraphicsObject_Cube(nullptr),
@@ -27,6 +28,9 @@ DebugRegistrationCube::DebugRegistrationCube()
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
 	setCanDraw(true);
 
 	Trace::out("DebugRegistrationCube: "); setCollidableGroup<DebugRegistrationCube>();
@@ -72,6 +76,9 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 DebugRegistrationCube::~DebugRegistrationCube()
@@ -194,12 +201,12 @@ void DebugRegistrationCube::setCanDraw(bool canDraw)
 	if (_canDraw)
 	{
 		//Trace::out("DebugRegistrationCube: (%s) deregister Update\n", _name.c_str());
-		submitDrawRegistration();
+		_pDrawComponent->submitDrawRegistration();
 	}
 	else
 	{
 		//Trace::out("DebugRegistrationCube: (%s) register Update\n", _name.c_str());
-		submitDrawDeregistration();
+		_pDrawComponent->submitDrawDeregistration();
 	}
 }
 

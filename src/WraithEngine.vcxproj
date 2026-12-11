@@ -273,7 +273,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Alarmable.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\AlarmIDs.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Collidable.h" />
-    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Drawable.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\GameObject.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Inputable.h" />
@@ -322,6 +321,7 @@
     <ClInclude Include="Wraith Engine\src\Drawable2DManager.h" />
     <ClInclude Include="Wraith Engine\src\DrawableAttorney.h" />
     <ClInclude Include="Wraith Engine\src\DrawableManager.h" />
+    <ClInclude Include="Wraith Engine\src\DrawComponent.h" />
     <ClInclude Include="Wraith Engine\src\DrawDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\DrawRegistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\FreezeTime.h" />
@@ -394,6 +394,7 @@
     <Library Include="..\dist\SB6\lib\sb6_Debug.lib" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="DrawComponent.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\AlarmCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\BasicCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\CollisionCar.cpp" />
@@ -514,7 +515,6 @@
     <ClCompile Include="Wraith Engine\src\Colors.cpp" />
     <ClCompile Include="Wraith Engine\src\Draw2DDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\Draw2DRegistrationCommand.cpp" />
-    <ClCompile Include="Wraith Engine\src\Drawable.cpp" />
     <ClCompile Include="Wraith Engine\src\Drawable2DManager.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawableManager.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawDeregistrationCommand.cpp" />

@@ -14,13 +14,15 @@ public:
 	~AlarmCar();
 
 private:
-	virtual void draw() override;
+	void draw();
 
 	virtual void alarm0() override;
 	virtual void alarm1() override;
 	virtual void alarm2() override;
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 };
 #endif // !_AlarmCar

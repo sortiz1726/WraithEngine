@@ -8,6 +8,7 @@
 #include <string>
 
 #include "UpdateComponent.h"
+#include "DrawComponent.h"
 
 AlarmController::AlarmController()
 	: _pTimerSprite(nullptr),
@@ -28,7 +29,9 @@ AlarmController::AlarmController()
 	_pUpdateComponent->setCallback([this]() { update(); });
 	_pUpdateComponent->submitRegistration();
 
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDrawRegistration();
 }
 
 AlarmController::~AlarmController()
