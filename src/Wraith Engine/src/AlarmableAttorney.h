@@ -21,6 +21,7 @@ public:
 		friend class AlarmableManager;
 
 		static void TriggerAlarm(Alarmable* pAlarmable, AlarmID alarmID) { pAlarmable->triggerAlarm(alarmID); }
+		static void TriggerAlarm(AlarmComponent* pAlarmComponent) { pAlarmComponent->triggerAlarm(); }
 	};
 
 	class RegistrationAccess

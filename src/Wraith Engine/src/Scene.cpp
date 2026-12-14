@@ -137,9 +137,9 @@ void Scene::registerEntity(Alarmable* pAlarmable, const float timeDelay, AlarmID
 	_alarmableManager.registerAlarmWithDelayTime(pAlarmable, timeDelay, alarmID);
 }
 
-void Scene::registerEntity(AlarmComponent*, const float time)
+void Scene::registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay)
 {
-	(void)time;
+	_alarmableManager.registerAlarmWithDelayTime(pAlarmComponent, timeDelay);
 }
 
 // TODO: Update to use ONLY AlarmComponent
@@ -148,8 +148,9 @@ void Scene::deregisterEntity(Alarmable* pAlarmable, AlarmID alarmID)
 	_alarmableManager.deregisterAlarm(pAlarmable, alarmID);
 }
 
-void Scene::deregisterEntity(AlarmComponent*)
+void Scene::deregisterEntity(AlarmComponent* pAlarmComponent)
 {
+	_alarmableManager.deregisterAlarm(pAlarmComponent);
 }
 
 // ---> Inputable

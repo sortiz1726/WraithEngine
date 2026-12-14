@@ -230,9 +230,9 @@ private:
 
 	// TODO: Update to use ONLY AlarmComponent
 	void registerEntity(Alarmable*, const float time, AlarmID);
-	void registerEntity(AlarmComponent*, const float time);
+	void registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay);
 	void deregisterEntity(Alarmable*, AlarmID);
-	void deregisterEntity(AlarmComponent*);
+	void deregisterEntity(AlarmComponent* pAlarmComponent);
 
 	void registerEntity(Inputable*, AZUL_KEY, InputEvent);
 	void deregisterEntity(Inputable*, AZUL_KEY, InputEvent);

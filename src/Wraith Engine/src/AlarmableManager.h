@@ -4,13 +4,17 @@
 #include <map>
 #include "AlarmIDs.h"
 
+class AlarmComponent;
+// TODO: Update to use ONLY AlarmComponent
 class Alarmable;
 
 class AlarmableManager
 {
 	typedef float Time;
+	// TODO: Update to use ONLY AlarmComponent
 	typedef std::pair<Alarmable*, AlarmID> AlarmEvent;
 	typedef std::multimap<Time, AlarmEvent> TimeLine;
+	//typedef std::multimap<Time, AlarmComponent*> TimeLine;
 
 public:
 	typedef TimeLine::iterator TimeLineReference;
@@ -23,26 +27,30 @@ public:
 	AlarmableManager& operator=(AlarmableManager&&) = delete;
 	~AlarmableManager();
 
-	/**********************************************************************************************//**
-	 * <summary> Registers an Alarmable entity for an alarm with delay time</summary>
-	 *
-	 * <remarks> </remarks>
-	 *
-	 * <param name="pAlarmable"> a alarmable entity.</param>
-	 * <param name="timeDelay">  The time delay.</param>
-	 * <param name="alarmID">    Identifier for the alarm.</param>
-	 **************************************************************************************************/
+	// TODO: Update to use ONLY AlarmComponent
 	void registerAlarmWithDelayTime(Alarmable* pAlarmable, const float timeDelay, AlarmID alarmID);
 
 	/**********************************************************************************************//**
-	 * <summary> Deregisters an Alarmable entity for an alarm</summary>
+	 * <summary> Registers an AlarmCoomponent for an alarm with delay time</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pAlarmable"> the alarmable entity.</param>
-	 * <param name="alarmID">    Identifier for the alarm.</param>
+	 * <param name="pAlarmComponent"> a AlarmComponent.</param>
+	 * <param name="timeDelay">  The time delay.</param>
 	 **************************************************************************************************/
+	void registerAlarmWithDelayTime(AlarmComponent* pAlarmComponent, const float timeDelay);
+
+	// TODO: Update to use ONLY AlarmComponent
 	void deregisterAlarm(Alarmable* pAlarmable, AlarmID alarmID);
+
+	/**********************************************************************************************//**
+	 * <summary> Deregisters an AlarmComponent for an alarm</summary>
+	 *
+	 * <remarks> </remarks>
+	 *
+	 * <param name="pAlarmComponent"> the AlarmComponent entity.</param>
+	 **************************************************************************************************/
+	void deregisterAlarm(AlarmComponent* pAlarmComponent);
 
 	/**********************************************************************************************//**
 	 * <summary> Process the registered alarms.</summary>

@@ -11,6 +11,7 @@ AlarmableManager::~AlarmableManager()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Register/Deregister Alarm functions
 //-----------------------------------------------------------------------------------------------------------------------------
+// TODO: Update to use ONLY AlarmComponent
 void AlarmableManager::registerAlarmWithDelayTime(Alarmable* pAlarmable, const float timeDelay, AlarmID alarmID)
 {
 	assert(pAlarmable != nullptr);
@@ -21,10 +22,27 @@ void AlarmableManager::registerAlarmWithDelayTime(Alarmable* pAlarmable, const f
 	AlarmableAttorney::FieldAccess::SetDeleteReference(pAlarmable, deleteReference, alarmID);
 }
 
+void AlarmableManager::registerAlarmWithDelayTime(AlarmComponent* pAlarmComponent, const float timeDelay)
+{
+	assert(pAlarmComponent != nullptr);
+	(void)timeDelay;
+	//Time triggerTime = TimeManager::GetTimeInSeconds() + timeDelay;
+
+	//TimeLineReference deleteReference = _alarmTimeLineMap.insert(std::make_pair(triggerTime, pAlarmComponent));
+	//AlarmableAttorney::FieldAccess::SetDeleteReference(pAlarmComponent, deleteReference);
+}
+
+// TODO: Update to use ONLY AlarmComponent
 void AlarmableManager::deregisterAlarm(Alarmable* pAlarmable, AlarmID alarmID)
 {
 	assert(pAlarmable != nullptr);
 	_alarmTimeLineMap.erase(AlarmableAttorney::FieldAccess::GetDeleteReference(pAlarmable, alarmID));
+}
+
+void AlarmableManager::deregisterAlarm(AlarmComponent* pAlarmComponent)
+{
+	assert(pAlarmComponent != nullptr);
+	_alarmTimeLineMap.erase(AlarmableAttorney::FieldAccess::GetDeleteReference(pAlarmComponent));
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
@@ -61,8 +79,11 @@ AlarmableManager::Time AlarmableManager::getTriggerTime(const TimeLineReference&
 
 void AlarmableManager::triggerAndRemoveAlarm(const TimeLineReference& currentAlarmIterator)
 {
+	// TODO: Update to use ONLY AlarmComponent
 	Alarmable* pAlarmable = currentAlarmIterator->second.first;
 	AlarmID alarmID = currentAlarmIterator->second.second;
 	AlarmableAttorney::AlarmAccess::TriggerAlarm(pAlarmable, alarmID);
+	//AlarmComponent* pAlarmComponent = currentAlarmIterator->second;
+	//AlarmableAttorney::AlarmAccess::TriggerAlarm(pAlarmComponent);
 	_alarmTimeLineMap.erase(currentAlarmIterator);
 }
