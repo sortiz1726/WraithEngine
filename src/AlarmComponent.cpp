@@ -11,16 +11,13 @@
 //-----------------------------------------------------------------------------------------------------------------------------
 AlarmComponent::AlarmComponent()
 {
-	// TODO: Update to accept AlarmComponent
-	assert(false);
 	initializeRegistrationData();
 }
 
 void AlarmComponent::initializeRegistrationData()
 {
-	// TODO: Update to accept AlarmComponent
-	//_pAlarmRegistrationCommand = new AlarmRegistrationCommand(this);
-	//_pAlarmDeregistrationCommand = new AlarmDeregistrationCommand(this);
+	_pAlarmRegistrationCommand = new AlarmRegistrationCommand(this);
+	_pAlarmDeregistrationCommand = new AlarmDeregistrationCommand(this);
 	_currentRegistrationState = RegistrationState::CURRENTLY_DEREGISTERED;
 }
 
@@ -43,33 +40,28 @@ void AlarmComponent::submitAlarmRegistration(float timeDelay)
 {
 	assert(_currentRegistrationState == RegistrationState::CURRENTLY_DEREGISTERED);
 	_pAlarmRegistrationCommand->setTimeDelay(timeDelay);
-	// TODO: Update to accept AlarmComponent
-	//SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pAlarmRegistrationCommand);
+	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pAlarmRegistrationCommand);
 	_currentRegistrationState = RegistrationState::PENDING_REGISTRATION;
 }
 
 void AlarmComponent::registerAlarm(float timeDelay)
 {
 	assert(_currentRegistrationState == RegistrationState::PENDING_REGISTRATION);
-	// TODO: Update to accept AlarmComponent
-	(void)timeDelay;
-	//SceneAttorney::RegistrationAccess::RegisterEntity(SceneManager::GetCurrentScene(), this, timeDelay);
+	SceneAttorney::RegistrationAccess::RegisterEntity(SceneManager::GetCurrentScene(), this, timeDelay);
 	_currentRegistrationState = RegistrationState::CURRENTLY_REGISTERED;
 }
 
 void AlarmComponent::submitAlarmDeregistration()
 {
 	assert(_currentRegistrationState == RegistrationState::CURRENTLY_REGISTERED);
-	// TODO: Update to accept AlarmComponent
-	//SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pAlarmDeregistrationCommand);
+	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pAlarmDeregistrationCommand);
 	_currentRegistrationState = RegistrationState::PENDING_DEREGISTRATION;
 }
 
 void AlarmComponent::deregisterAlarm()
 {
 	assert(_currentRegistrationState == RegistrationState::PENDING_DEREGISTRATION);
-	// TODO: Update to accept AlarmComponent
-	//SceneAttorney::RegistrationAccess::DeregisterEntity(SceneManager::GetCurrentScene(), this);
+	SceneAttorney::RegistrationAccess::DeregisterEntity(SceneManager::GetCurrentScene(), this);
 	_currentRegistrationState = RegistrationState::CURRENTLY_DEREGISTERED;
 }
 

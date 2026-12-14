@@ -4,7 +4,10 @@
 #include "SceneRegistrationCommand.h"
 #include "AlarmableManager.h"
 
+// TODO: Update to use ONLY AlarmComponent
+
 class Alarmable;
+class AlarmComponent;
 
 class AlarmRegistrationCommand : public SceneRegistrationCommand
 {
@@ -18,6 +21,7 @@ public:
 	~AlarmRegistrationCommand() = default;
 
 	AlarmRegistrationCommand(Alarmable*, AlarmID);
+	AlarmRegistrationCommand(AlarmComponent* pAlarmComponent);
 
 	void setTimeDelay(const float timeDelay);
 
@@ -26,6 +30,7 @@ public:
 
 private:
 	Alarmable* _pAlarmable;
+	AlarmComponent* _pAlarmComponent;
 	AlarmID _alarmID;
 	float _timeDelay;
 };

@@ -4,6 +4,8 @@
 #include "SceneRegistrationCommand.h"
 #include "AlarmableManager.h"
 
+// TODO: Update to use ONLY AlarmComponent
+class AlarmComponent;
 class Alarmable;
 
 class AlarmDeregistrationCommand : public SceneRegistrationCommand
@@ -17,13 +19,17 @@ public:
 	AlarmDeregistrationCommand& operator=(AlarmDeregistrationCommand&&) = default;
 	~AlarmDeregistrationCommand() = default;
 
+	// TODO: Update to use ONLY AlarmComponent
 	AlarmDeregistrationCommand(Alarmable*, AlarmID);
+	AlarmDeregistrationCommand(AlarmComponent* pAlarmComponent);
 
 	// Inherited via SceneRegistrationCommand
 	virtual void execute() override;
 
 private:
+	// TODO: Update to use ONLY AlarmComponent
 	Alarmable* _pAlarmable;
+	AlarmComponent* _pAlarmComponent;
 	AlarmID _alarmID;
 };
 #endif // !_AlarmDeregistrationCommand
