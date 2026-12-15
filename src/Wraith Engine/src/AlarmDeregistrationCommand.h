@@ -4,7 +4,7 @@
 #include "SceneRegistrationCommand.h"
 #include "AlarmableManager.h"
 
-class Alarmable;
+class AlarmComponent;
 
 class AlarmDeregistrationCommand : public SceneRegistrationCommand
 {
@@ -23,8 +23,6 @@ public:
 	virtual void execute() override;
 
 private:
-	// TODO: Update to use ONLY AlarmComponent
-	Alarmable* _pAlarmable;
 	AlarmComponent* _pAlarmComponent;
 };
 #endif // !_AlarmDeregistrationCommand

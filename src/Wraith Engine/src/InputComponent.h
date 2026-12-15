@@ -52,7 +52,6 @@ public:
 	InputComponent& operator=(InputComponent&& inputComponent) = default;
 	virtual ~InputComponent();
 
-public:
 	// Registration/Deregistration
 
 	/**********************************************************************************************//**
@@ -86,6 +85,25 @@ public:
 	 * <returns> True if register for key with event, false if not.</returns>
 	 **************************************************************************************************/
 	bool isRegisterForKeyWithEvent(AZUL_KEY key, InputEvent eventType);
+
+
+	/**********************************************************************************************//**
+	 * <summary> Set key pressed callback.</summary>
+	 * \ingroup INPUTS
+	 * <remarks> Set user's callback function for key pressed presses </remarks>
+	 *
+	 * <param name="keyPressedCallback"> The key.</param>
+	 **************************************************************************************************/
+	void setkeyReleasedCallback(KeyPressedCallback&& keyPressedCallback) { _keyPressedCallback = std::move(keyPressedCallback); };
+
+	/**********************************************************************************************//**
+	 * <summary> Set key released callback.</summary>
+	 * \ingroup INPUTS
+	 * <remarks> Set user's callback function for key released presses </remarks>
+	 *
+	 * <param name="keyReleasedCallback"> The key.</param>
+	 **************************************************************************************************/
+	void setkeyReleasedCallback(KeyReleasedCallback&& keyReleasedCallback) { _keyReleasedCallback = std::move(keyReleasedCallback); };
 
 private:
 	/**********************************************************************************************//**
@@ -127,7 +145,7 @@ private:
 	/**********************************************************************************************//**
 	 * <summary> Key pressed callback.</summary>
 	 * \ingroup INPUTS
-	 * <remarks> Calls user's callback function in user's GameObject </remarks>
+	 * <remarks> Calls _keyPressedCallback set by the user </remarks>
 	 *
 	 * <param name="key"> The key.</param>
 	 **************************************************************************************************/
@@ -136,15 +154,19 @@ private:
 	/**********************************************************************************************//**
 	 * <summary> Key released callback.</summary>
 	 * \ingroup INPUTS
-	 * <remarks> Calls user's callback function in user's GameObject </remarks>
+	 * <remarks> Calls _keyReleasedCallback set by the user </remarks>
 	 *
 	 * <param name="key"> The key.</param>
 	 **************************************************************************************************/
 	void keyReleased(AZUL_KEY key);
 
 	void deinitializeRegistrationData();
+
 private:
 	InputDataMap _registeredInputKeys;
+
+	KeyPressedCallback _keyPressedCallback;
+	KeyReleasedCallback _keyReleasedCallback;
 
 private:
 	// For personal debugging
