@@ -5,7 +5,9 @@
 #include "AzulCore.h"
 #include "InputTypes.h"
 
+// TODO: Update to use ONLY InputComponent
 class Inputable;
+class InputComponent;
 
 /**********************************************************************************************//**
  * <summary> Manager for single key events.</summary>
@@ -26,7 +28,9 @@ private:
 		KEY_DOWN,
 		KEY_UP
 	};
+	// TODO: Update to use ONLY InputComponent
 	typedef std::list<Inputable*> StorageList;
+	//typedef std::list<InputComponent*> StorageList;
 public:
 	typedef StorageList::iterator StorageListReference;
 
@@ -47,25 +51,31 @@ public:
 	 **************************************************************************************************/
 	SingleKeyEventManager(AZUL_KEY key);
 
+	// TODO: Update to use ONLY InputComponent
+	void registerEntity(Inputable* pInputable, InputEvent inputEvent);
+
+	// TODO: Update to use ONLY InputComponent
+	void deregisterEntity(Inputable* pInputable, InputEvent inputEvent);
+
 	/**********************************************************************************************//**
-	 * <summary> Registers the entity.</summary>
+	 * <summary> Registers the InputComponent.</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pInputable"> the inputable.</param>
-	 * <param name="eventType">  Type of the event.</param>
+	 * <param name="InputComponent"> the InputComponent.</param>
+	 * <param name="inputEvent">  Type of the InputEvent.</param>
 	 **************************************************************************************************/
-	void registerEntity(Inputable* pInputable, InputEvent eventType);
+	void registerEntity(InputComponent* pInputComponent, InputEvent inputEvent);
 
 	/**********************************************************************************************//**
 	 * <summary> Deregisters the entity.</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pInputable"> the inputable.</param>
-	 * <param name="eventType">  Type of the event.</param>
+	 * <param name="pInputComponent"> the InputComponent.</param>
+	 * <param name="inputEvent">  Type of the InputEvent.</param>
 	 **************************************************************************************************/
-	void deregisterEntity(Inputable* pInputable, InputEvent eventType);
+	void deregisterEntity(InputComponent* pInputComponent, InputEvent inputEvent);
 
 	/**********************************************************************************************//**
 	 * <summary> Process the entities.</summary>

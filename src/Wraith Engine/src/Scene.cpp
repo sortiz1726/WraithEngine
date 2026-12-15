@@ -154,18 +154,12 @@ void Scene::deregisterEntity(Inputable* pInputable, AZUL_KEY key, InputEvent eve
 
 void Scene::registerEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
-	(void)pInputComponent;
-	(void)key;
-	(void)inputEvent;
-	//_keyboardEventManager.registerEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);
+	_keyboardEventManager.registerEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);
 }
 
 void Scene::deregisterEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
-	(void)pInputComponent;
-	(void)key;
-	(void)inputEvent;
-	//_keyboardEventManager.deregisterEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);
+	_keyboardEventManager.deregisterEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);
 }
 
 void Scene::executeCommands()

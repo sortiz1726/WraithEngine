@@ -5,7 +5,9 @@
 #include "AzulCore.h"
 #include "InputTypes.h"
 
+// TODO: Update to use ONLY InputComponent
 class Inputable;
+class InputComponent;
 class SingleKeyEventManager;
 
 class KeyboardEventManager
@@ -23,27 +25,33 @@ public:
 	KeyboardEventManager& operator=(KeyboardEventManager&&) = delete;
 	~KeyboardEventManager();
 
-	/**********************************************************************************************//**
-	 * <summary> Registers a inputable entity with key and key event to current scene.</summary>
-	 *
-	 * <remarks> Will internally call on a SingleKeyEventManager</remarks>
-	 *
-	 * <param name="pInputable"> the inputable entity.</param>
-	 * <param name="key">		 The key.</param>
-	 * <param name="eventType">  Type of the event.</param>
-	 **************************************************************************************************/
+	// TODO: Update to use ONLY InputComponent
 	void registerEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType);
 
+	// TODO: Update to use ONLY InputComponent
+	void deregisterEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType);
+
 	/**********************************************************************************************//**
-	 * <summary> Deregisters a inputable entity with key and key event.</summary>
+	 * <summary> Registers a InputComponent with key and key event to current scene.</summary>
 	 *
 	 * <remarks> Will internally call on a SingleKeyEventManager</remarks>
 	 *
-	 * <param name="pInputable"> the inputable entity.</param>
+	 * <param name="pInputComponent"> the InputComponent.</param>
 	 * <param name="key">		 The key.</param>
-	 * <param name="eventType">  Type of the event.</param>
+	 * <param name="inputEvent">  Type of the InputEvent.</param>
 	 **************************************************************************************************/
-	void deregisterEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType);
+	void registerEntityWithKeyAndKeyEvent(InputComponent* pInputComponent, AZUL_KEY key, InputEvent eventType);
+
+	/**********************************************************************************************//**
+	 * <summary> Deregisters a InputComponent with key and key event.</summary>
+	 *
+	 * <remarks> Will internally call on a SingleKeyEventManager</remarks>
+	 *
+	 * <param name="pInputComponent"> the InputComponent.</param>
+	 * <param name="key">		 The key.</param>
+	 * <param name="inputEvent">  Type of the inputEvent.</param>
+	 **************************************************************************************************/
+	void deregisterEntityWithKeyAndKeyEvent(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent);
 	
 	// ---> Registration/Deregistration helper functions
 	StorageMapReference tryToFind(AZUL_KEY);

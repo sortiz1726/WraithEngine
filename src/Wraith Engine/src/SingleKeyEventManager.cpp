@@ -15,6 +15,7 @@ SingleKeyEventManager::~SingleKeyEventManager()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration functions
 //-----------------------------------------------------------------------------------------------------------------------------
+// TODO: Update to use ONLY InputComponent
 void SingleKeyEventManager::registerEntity(Inputable* pInputable, InputEvent eventType)
 {
 	StorageListReference deleteReference;
@@ -34,6 +35,35 @@ void SingleKeyEventManager::deregisterEntity(Inputable* pInputable, InputEvent e
 {
 	StorageListReference deleteRefereence = InputableAttorney::FieldAccess::GetSingleKeyDeleteRerefence(pInputable, _key, eventType);
 	switch (eventType)
+	{
+	case InputEvent::KEY_PRESS:
+		_registeredKeyPressEntites.erase(deleteRefereence);
+		break;
+	case InputEvent::KEY_RELEASE:
+		_registeredKeyReleaseEntites.erase(deleteRefereence);
+		break;
+	}
+}
+
+void SingleKeyEventManager::registerEntity(InputComponent* pInputComponent, InputEvent inputEvent)
+{
+	StorageListReference deleteReference;
+	switch (inputEvent)
+	{
+	case InputEvent::KEY_PRESS:
+		//deleteReference = _registeredKeyPressEntites.insert(_registeredKeyPressEntites.end(), pInputComponent);
+		break;
+	case InputEvent::KEY_RELEASE:
+		//deleteReference = _registeredKeyReleaseEntites.insert(_registeredKeyReleaseEntites.end(), pInputComponent);
+		break;
+	}
+	InputableAttorney::FieldAccess::SetSingleKeyDeleteRerefence(pInputComponent, deleteReference, _key, inputEvent);
+}
+
+void SingleKeyEventManager::deregisterEntity(InputComponent* pInputComponent, InputEvent inputEvent)
+{
+	StorageListReference deleteRefereence = InputableAttorney::FieldAccess::GetSingleKeyDeleteRerefence(pInputComponent, _key, inputEvent);
+	switch (inputEvent)
 	{
 	case InputEvent::KEY_PRESS:
 		_registeredKeyPressEntites.erase(deleteRefereence);
@@ -74,7 +104,9 @@ bool SingleKeyEventManager::isKeyPressed(KeyState currentKeyState) const
 
 void SingleKeyEventManager::processKeyPressedEntities()
 {
+	// TODO: Update to use ONLY InputComponent
 	for (Inputable* pInputable : _registeredKeyPressEntites)
+	//for (InputComponent* InputComponent : _registeredKeyPressEntites)
 	{
 		InputableAttorney::InputAccess::KeyPressed(pInputable, _key);
 	}
@@ -87,7 +119,9 @@ bool SingleKeyEventManager::isKeyReleased(KeyState currentKeyState) const
 
 void SingleKeyEventManager::processKeyReleasedEntities()
 {
+	// TODO: Update to use ONLY InputComponent
 	for (Inputable* pInputable : _registeredKeyReleaseEntites)
+	//for (InputComponent* pInputComponent : _registeredKeyReleaseEntites)
 	{
 		InputableAttorney::InputAccess::KeyReleased(pInputable, _key);
 	}
