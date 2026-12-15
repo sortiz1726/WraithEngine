@@ -331,6 +331,7 @@
     <ClInclude Include="Wraith Engine\src\GameObjectExitCommand.h" />
     <ClInclude Include="Wraith Engine\src\ImageManagerAttorney.h" />
     <ClInclude Include="Wraith Engine\src\InputableAttorney.h" />
+    <ClInclude Include="Wraith Engine\src\InputComponent.h" />
     <ClInclude Include="Wraith Engine\src\KeyboardEventManager.h" />
     <ClInclude Include="Wraith Engine\src\KeyDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\KeyRegistrationCommand.h" />
@@ -395,6 +396,7 @@
   <ItemGroup>
     <ClCompile Include="AlarmComponent.cpp" />
     <ClCompile Include="DrawComponent.cpp" />
+    <ClCompile Include="InputComponent.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\AlarmCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\BasicCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\CollisionCar.cpp" />
