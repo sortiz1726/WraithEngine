@@ -39,7 +39,7 @@ Bomber::Bomber()
 
 	_pAlarmComponent = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent->setCallback([this]() { alarm0(); });
-	_pAlarmComponent->submitAlarmRegistration(_timer);
+	_pAlarmComponent->submitRegistration(_timer);
 }
 
 Bomber::~Bomber()
@@ -77,7 +77,7 @@ void Bomber::alarm0()
 {
 	aquirePosition(_pTarget->getTankPosition());
 	fire();
-	_pAlarmComponent->submitAlarmRegistration(_timer);
+	_pAlarmComponent->submitRegistration(_timer);
 }
 
 void Bomber::aquirePosition(const Vect& position)

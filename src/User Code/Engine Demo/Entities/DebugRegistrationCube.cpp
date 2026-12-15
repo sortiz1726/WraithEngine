@@ -34,7 +34,7 @@ DebugRegistrationCube::DebugRegistrationCube()
 
 	_pAlarmComponent0 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent0->setCallback([this]() { alarm0(); });
-	_pAlarmComponent0->submitAlarmRegistration(3.0f);
+	_pAlarmComponent0->submitRegistration(3.0f);
 
 	_pAlarmComponent1 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent1->setCallback([this]() { alarm1(); });
@@ -89,15 +89,15 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 
 	_pAlarmComponent0 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent0->setCallback([this]() { alarm0(); });
-	_pAlarmComponent0->submitAlarmRegistration(_updateToggleAlarmTime);
+	_pAlarmComponent0->submitRegistration(_updateToggleAlarmTime);
 
 	_pAlarmComponent1 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent1->setCallback([this]() { alarm1(); });
-	_pAlarmComponent1->submitAlarmRegistration(_drawToggleAlarmTime);
+	_pAlarmComponent1->submitRegistration(_drawToggleAlarmTime);
 
 	_pAlarmComponent2 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent2->setCallback([this]() { alarm2(); });
-	_pAlarmComponent1->submitAlarmRegistration(_resetPositionAlarmTime);
+	_pAlarmComponent1->submitRegistration(_resetPositionAlarmTime);
 }
 
 DebugRegistrationCube::~DebugRegistrationCube()
@@ -177,7 +177,7 @@ void DebugRegistrationCube::alarm0()
 	float timeDelay = _updateToggleAlarmTime;
 	//Trace::out("DebugRegistrationCube: (%s) Alarm0 triggered, will trigger again in %f\n", _name.c_str(), timeDelay);
 	toggleUpdate();
-	_pAlarmComponent0->submitAlarmRegistration(timeDelay);
+	_pAlarmComponent0->submitRegistration(timeDelay);
 }
 
 void DebugRegistrationCube::toggleUpdate()
@@ -206,7 +206,7 @@ void DebugRegistrationCube::alarm1()
 	float timeDelay = _drawToggleAlarmTime;
 	//Trace::out("DebugRegistrationCube: (%s) Alarm1 triggered, will trigger again in %f\n", _name.c_str(), timeDelay);
 	toggleDraw();
-	_pAlarmComponent1->submitAlarmRegistration(timeDelay);
+	_pAlarmComponent1->submitRegistration(timeDelay);
 }
 
 void DebugRegistrationCube::toggleDraw()
@@ -234,7 +234,7 @@ void DebugRegistrationCube::alarm2()
 	float timeDelay = _resetPositionAlarmTime;
 	//Trace::out("DebugRegistrationCube: (%s) Alarm2 triggered, will trigger again in %f\n", _name.c_str(), timeDelay);
 	setPosition(_startPosition);
-	_pAlarmComponent2->submitAlarmRegistration(timeDelay);
+	_pAlarmComponent2->submitRegistration(timeDelay);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------

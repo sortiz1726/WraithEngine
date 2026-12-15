@@ -123,7 +123,7 @@ void Turret::collision(Bullet*)
 // ---> Alarms
 void Turret::alarm1()
 {
-	_pAlarmComponent->submitAlarmRegistration(0.5f);
+	_pAlarmComponent->submitRegistration(0.5f);
 	_canFire = true;
 }
 
@@ -136,7 +136,7 @@ void Turret::sceneEntry()
 	setCollidableGroup<Turret>();
 	submitCollisionRegistration();
 
-	_pAlarmComponent->submitAlarmRegistration(1.0f);
+	_pAlarmComponent->submitRegistration(1.0f);
 }
 
 void Turret::sceneExit()
@@ -146,7 +146,7 @@ void Turret::sceneExit()
 
 	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		_pAlarmComponent->submitAlarmDeregistration();
+		_pAlarmComponent->submitDeregistration();
 	}
 
 	submitCollisionDeregistration();

@@ -36,7 +36,7 @@ void AlarmComponent::deinitializeRegistrationData()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration functions
 //-----------------------------------------------------------------------------------------------------------------------------
-void AlarmComponent::submitAlarmRegistration(float timeDelay)
+void AlarmComponent::submitRegistration(float timeDelay)
 {
 	assert(_currentRegistrationState == RegistrationState::CURRENTLY_DEREGISTERED);
 	_pAlarmRegistrationCommand->setTimeDelay(timeDelay);
@@ -51,7 +51,7 @@ void AlarmComponent::registerAlarm(float timeDelay)
 	_currentRegistrationState = RegistrationState::CURRENTLY_REGISTERED;
 }
 
-void AlarmComponent::submitAlarmDeregistration()
+void AlarmComponent::submitDeregistration()
 {
 	assert(_currentRegistrationState == RegistrationState::CURRENTLY_REGISTERED);
 	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pAlarmDeregistrationCommand);

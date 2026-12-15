@@ -40,7 +40,7 @@ AlarmCar::AlarmCar()
 
 	_pAlarmComponent0 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent0->setCallback([this]() { alarm0(); });
-	_pAlarmComponent0->submitAlarmRegistration(3.0f);
+	_pAlarmComponent0->submitRegistration(3.0f);
 	
 	_pAlarmComponent1 = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent1->setCallback([this]() { alarm1(); });
@@ -71,7 +71,7 @@ void AlarmCar::alarm0()
 	_pCarGraphicsObject->SetWorld(translation);
 
 	// set alarm 1 to trigger in 1 second
-	_pAlarmComponent1->submitAlarmRegistration(1.0f);
+	_pAlarmComponent1->submitRegistration(1.0f);
 }
 
 void AlarmCar::alarm1()
@@ -82,7 +82,7 @@ void AlarmCar::alarm1()
 	_pCarGraphicsObject->SetWorld(translation);
 
 	// set alarm 2 to trigger in 2 second
-	_pAlarmComponent2->submitAlarmRegistration(2.0f);
+	_pAlarmComponent2->submitRegistration(2.0f);
 }
 
 void AlarmCar::alarm2()
@@ -93,5 +93,5 @@ void AlarmCar::alarm2()
 	_pCarGraphicsObject->SetWorld(translation);
 
 	// set alarm 0 to trigger in 3 second
-	_pAlarmComponent0->submitAlarmRegistration(3.0f);
+	_pAlarmComponent0->submitRegistration(3.0f);
 }

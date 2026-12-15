@@ -43,7 +43,7 @@ void GameController::update()
 
 void GameController::alarm0()
 {
-	_pAlarmComponent->submitAlarmRegistration(3.0f);
+	_pAlarmComponent->submitRegistration(3.0f);
 }
 
 #pragma endregion

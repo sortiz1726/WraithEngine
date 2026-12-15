@@ -211,7 +211,7 @@ void Bullet::sceneExit()
 
 	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		_pAlarmComponent->submitAlarmDeregistration();
+		_pAlarmComponent->submitDeregistration();
 	}
 
 	submitCollisionDeregistration();
@@ -225,7 +225,7 @@ void Bullet::sceneEntry()
 {
 	_pUpdateComponent->submitRegistration();
 	_pDrawComponent->submitDrawRegistration();
-	_pAlarmComponent->submitAlarmRegistration(Bullet::MAX_LIFESPAN);
+	_pAlarmComponent->submitRegistration(Bullet::MAX_LIFESPAN);
 
 	setCollidableGroup<Bullet>();
 	submitCollisionRegistration();

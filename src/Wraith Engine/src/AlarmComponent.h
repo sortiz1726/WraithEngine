@@ -34,14 +34,14 @@ public:
 	 *
 	 * <param name="timeDelay"> The time delay.</param>
 	 **************************************************************************************************/
-	void submitAlarmRegistration(float timeDelay);
+	void submitRegistration(float timeDelay);
 
 	/**********************************************************************************************//**
 	 * <summary> Submit alarm deregistration to the current scene.</summary>
 	 * \ingroup ALARMS
 	 * <remarks> </remarks>
 	 **************************************************************************************************/
-	void submitAlarmDeregistration();
+	void submitDeregistration();
 
 	/**********************************************************************************************//**
 	 * <summary> Query if 'alarmID' is registered.</summary>

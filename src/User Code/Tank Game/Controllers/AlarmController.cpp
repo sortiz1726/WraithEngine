@@ -57,7 +57,7 @@ void AlarmController::startTimer()
 	if (!_pAlarmComponent->isRegisteredForAlarm())
 	{
 		_time = _triggerTime;
-		_pAlarmComponent->submitAlarmRegistration(_time);
+		_pAlarmComponent->submitRegistration(_time);
 	}
 }
 

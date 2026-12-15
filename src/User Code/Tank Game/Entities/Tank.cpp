@@ -251,7 +251,7 @@ void Tank::sceneExit()
 
 	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		_pAlarmComponent->submitAlarmDeregistration();
+		_pAlarmComponent->submitDeregistration();
 	}
 
 	submitCollisionDeregistration();
@@ -341,7 +341,7 @@ void Tank::reloadBullets()
 {
 	if (!_pAlarmComponent->isRegisteredForAlarm())
 	{
-		_pAlarmComponent->submitAlarmRegistration(3.0f);
+		_pAlarmComponent->submitRegistration(3.0f);
 		_bulletCount = 0;
 	}
 }

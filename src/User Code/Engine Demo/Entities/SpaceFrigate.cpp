@@ -235,7 +235,7 @@ void SpaceFrigate::alarm0()
 	printCurrentTime();
 	Trace::out("SpaceFrigate: (%s) Alarm0 triggered, will trigger again\n", _name.c_str());
 	//toggleUpdate();
-	_pAlarmComponent->submitAlarmRegistration(4.0f);
+	_pAlarmComponent->submitRegistration(4.0f);
 }
 
 void SpaceFrigate::keyPressed(AZUL_KEY key)

@@ -33,7 +33,7 @@ TankKillMonitor::TankKillMonitor()
 
 	_pAlarmComponent = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent->setCallback([this]() { alarm0(); });
-	_pAlarmComponent->submitAlarmRegistration(3.0f);
+	_pAlarmComponent->submitRegistration(3.0f);
 }
 
 TankKillMonitor::~TankKillMonitor()
@@ -59,7 +59,7 @@ void TankKillMonitor::alarm0()
 	{
 		spawnTanks();
 	}
-	_pAlarmComponent->submitAlarmRegistration(3.0f);
+	_pAlarmComponent->submitRegistration(3.0f);
 }
 
 #pragma endregion

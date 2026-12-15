@@ -82,14 +82,14 @@ void TankControllerAI::alarm0()
 
 void TankControllerAI::resetFireBulletAlarm()
 {
-	_pAlarmComponent->submitAlarmRegistration(_fireDelay);
+	_pAlarmComponent->submitRegistration(_fireDelay);
 }
 
 void TankControllerAI::cancelFireBulletAlarm()
 {
 	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		_pAlarmComponent->submitAlarmDeregistration();
+		_pAlarmComponent->submitDeregistration();
 	}
 }
 
