@@ -15,6 +15,7 @@
 
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 const float Bullet::MAX_LIFESPAN = 10.0f;
 const float Bullet::ADJUSTED_SCALE = 5.0f;
@@ -40,6 +41,9 @@ Bullet::Bullet()
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
 }
 
 Bullet::~Bullet()
@@ -205,9 +209,9 @@ void Bullet::sceneExit()
 	_pUpdateComponent->submitDeregistration();
 	_pDrawComponent->submitDrawDeregistration();
 
-	if (isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_0);
+		_pAlarmComponent->submitAlarmDeregistration();
 	}
 
 	submitCollisionDeregistration();
@@ -221,7 +225,7 @@ void Bullet::sceneEntry()
 {
 	_pUpdateComponent->submitRegistration();
 	_pDrawComponent->submitDrawRegistration();
-	submitAlarmRegistration(Bullet::MAX_LIFESPAN, AlarmID::ALARM_0);
+	_pAlarmComponent->submitAlarmRegistration(Bullet::MAX_LIFESPAN);
 
 	setCollidableGroup<Bullet>();
 	submitCollisionRegistration();

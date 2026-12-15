@@ -131,21 +131,9 @@ void Scene::deregister2DEntity(DrawComponent* pDrawComponent)
 }
 
 // ---> Alarmable
-// TODO: Update to use ONLY AlarmComponent
-void Scene::registerEntity(Alarmable* pAlarmable, const float timeDelay, AlarmID alarmID)
-{
-	_alarmableManager.registerAlarmWithDelayTime(pAlarmable, timeDelay, alarmID);
-}
-
 void Scene::registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay)
 {
 	_alarmableManager.registerAlarmWithDelayTime(pAlarmComponent, timeDelay);
-}
-
-// TODO: Update to use ONLY AlarmComponent
-void Scene::deregisterEntity(Alarmable* pAlarmable, AlarmID alarmID)
-{
-	_alarmableManager.deregisterAlarm(pAlarmable, alarmID);
 }
 
 void Scene::deregisterEntity(AlarmComponent* pAlarmComponent)

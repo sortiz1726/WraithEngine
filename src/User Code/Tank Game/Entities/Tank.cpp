@@ -25,6 +25,7 @@
 
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 const float Tank::MAX_HEALTH = 100.0f;
 const float Tank::MAX_SPEED = 12.0f;
@@ -52,6 +53,9 @@ Tank::Tank()
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm1(); });
 }
 
 void Tank::initializeTankParts()
@@ -245,9 +249,9 @@ void Tank::sceneExit()
 	_pUpdateComponent->submitDeregistration();
 	_pDrawComponent->submitDrawDeregistration();
 
-	if (isRegisteredForAlarm(AlarmID::ALARM_1))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_1);
+		_pAlarmComponent->submitAlarmDeregistration();
 	}
 
 	submitCollisionDeregistration();
@@ -335,9 +339,9 @@ void Tank::fireBullet()
 
 void Tank::reloadBullets()
 {
-	if (!isRegisteredForAlarm(AlarmID::ALARM_1))
+	if (!_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmRegistration(3.0f, AlarmID::ALARM_1);
+		_pAlarmComponent->submitAlarmRegistration(3.0f);
 		_bulletCount = 0;
 	}
 }

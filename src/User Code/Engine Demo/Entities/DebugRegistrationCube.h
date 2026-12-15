@@ -37,12 +37,12 @@ public:
 	void toggleCollision();
 
 private:
-	// Inherited via GameObject Properties
 	void update();
 	void draw();
-	virtual void alarm0() override;
-	virtual void alarm1() override;
-	virtual void alarm2() override;
+	void alarm0();
+	void alarm1();
+	void alarm2();
+	// Inherited via GameObject Properties
 	virtual void keyPressed(AZUL_KEY) override;
 	virtual void keyReleased(AZUL_KEY) override;
 
@@ -57,6 +57,9 @@ private:
 private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent0;
+	AlarmComponent* _pAlarmComponent1;
+	AlarmComponent* _pAlarmComponent2;
 
 	GraphicsObject_TextureLight* _pGraphicsObject_Cube;
 	// DebugRegistrationCube scale, rotation, position

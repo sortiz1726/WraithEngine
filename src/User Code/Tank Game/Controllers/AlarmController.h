@@ -25,7 +25,7 @@ public:
 private:
 	void update();
 	void draw2D();
-	virtual void alarm0() override;
+	void alarm0();
 
 	void updateTimer();
 	std::string secondsToTime(float seconds);
@@ -33,6 +33,7 @@ private:
 private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	SpriteString* _pTimerSprite;
 	SpriteString* _pMessage;

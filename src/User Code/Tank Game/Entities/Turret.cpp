@@ -16,6 +16,7 @@
 
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 const float Turret::MAX_HEALTH = 20.0f;
 
@@ -36,6 +37,9 @@ Turret::Turret()
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent = AddNewComponent <AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm1(); });
 }
 
 void Turret::initializeTurretParts()
@@ -119,7 +123,7 @@ void Turret::collision(Bullet*)
 // ---> Alarms
 void Turret::alarm1()
 {
-	submitAlarmRegistration(0.5f, AlarmID::ALARM_1);
+	_pAlarmComponent->submitAlarmRegistration(0.5f);
 	_canFire = true;
 }
 
@@ -132,7 +136,7 @@ void Turret::sceneEntry()
 	setCollidableGroup<Turret>();
 	submitCollisionRegistration();
 
-	submitAlarmRegistration(1.0f, AlarmID::ALARM_1);
+	_pAlarmComponent->submitAlarmRegistration(1.0f);
 }
 
 void Turret::sceneExit()
@@ -140,9 +144,9 @@ void Turret::sceneExit()
 	_pUpdateComponent->submitDeregistration();
 	_pDrawComponent->submitDrawDeregistration();
 
-	if (isRegisteredForAlarm(AlarmID::ALARM_1))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_1);
+		_pAlarmComponent->submitAlarmDeregistration();
 	}
 
 	submitCollisionDeregistration();

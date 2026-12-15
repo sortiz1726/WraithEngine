@@ -59,7 +59,7 @@ public:
 private:
 	void update();
 	void draw();
-	virtual void alarm1() override;
+	void alarm1();
 
 	void updateTurretWorldMatrix();
 
@@ -77,6 +77,7 @@ private:
 
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	Tank* _pTarget;
 	float _health;

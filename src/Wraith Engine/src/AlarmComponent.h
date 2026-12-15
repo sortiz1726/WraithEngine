@@ -101,8 +101,6 @@ private:
 	void initializeRegistrationData();
 	void deinitializeRegistrationData();
 
-	void incrementAlarmID(AlarmID& currentID);
-
 private:
 	AlarmCallback _callback;
 

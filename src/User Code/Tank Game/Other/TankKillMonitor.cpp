@@ -9,6 +9,7 @@
 #include "Wraith.h"
 #include "GameController.h"
 #include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 #include <cstdlib>
 
@@ -30,7 +31,9 @@ TankKillMonitor::TankKillMonitor()
 	_pDrawComponent->setCallback2D([this]() { draw2D(); });
 	_pDrawComponent->submitDraw2DRegistration();
 
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
+	_pAlarmComponent->submitAlarmRegistration(3.0f);
 }
 
 TankKillMonitor::~TankKillMonitor()
@@ -56,7 +59,7 @@ void TankKillMonitor::alarm0()
 	{
 		spawnTanks();
 	}
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent->submitAlarmRegistration(3.0f);
 }
 
 #pragma endregion

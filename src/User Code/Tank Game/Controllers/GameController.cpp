@@ -6,6 +6,7 @@
 #include "MissionFailed.h"
 
 #include "UpdateComponent.h"
+#include "AlarmComponent.h"
 
 GameController::GameController()
 	: _pTarget(nullptr),
@@ -14,6 +15,9 @@ GameController::GameController()
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
 	_pUpdateComponent->submitRegistration();
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
 }
 
 GameController::~GameController()
@@ -39,7 +43,7 @@ void GameController::update()
 
 void GameController::alarm0()
 {
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent->submitAlarmRegistration(3.0f);
 }
 
 #pragma endregion

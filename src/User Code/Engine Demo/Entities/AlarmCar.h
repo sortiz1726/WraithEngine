@@ -16,12 +16,15 @@ public:
 private:
 	void draw();
 
-	virtual void alarm0() override;
-	virtual void alarm1() override;
-	virtual void alarm2() override;
+	void alarm0();
+	void alarm1();
+	void alarm2();
 
 private:
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent0;
+	AlarmComponent* _pAlarmComponent1;
+	AlarmComponent* _pAlarmComponent2;
 
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 };

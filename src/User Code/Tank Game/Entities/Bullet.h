@@ -63,7 +63,7 @@ public:
 private:
 	void update();
 	void draw();
-	virtual void alarm0() override;
+	void alarm0();
 	
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
@@ -77,6 +77,7 @@ private:
 	
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	// Bullet Properties
 	float _speed;

@@ -11,6 +11,7 @@
 #include "ScreenLog.h"
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 Bullet* pSOMEBULLET = nullptr;
 
@@ -36,7 +37,9 @@ Bomber::Bomber()
 	_pDrawComponent->setCallback([this]() { draw(); });
 	_pDrawComponent->submitDrawRegistration();
 
-	submitAlarmRegistration(_timer, AlarmID::ALARM_0);
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
+	_pAlarmComponent->submitAlarmRegistration(_timer);
 }
 
 Bomber::~Bomber()
@@ -74,7 +77,7 @@ void Bomber::alarm0()
 {
 	aquirePosition(_pTarget->getTankPosition());
 	fire();
-	submitAlarmRegistration(_timer, AlarmID::ALARM_0);
+	_pAlarmComponent->submitAlarmRegistration(_timer);
 }
 
 void Bomber::aquirePosition(const Vect& position)

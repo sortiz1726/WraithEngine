@@ -104,7 +104,7 @@ public:
 private:
 	void update();
 	void draw();
-	virtual void alarm1() override;
+	void alarm1();
 
 	void updateTankWorldMatrix();
 	void updateTankCamera();
@@ -125,6 +125,7 @@ private:
 
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	TankController* _pController;
 	Tank* _pTarget;

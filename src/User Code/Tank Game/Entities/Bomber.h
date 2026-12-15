@@ -21,7 +21,7 @@ public:
 private:
 	void update();
 	void draw();
-	virtual void alarm0();
+	void alarm0();
 
 	void aquirePosition(const Vect& position);
 	void fire();
@@ -29,6 +29,7 @@ private:
 private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	Tank* _pTarget;
 	Vect _targetPosition;

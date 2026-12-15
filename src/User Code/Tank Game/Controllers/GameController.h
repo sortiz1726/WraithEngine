@@ -31,7 +31,7 @@ public:
 
 private:
 	void update();
-	virtual void alarm0() override;
+	void alarm0();
 
 	void goToNextScene();
 	void clearScenePointers();
@@ -39,6 +39,7 @@ private:
 
 private:
 	UpdateComponent* _pUpdateComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	Tank* _pTarget;
 	Scene* _pCurrentScene;

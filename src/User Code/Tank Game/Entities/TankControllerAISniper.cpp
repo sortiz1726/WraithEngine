@@ -8,6 +8,7 @@
 #include <cmath>
 
 #include "UpdateComponent.h"
+#include "AlarmComponent.h"
 
 const TankControlType TankControllerAISniper::CONTROL_TYPE = TankControlType::AI_SNIPER_CONTROL;
 
@@ -15,6 +16,9 @@ TankControllerAISniper::TankControllerAISniper()
 {
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this]() { update(); });
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
 }
 
 void TankControllerAISniper::initialize()
@@ -80,14 +84,14 @@ void TankControllerAISniper::alarm0()
 
 void TankControllerAISniper::resetFireBulletAlarm()
 {
-	submitAlarmRegistration(_fireDelay, AlarmID::ALARM_0);
+	_pAlarmComponent->submitAlarmRegistration(_fireDelay);
 }
 
 void TankControllerAISniper::cancelFireBulletAlarm()
 {
-	if (isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_0);
+		_pAlarmComponent->submitAlarmDeregistration();
 	}
 }
 

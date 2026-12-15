@@ -12,6 +12,7 @@
 // include Component header files
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 SpaceFrigate::SpaceFrigate()
 	: _pGraphicsObject_SpaceFrigate(nullptr),
@@ -68,6 +69,9 @@ SpaceFrigate::SpaceFrigate()
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
 	_pDrawComponent->submitDrawRegistration();
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() {});
 
 	//printCurrentTime();
 	//submitAlarmRegistration(1.0f, AlarmID::ALARM_0);
@@ -231,7 +235,7 @@ void SpaceFrigate::alarm0()
 	printCurrentTime();
 	Trace::out("SpaceFrigate: (%s) Alarm0 triggered, will trigger again\n", _name.c_str());
 	//toggleUpdate();
-	submitAlarmRegistration(4.0f, AlarmID::ALARM_0);
+	_pAlarmComponent->submitAlarmRegistration(4.0f);
 }
 
 void SpaceFrigate::keyPressed(AZUL_KEY key)

@@ -8,7 +8,7 @@
 class TankControllerAICharger : public TankController, public GameObject
 {
 public:
-	TankControllerAICharger() = default;
+	TankControllerAICharger();
 	TankControllerAICharger(const TankControllerAICharger&) = default;
 	TankControllerAICharger& operator=(const TankControllerAICharger&) = default;
 	TankControllerAICharger(TankControllerAICharger&&) = default;
@@ -24,7 +24,7 @@ public:
 
 private:
 	void update();
-	virtual void alarm0() override;
+	void alarm0();
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
 
@@ -39,6 +39,7 @@ private:
 	static const TankControlType CONTROL_TYPE;
 
 	UpdateComponent* _pUpdateComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	Tank* _pTank;
 	float _fireDelay;
