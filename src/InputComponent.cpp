@@ -140,6 +140,8 @@ bool InputComponent::isIteratorValid(const InputDataMap::iterator& iterator) con
 InputComponent::RegistrationData InputComponent::createRegistrationData(AZUL_KEY key, InputEvent eventType)
 {
 	RegistrationData data;
+	(void)key;
+	(void)eventType;
 	// TODO: Update to use ONLY InputComponent
 	//data._pKeyRegistrationCommand = new KeyRegistrationCommand(this, key, eventType);
 	//data._pKeyDeregistrationCommand = new KeyDeregistrationCommand(this, key, eventType);
@@ -147,19 +149,16 @@ InputComponent::RegistrationData InputComponent::createRegistrationData(AZUL_KEY
 	return data;
 }
 
-//-----------------------------------------------------------------------------------------------------------------------------
-// To be implemented by user in object derived from GameObject (NOT directly derived from InputComponent)
-//-----------------------------------------------------------------------------------------------------------------------------
-void InputComponent::keyPressed(AZUL_KEY)
+
+void InputComponent::keyPressed(AZUL_KEY key)
 {
-	// Does nothing
+	_keyPressedCallback(key);
 }
 
-void InputComponent::keyReleased(AZUL_KEY)
+void InputComponent::keyReleased(AZUL_KEY key)
 {
-	// Does nothing
+	_keyReleasedCallback(key);
 }
-
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // For personal debugging

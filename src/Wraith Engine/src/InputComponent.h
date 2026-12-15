@@ -94,7 +94,7 @@ public:
 	 *
 	 * <param name="keyPressedCallback"> The key.</param>
 	 **************************************************************************************************/
-	void setkeyReleasedCallback(KeyPressedCallback&& keyPressedCallback) { _keyPressedCallback = std::move(keyPressedCallback); };
+	void setkeyPressedCallback(KeyPressedCallback&& keyPressedCallback) { _keyPressedCallback = std::move(keyPressedCallback); };
 
 	/**********************************************************************************************//**
 	 * <summary> Set key released callback.</summary>
