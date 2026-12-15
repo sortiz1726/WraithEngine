@@ -45,7 +45,7 @@ private:
 	typedef std::pair<InputDataMap::key_type, InputDataMap::mapped_type> MapPair;
 
 public:
-	InputComponent();
+	InputComponent() = default;
 	InputComponent(const InputComponent& inputComponent) = default;
 	InputComponent& operator=(const InputComponent& inputComponent) = default;
 	InputComponent(InputComponent&& inputComponent) = default;

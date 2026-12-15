@@ -5,10 +5,6 @@
 #include "KeyRegistrationCommand.h"
 #include "KeyDeregistrationCommand.h"
 
-InputComponent::InputComponent()
-{
-}
-
 InputComponent::~InputComponent()
 {
 	InputComponent::DebugPrint("Destructor Called");
@@ -28,106 +24,102 @@ void InputComponent::deinitializeRegistrationData()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration functions
 //-----------------------------------------------------------------------------------------------------------------------------
-void InputComponent::submitKeyRegistration(AZUL_KEY key, InputEvent eventType)
+void InputComponent::submitKeyRegistration(AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 
 	assert(data._currentRegistrationState == RegistrationState::CURRENTLY_DEREGISTERED);
-	// TODO: Update to use ONLY InputComponent
-	//SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), data._pKeyRegistrationCommand);
+	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), data._pKeyRegistrationCommand);
 	data._currentRegistrationState = RegistrationState::PENDING_REGISTRATION;
 }
 
-void InputComponent::registerKey(AZUL_KEY key, InputEvent eventType)
+void InputComponent::registerKey(AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 
 	assert(data._currentRegistrationState == RegistrationState::PENDING_REGISTRATION);
-	// TODO: Update to use ONLY InputComponent
-	//SceneAttorney::RegistrationAccess::RegisterEntity(SceneManager::GetCurrentScene(), this, key, eventType);
+	SceneAttorney::RegistrationAccess::RegisterEntity(SceneManager::GetCurrentScene(), this, key, inputEvent);
 	data._currentRegistrationState = RegistrationState::CURRENTLY_REGISTERED;
 }
 
-void InputComponent::submitKeyDeregistration(AZUL_KEY key, InputEvent eventType)
+void InputComponent::submitKeyDeregistration(AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 
 	assert(data._currentRegistrationState == RegistrationState::CURRENTLY_REGISTERED);
-	// TODO: Update to use ONLY InputComponent
-	//SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), data._pKeyDeregistrationCommand);
+	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), data._pKeyDeregistrationCommand);
 	data._currentRegistrationState = RegistrationState::PENDING_DEREGISTRATION;
 }
 
-bool InputComponent::isRegisterForKeyWithEvent(AZUL_KEY key, InputEvent eventType)
+bool InputComponent::isRegisterForKeyWithEvent(AZUL_KEY key, InputEvent inputEvent)
 {
-	return getRegistrationData(key, eventType)._currentRegistrationState == RegistrationState::CURRENTLY_REGISTERED;
+	return getRegistrationData(key, inputEvent)._currentRegistrationState == RegistrationState::CURRENTLY_REGISTERED;
 }
 
-void InputComponent::deregisterKey(AZUL_KEY key, InputEvent eventType)
+void InputComponent::deregisterKey(AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 
 	assert(data._currentRegistrationState == RegistrationState::PENDING_DEREGISTRATION);
-	// TODO: Update to use ONLY InputComponent
-	//SceneAttorney::RegistrationAccess::DeregisterEntity(SceneManager::GetCurrentScene(), this, key, eventType);
+	SceneAttorney::RegistrationAccess::DeregisterEntity(SceneManager::GetCurrentScene(), this, key, inputEvent);
 	data._currentRegistrationState = RegistrationState::CURRENTLY_DEREGISTERED;
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Setter/Getter Terminate Reference
 //-----------------------------------------------------------------------------------------------------------------------------
-void InputComponent::setKeyboardDeleteReference(const KeyboardEventManager::StorageMapReference& keyboardReference, AZUL_KEY key, InputEvent eventType)
+void InputComponent::setKeyboardDeleteReference(const KeyboardEventManager::StorageMapReference& keyboardReference, AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 	data._keyboardDeleteReference = keyboardReference;
 }
 
-KeyboardEventManager::StorageMapReference InputComponent::getKeyboardDeleteReference(AZUL_KEY key, InputEvent eventType)
+KeyboardEventManager::StorageMapReference InputComponent::getKeyboardDeleteReference(AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 	return data._keyboardDeleteReference;
 }
 
-void InputComponent::setSingleKeyDeleteReference(const SingleKeyEventManager::StorageListReference& singleKeyReference, AZUL_KEY key, InputEvent eventType)
+void InputComponent::setSingleKeyDeleteReference(const SingleKeyEventManager::StorageListReference& singleKeyReference, AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 	data._singleKeyDeleteReference = singleKeyReference;
 }
 
-SingleKeyEventManager::StorageListReference InputComponent::getSingleKeyDeleteReference(AZUL_KEY key, InputEvent eventType)
+SingleKeyEventManager::StorageListReference InputComponent::getSingleKeyDeleteReference(AZUL_KEY key, InputEvent inputEvent)
 {
-	RegistrationData& data = getRegistrationDataReference(key, eventType);
+	RegistrationData& data = getRegistrationDataReference(key, inputEvent);
 	return data._singleKeyDeleteReference;
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Get Registration Data functions
 //-----------------------------------------------------------------------------------------------------------------------------
-InputComponent::RegistrationData InputComponent::getRegistrationData(AZUL_KEY key, InputEvent eventType)
+InputComponent::RegistrationData InputComponent::getRegistrationData(AZUL_KEY key, InputEvent inputEvent)
 {
-	InputDataMap::iterator iterator = tryToFind(key, eventType);
+	InputDataMap::iterator iterator = tryToFind(key, inputEvent);
 	return iterator->second;
 }
 
-InputComponent::RegistrationData& InputComponent::getRegistrationDataReference(AZUL_KEY key, InputEvent eventType)
+InputComponent::RegistrationData& InputComponent::getRegistrationDataReference(AZUL_KEY key, InputEvent inputEvent)
 {
-	InputDataMap::iterator iterator = tryToFind(key, eventType);
+	InputDataMap::iterator iterator = tryToFind(key, inputEvent);
 	RegistrationData& data = iterator->second;
 	return data;
 }
 
 // ---> Get Registration Data helper functions
-InputComponent::InputDataMap::iterator InputComponent::tryToFind(AZUL_KEY key, InputEvent eventType)
+InputComponent::InputDataMap::iterator InputComponent::tryToFind(AZUL_KEY key, InputEvent inputEvent)
 {
-	InputDataMap::iterator iterator = _registeredInputKeys.find(std::make_pair(key, eventType));
+	InputDataMap::iterator iterator = _registeredInputKeys.find(std::make_pair(key, inputEvent));
 	if (isIteratorValid(iterator))
 	{
 		return iterator;
 	}
 	else
 	{
-		RegistrationData data = createRegistrationData(key, eventType);
-		iterator = _registeredInputKeys.insert(std::make_pair(KeyEventPair(key, eventType), data)).first;
+		RegistrationData data = createRegistrationData(key, inputEvent);
+		iterator = _registeredInputKeys.insert(std::make_pair(KeyEventPair(key, inputEvent), data)).first;
 		return iterator;
 	}
 }
@@ -137,14 +129,11 @@ bool InputComponent::isIteratorValid(const InputDataMap::iterator& iterator) con
 	return iterator != _registeredInputKeys.end();
 }
 
-InputComponent::RegistrationData InputComponent::createRegistrationData(AZUL_KEY key, InputEvent eventType)
+InputComponent::RegistrationData InputComponent::createRegistrationData(AZUL_KEY key, InputEvent inputEvent)
 {
 	RegistrationData data;
-	(void)key;
-	(void)eventType;
-	// TODO: Update to use ONLY InputComponent
-	//data._pKeyRegistrationCommand = new KeyRegistrationCommand(this, key, eventType);
-	//data._pKeyDeregistrationCommand = new KeyDeregistrationCommand(this, key, eventType);
+	data._pKeyRegistrationCommand = new KeyRegistrationCommand(this, key, inputEvent);
+	data._pKeyDeregistrationCommand = new KeyDeregistrationCommand(this, key, inputEvent);
 	data._currentRegistrationState = RegistrationState::CURRENTLY_DEREGISTERED;
 	return data;
 }
