@@ -23,6 +23,7 @@
 // include Component header files
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "InputComponent.h"
 
 // global variables just for testin, just used to testing
 CollisionVolumeOctree* pGlobalOctree;
@@ -56,8 +57,10 @@ CollisionTestObject::CollisionTestObject()
 	_pDrawComponent->setCallback([this]() { draw(); });
 	_pDrawComponent->submitDrawRegistration();
 
-	submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
 }
 
 CollisionTestObject::~CollisionTestObject()

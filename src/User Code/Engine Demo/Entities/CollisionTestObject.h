@@ -19,7 +19,7 @@ public:
 private:
 	void update();
 	void draw();
-	virtual void keyPressed(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
 
 	void checkKeyboardInput();
 
@@ -27,6 +27,7 @@ private:
 
 private:
 	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
 
 	CollisionVolumeOBB* _pOBB;
 	GraphicsObject_TextureLight* _pLeaflessTreeGraphicsObject;

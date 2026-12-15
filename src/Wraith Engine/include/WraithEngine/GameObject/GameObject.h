@@ -4,7 +4,6 @@
 #include "AzulCore.h"
 #include "GameComponent.h"
 #include "GameComponentAttorney.h"
-#include "Inputable.h"
 #include "Collidable.h"
 #include "RegistrationStates.h"
 
@@ -14,6 +13,7 @@ class GameObjectExitCommand;
 class UpdateComponent;
 class DrawComponent;
 class AlarmComponent;
+class InputComponent;
 
 /**********************************************************************************************//**
  * <summary> A game object.
@@ -28,7 +28,7 @@ class AlarmComponent;
  * <remarks> remarks>
  **************************************************************************************************/
 
-class GameObject : public Inputable, public Collidable
+class GameObject : public Collidable
 {
 	friend class GameObjectAttorney;
 public:

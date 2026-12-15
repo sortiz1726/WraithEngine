@@ -26,12 +26,13 @@ public:
 	void setActive(int index);
 
 private:
-	// Inputable
-	virtual void keyPressed(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
 	void offsetActiveCameraIndex(int offset);
 	void useActiveCamera();
 
 private:
+	InputComponent* _pInputComponent;
+
 	StorageContainer _cameras;
 	StorageContainer _temporaryCameraControllers;
 	int _activeCameraIndex;

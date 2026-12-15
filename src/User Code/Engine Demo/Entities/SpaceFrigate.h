@@ -19,9 +19,8 @@ public:
 	void update();
 	void draw();
 	void alarm0();
-	// Inherited via GameObject Properties
-	virtual void keyPressed(AZUL_KEY) override;
-	virtual void keyReleased(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
+	void keyReleased(AZUL_KEY key);
 
 	void toggleUpdate();
 	void toggleDraw();
@@ -35,6 +34,7 @@ private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
 	AlarmComponent* _pAlarmComponent;
+	InputComponent* _pInputComponent;
 
 	GraphicsObject_TextureLight* _pGraphicsObject_SpaceFrigate;
 	GraphicsObject_WireframeConstantColor* _pGraphicsObject_BoundingSphere;

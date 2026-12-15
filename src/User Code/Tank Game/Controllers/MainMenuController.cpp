@@ -1,6 +1,7 @@
 #include "MainMenuController.h"
 
 #include "DrawComponent.h"
+#include "InputComponent.h"
 #include "Sprite.h"
 #include "SpriteString.h"
 #include "SpriteFontManager.h"
@@ -60,7 +61,9 @@ MainMenuController::MainMenuController()
 	_pDrawComponent->setCallback2D([this]() { draw2D(); });
 	_pDrawComponent->submitDraw2DRegistration();
 
-	submitKeyRegistration(AZUL_KEY::KEY_ENTER, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_ENTER, InputEvent::KEY_PRESS);
 }
 
 MainMenuController::~MainMenuController()

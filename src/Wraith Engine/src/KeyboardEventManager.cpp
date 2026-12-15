@@ -24,22 +24,6 @@ void KeyboardEventManager::deleteAllSingleKeyEventManagers()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration functions
 //-----------------------------------------------------------------------------------------------------------------------------
-// TODO: Update to use ONLY InputComponent
-void KeyboardEventManager::registerEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
-{
-	StorageMapReference mapReference = tryToFind(key);
-	SingleKeyEventManager* pSingleKey = mapReference->second;
-	InputableAttorney::FieldAccess::SetKeyboardDeleteRerefence(pInputable, mapReference, key, eventType);
-	pSingleKey->registerEntity(pInputable, eventType);
-}
-
-void KeyboardEventManager::deregisterEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
-{
-	StorageMapReference mapReference = InputableAttorney::FieldAccess::GetKeyboardDeleteRerefence(pInputable, key, eventType);
-	SingleKeyEventManager* pSingleKey = mapReference->second;
-	pSingleKey->deregisterEntity(pInputable, eventType);
-}
-
 void KeyboardEventManager::registerEntityWithKeyAndKeyEvent(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
 	StorageMapReference mapReference = tryToFind(key);

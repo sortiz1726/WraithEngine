@@ -1,14 +1,6 @@
 #include "KeyDeregistrationCommand.h"
 #include "InputableAttorney.h"
 
-KeyDeregistrationCommand::KeyDeregistrationCommand(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
-	: _pInputable(pInputable),
-	_key(key),
-	_inputEvent(eventType)
-{
-	assert(_pInputable != nullptr);
-}
-
 KeyDeregistrationCommand::KeyDeregistrationCommand(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 	: _pInputComponent(pInputComponent),
 	_key(key),
@@ -19,5 +11,5 @@ KeyDeregistrationCommand::KeyDeregistrationCommand(InputComponent* pInputCompone
 
 void KeyDeregistrationCommand::execute()
 {
-	InputableAttorney::RegistrationAccess::DeregisterKey(_pInputable, _key, _inputEvent);
+	InputableAttorney::RegistrationAccess::DeregisterKey(_pInputComponent, _key, _inputEvent);
 }

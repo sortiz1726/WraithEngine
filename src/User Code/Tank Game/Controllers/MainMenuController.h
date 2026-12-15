@@ -23,12 +23,13 @@ public:
 
 private:
 	void draw2D();
-	virtual void keyPressed(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
 
 	void goToLevel();
 
 private:
 	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
 
 	Sprite* _pMainMenuSprite;
 	std::vector<SpriteString*> _messages;

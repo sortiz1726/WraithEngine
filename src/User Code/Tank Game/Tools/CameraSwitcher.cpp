@@ -2,12 +2,15 @@
 #include "CameraManager.h"
 #include "CameraController.h"
 #include "SceneManager.h"
+#include "InputComponent.h"
 
 CameraSwitcher::CameraSwitcher()
 	: _activeCameraIndex(0)
 {
-	submitKeyRegistration(AZUL_KEY::KEY_ARROW_LEFT, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_ARROW_RIGHT, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key);});
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_ARROW_LEFT, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_ARROW_RIGHT, InputEvent::KEY_PRESS);
 	addCamera(SceneManager::GetCurrentScene()->getDefaultCamera(), CameraController::Status::OPERATIONAL);
 	_cameras.at(0)->activate();
 }

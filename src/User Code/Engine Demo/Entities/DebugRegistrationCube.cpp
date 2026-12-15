@@ -11,6 +11,7 @@
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
 #include "AlarmComponent.h"
+#include "InputComponent.h"
 
 DebugRegistrationCube::DebugRegistrationCube()
 	: _pGraphicsObject_Cube(nullptr),
@@ -45,6 +46,10 @@ DebugRegistrationCube::DebugRegistrationCube()
 	setCanDraw(true);
 
 	Trace::out("DebugRegistrationCube: "); setCollidableGroup<DebugRegistrationCube>();
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->setkeyReleasedCallback([this](AZUL_KEY key) { keyReleased(key); });
 }
 
 DebugRegistrationCube::DebugRegistrationCube(const Vect& startPosition)
@@ -75,9 +80,12 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	setCanDraw(true);
 	setCanCollide(true);
 
-	submitKeyRegistration(AZUL_KEY::KEY_A, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_D, InputEvent::KEY_RELEASE);
-	submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->setkeyReleasedCallback([this](AZUL_KEY key) { keyReleased(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_A, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_D, InputEvent::KEY_RELEASE);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
 
 	setColliderModel(_pGraphicsObject_Cube->getModel(), VolumeType::BSPHERE);
 

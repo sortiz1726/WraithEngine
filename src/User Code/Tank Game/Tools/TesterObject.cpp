@@ -19,6 +19,7 @@
 
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
+#include "InputComponent.h"
 
 Matrix gworld;
 
@@ -52,8 +53,10 @@ TesterObject::TesterObject()
 	_pDrawComponent->submitDrawRegistration();
 	_pDrawComponent->submitDraw2DRegistration();
 
-	submitKeyRegistration(AZUL_KEY::KEY_0, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_9, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_0, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_9, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_7, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_8, InputEvent::KEY_PRESS);
 }

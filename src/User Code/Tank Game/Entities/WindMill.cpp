@@ -8,6 +8,7 @@
 #include "MathTools.h"
 #include "vmath.h"
 #include "DrawComponent.h"
+#include "InputComponent.h"
 
 const float WindMill::adjustedScale = 0.7f;
 
@@ -23,6 +24,9 @@ WindMill::WindMill()
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
 }
 
 void WindMill::InitiailizeWindMillGraphicsObject()

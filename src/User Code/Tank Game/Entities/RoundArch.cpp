@@ -9,6 +9,7 @@
 #include "vmath.h"
 #include "TimeManager.h"
 #include "DrawComponent.h"
+#include "InputComponent.h"
 
 RoundArch::RoundArch()
 	: _pRoundArchGraphicsObject(nullptr),
@@ -23,6 +24,9 @@ RoundArch::RoundArch()
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
 }
 
 void RoundArch::InitiailizeRoundArchGraphicsObject()

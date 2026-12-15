@@ -5,8 +5,6 @@
 #include "AzulCore.h"
 #include "InputTypes.h"
 
-// TODO: Update to use ONLY InputComponent
-class Inputable;
 class InputComponent;
 
 /**********************************************************************************************//**
@@ -28,9 +26,9 @@ private:
 		KEY_DOWN,
 		KEY_UP
 	};
-	// TODO: Update to use ONLY InputComponent
-	typedef std::list<Inputable*> StorageList;
-	//typedef std::list<InputComponent*> StorageList;
+
+	typedef std::list<InputComponent*> StorageList;
+
 public:
 	typedef StorageList::iterator StorageListReference;
 
@@ -50,12 +48,6 @@ public:
 	 * <param name="key"> The key.</param>
 	 **************************************************************************************************/
 	SingleKeyEventManager(AZUL_KEY key);
-
-	// TODO: Update to use ONLY InputComponent
-	void registerEntity(Inputable* pInputable, InputEvent inputEvent);
-
-	// TODO: Update to use ONLY InputComponent
-	void deregisterEntity(Inputable* pInputable, InputEvent inputEvent);
 
 	/**********************************************************************************************//**
 	 * <summary> Registers the InputComponent.</summary>

@@ -22,7 +22,7 @@ private:
 	void update();
 	void draw();
 	void draw2D();
-	virtual void keyPressed(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
 
 	void initializeTestModels();
 	void initializeTestSprites();
@@ -34,6 +34,7 @@ private:
 private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
 
 	std::vector<GraphicsObject*> _graphicsObjects;
 	std::vector<Sprite*> _sprites;

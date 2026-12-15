@@ -1,16 +1,19 @@
 #include "SceneChanger.h"
 #include "SceneSwitcher.h"
+#include "InputComponent.h"
 
-const AZUL_KEY SceneChanger::NEXT_SCENE_KEY = AZUL_KEY::KEY_ARROW_UP;
-const AZUL_KEY SceneChanger::PREVIOUS_SCENE_KEY = AZUL_KEY::KEY_ARROW_DOWN;
+constexpr AZUL_KEY NEXT_SCENE_KEY = AZUL_KEY::KEY_ARROW_UP;
+constexpr AZUL_KEY PREVIOUS_SCENE_KEY = AZUL_KEY::KEY_ARROW_DOWN;
 
 SceneChanger::SceneChanger()
 	: _pNextScene(new SceneSwitcher()),
 	_pPreviousScene(new SceneSwitcher())
 {
 	// Registrating key press to as way to call the switch scene function calls
-	submitKeyRegistration(NEXT_SCENE_KEY, InputEvent::KEY_PRESS);
-	submitKeyRegistration(PREVIOUS_SCENE_KEY, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(NEXT_SCENE_KEY, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(PREVIOUS_SCENE_KEY, InputEvent::KEY_PRESS);
 }
 
 SceneChanger::~SceneChanger()
@@ -34,10 +37,10 @@ void SceneChanger::keyPressed(AZUL_KEY key)
 	// Here is where we check which registered key was pressed.
 	switch (key)
 	{
-	case SceneChanger::NEXT_SCENE_KEY:
+	case NEXT_SCENE_KEY:
 		_pNextScene->switchScene();
 		break;
-	case SceneChanger::PREVIOUS_SCENE_KEY:
+	case PREVIOUS_SCENE_KEY:
 		_pPreviousScene->switchScene();
 		break;
 	}

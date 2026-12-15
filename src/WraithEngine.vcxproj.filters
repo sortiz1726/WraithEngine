@@ -657,9 +657,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Collidable.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Collidable</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Inputable.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable</Filter>
     </ClInclude>
@@ -1304,9 +1301,6 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\ImageManager.cpp">
       <Filter>Application\Wraith Engine\Managers\Assets\Image Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\Inputable.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\MathTools.cpp">
       <Filter>Application\Wraith Engine\Tools\Math Tools</Filter>

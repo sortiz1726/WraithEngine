@@ -2,11 +2,10 @@
 #define _KeyboardEvenManager
 
 #include <map>
+
 #include "AzulCore.h"
 #include "InputTypes.h"
 
-// TODO: Update to use ONLY InputComponent
-class Inputable;
 class InputComponent;
 class SingleKeyEventManager;
 
@@ -24,12 +23,6 @@ public:
 	KeyboardEventManager(KeyboardEventManager&&) = delete;
 	KeyboardEventManager& operator=(KeyboardEventManager&&) = delete;
 	~KeyboardEventManager();
-
-	// TODO: Update to use ONLY InputComponent
-	void registerEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType);
-
-	// TODO: Update to use ONLY InputComponent
-	void deregisterEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType);
 
 	/**********************************************************************************************//**
 	 * <summary> Registers a InputComponent with key and key event to current scene.</summary>

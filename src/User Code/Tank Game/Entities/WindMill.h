@@ -25,7 +25,7 @@ public:
 private:
 	void draw();
 
-	virtual void keyPressed(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
 
 	// Setters/Getters
 	void setLocalScale(const Vect& localScale);
@@ -44,6 +44,7 @@ private:
 private:
 	// Internals
 	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
 
 	GraphicsObject_TextureLight* _pWindMillGraphicsObject;
 

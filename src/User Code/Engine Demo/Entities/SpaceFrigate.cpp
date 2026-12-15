@@ -13,6 +13,7 @@
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
 #include "AlarmComponent.h"
+#include "InputComponent.h"
 
 SpaceFrigate::SpaceFrigate()
 	: _pGraphicsObject_SpaceFrigate(nullptr),
@@ -73,12 +74,13 @@ SpaceFrigate::SpaceFrigate()
 	_pAlarmComponent = AddNewComponent<AlarmComponent>();
 	_pAlarmComponent->setCallback([this]() {});
 
-	//printCurrentTime();
-	//submitAlarmRegistration(1.0f, AlarmID::ALARM_0);
-	submitKeyRegistration(AZUL_KEY::KEY_B, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_B, InputEvent::KEY_RELEASE);
-	submitKeyRegistration(AZUL_KEY::KEY_N, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_N, InputEvent::KEY_RELEASE);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->setkeyReleasedCallback([this](AZUL_KEY key) { keyReleased(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_B, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_B, InputEvent::KEY_RELEASE);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_N, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_N, InputEvent::KEY_RELEASE);
 
 	Model* pModel = _pGraphicsObject_SpaceFrigate->getModel();
 	Vect vect = pModel->getCenter();
@@ -244,11 +246,11 @@ void SpaceFrigate::keyPressed(AZUL_KEY key)
 	{
 	case AZUL_KEY::KEY_B:
 		Trace::out("SpaceFrigate: (%s) B Pressed, V key press registered\n", _name.c_str());
-		submitKeyRegistration(AZUL_KEY::KEY_V, InputEvent::KEY_PRESS);
+		_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_V, InputEvent::KEY_PRESS);
 		break;
 	case AZUL_KEY::KEY_N:
 		Trace::out("SpaceFrigate: (%s) N Pressed, V key press deregistered\n", _name.c_str());
-		submitKeyDeregistration(AZUL_KEY::KEY_V, InputEvent::KEY_PRESS);
+		_pInputComponent->submitKeyDeregistration(AZUL_KEY::KEY_V, InputEvent::KEY_PRESS);
 		break;
 	case AZUL_KEY::KEY_V:
 		Trace::out("SpaceFrigate: (%s) V Pressed\n", _name.c_str());

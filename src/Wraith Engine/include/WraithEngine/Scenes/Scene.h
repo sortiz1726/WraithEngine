@@ -17,8 +17,6 @@ class SceneRegistrationCommand;
 class UpdateComponent;
 class DrawComponent;
 class AlarmComponent;
-// TODO: Update to use ONLY InputComponent
-class Inputable;
 class InputComponent;
 class Collidable;
 
@@ -231,9 +229,6 @@ private:
 	void registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay);
 	void deregisterEntity(AlarmComponent* pAlarmComponent);
 
-	// TODO: Update to use ONLY InputComponent
-	void registerEntity(Inputable*, AZUL_KEY, InputEvent);
-	void deregisterEntity(Inputable*, AZUL_KEY, InputEvent);
 	void registerEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent);
 	void deregisterEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent);
 

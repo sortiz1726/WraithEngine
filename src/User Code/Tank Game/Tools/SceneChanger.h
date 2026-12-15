@@ -20,11 +20,10 @@ public:
 	void setPreviousScene(Scene*);
 
 private:
-	virtual void keyPressed(AZUL_KEY) override;
-
+	void keyPressed(AZUL_KEY key);
+	
 private:
-	const static AZUL_KEY NEXT_SCENE_KEY;
-	const static AZUL_KEY PREVIOUS_SCENE_KEY;
+	InputComponent* _pInputComponent;
 
 	SceneSwitcher* _pNextScene;
 	SceneSwitcher* _pPreviousScene;
