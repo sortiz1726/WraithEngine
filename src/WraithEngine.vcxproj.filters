@@ -1253,6 +1253,7 @@
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\AlarmComponent.h" />
     <ClInclude Include="Wraith Engine\src\InputComponent.h" />
+    <ClInclude Include="Wraith Engine\src\CollisionComponent.h" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1853,6 +1854,7 @@
     </ClCompile>
     <ClCompile Include="AlarmComponent.cpp" />
     <ClCompile Include="InputComponent.cpp" />
+    <ClCompile Include="CollisionComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Diagrams\Layout.cd">

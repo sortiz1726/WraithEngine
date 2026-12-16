@@ -298,6 +298,7 @@
     <ClInclude Include="Wraith Engine\src\CameraManagerAttorney.h" />
     <ClInclude Include="Wraith Engine\src\CollidableAttorney.h" />
     <ClInclude Include="Wraith Engine\src\CollidableGroup.h" />
+    <ClInclude Include="Wraith Engine\src\CollisionComponent.h" />
     <ClInclude Include="Wraith Engine\src\CollisionDeregisterCommand.h" />
     <ClInclude Include="Wraith Engine\src\CollisionDispatch.h" />
     <ClInclude Include="Wraith Engine\src\CollisionDispatchBase.h" />
@@ -394,6 +395,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AlarmComponent.cpp" />
+    <ClCompile Include="CollisionComponent.cpp" />
     <ClCompile Include="DrawComponent.cpp" />
     <ClCompile Include="InputComponent.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\AlarmCar.cpp" />
