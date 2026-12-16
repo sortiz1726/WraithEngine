@@ -1,11 +1,13 @@
 #ifndef _CollidableAttorney
 #define _CollidableAttorney
 
+// Update to use ONLY CollisionComponent
 #include "Collidable.h"
+#include "CollisionComponent.h"
 
 /**********************************************************************************************//**
  * <summary> A collidable attorney used to grant access to private functions
- * 			 of collidable to some other classes.</summary>
+ * 			 of CollisionComponent to some other classes.</summary>
  *
  * <remarks> NEVER called by the user.  </remarks>
  **************************************************************************************************/
@@ -30,8 +32,11 @@ public:
 		friend class CollisionRegisterCommand;
 		friend class CollisionDeregisterCommand;
 
+		// Update to use ONLY CollisionComponent
 		static void RegisterToScene(Collidable* pCollidable) { pCollidable->registerToScene(); }
 		static void DeregisterFromScene(Collidable* pCollidable) { pCollidable->deregisterFromScene(); }
+		static void RegisterToScene(CollisionComponent* pCollisionComponent) { pCollisionComponent->registerToScene(); }
+		static void DeregisterFromScene(CollisionComponent* pCollisionComponent) { pCollisionComponent->deregisterFromScene(); }
 	};
 };
 
