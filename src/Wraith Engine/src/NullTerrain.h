@@ -20,7 +20,9 @@ public:
 	virtual void intersect(Collidable*) const override;
 
 	// Inherited via Terrain
+	// Update to use ONLY CollisionComponent
 	virtual TerrainRectangleArea getTerrainRectangleArea(Collidable*) const override;
+	virtual TerrainRectangleArea getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const override;
 	virtual const AABBCell& getAABBCellAt(int row, int column) const override;
 	virtual Vect computePointOnTerrainObject(const Vect& position) const override;
 	virtual Vect computeNormalOnTerrainObject(const Vect& position) const override;

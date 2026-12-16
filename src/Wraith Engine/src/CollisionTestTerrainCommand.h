@@ -5,7 +5,9 @@
 
 class CollidableGroup;
 class CollisionDispatchBase;
+// Update to use ONLY CollisionComponent
 class Collidable;
+class CollisionComponent;
 class Terrain;
 
 class CollisionTestTerrainCommand : public CollisionTestCommand
@@ -26,7 +28,9 @@ public:
 private:
 	void testCollisionGroup(CollidableGroup*) const;
 	void debugTestCollisionGroup(CollidableGroup*) const;
+	// Update to use ONLY CollisionComponent
 	void processCallback(Collidable* pCollidable) const;
+	void processCallback(CollisionComponent* pCollisionComponent) const;
 
 private:
 	CollidableGroup* _pCollidableGroup;

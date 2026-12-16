@@ -55,7 +55,9 @@ void CollidableGroup::updateGroupAABB()
 		CollisionVolumeAABB aabb;
 		StorageReference itCollidable = _registeredEntities.begin();
 		
+		// Update to use ONLY CollisionComponent
 		Collidable* pCollidable = *itCollidable;
+		//CollisionComponent* pCollidable = *itCollidable;
 
 		aabb.computeData(pCollidable->getBSphere());
 

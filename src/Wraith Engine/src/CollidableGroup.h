@@ -16,7 +16,9 @@ class CollisionVolumeAABB;
 class CollidableGroup
 {
 public:
+	// Update to use ONLY CollisionComponent
 	typedef std::list<Collidable*> Collection;
+	//typedef std::list<CollisionComponent*> Collection;
 	typedef Collection::iterator StorageReference;
 
 public:

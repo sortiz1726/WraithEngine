@@ -53,7 +53,9 @@ public:
 	// intersect not being used anymore
 	void intersect(Collidable*) const override;
 
+	// Update to use ONLY CollisionComponent
 	virtual TerrainRectangleArea getTerrainRectangleArea(Collidable*) const override;
+	virtual TerrainRectangleArea getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const override;
 	virtual const AABBCell& getAABBCellAt(int row, int column) const override;
 
 	/**********************************************************************************************//**

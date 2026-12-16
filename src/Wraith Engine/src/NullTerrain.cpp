@@ -24,6 +24,14 @@ TerrainRectangleArea NullTerrain::getTerrainRectangleArea(Collidable*) const
 	return TerrainRectangleArea(this, minIndex, maxIndex);
 }
 
+TerrainRectangleArea NullTerrain::getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const
+{
+	(void)pCollisionComponent;
+	AABBCellIndex minIndex;
+	AABBCellIndex maxIndex;
+	return TerrainRectangleArea(this, minIndex, maxIndex);
+}
+
 const AABBCell& NullTerrain::getAABBCellAt(int, int) const
 {
 	return _nullAABBCell;

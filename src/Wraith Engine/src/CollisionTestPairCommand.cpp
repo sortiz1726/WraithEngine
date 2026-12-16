@@ -154,7 +154,7 @@ void CollisionTestPairCommand::testCollidableAgainstCollisionGroup(CollisionComp
 		Visualizer::ShowCollisionVolume(groupAABB_2, Colors::Red);
 #endif // CollisionTestPairCommand_DEBUG
 		// Update to use ONLY CollisionComponent
-		//const CollidableGroup::Collection& collection_2 = _pCollidableGroup_2->getColliderCollection();
+		//const CollidableGroup::Collection& colliderCollection = _pCollidableGroup_2->getColliderCollection();
 		//for (CollisionComponent* pOtherCollisionComponent : colliderCollection)
 		//{
 		//	testCollidablesBSphere(pCollisionComponent, pOtherCollisionComponent);

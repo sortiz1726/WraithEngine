@@ -1,6 +1,8 @@
 #include "CollisionTestTerrainCommand.h"
 #include "CollidableGroup.h"
+// Update to use ONLY CollisionComponent
 #include "Collidable.h"
+#include "CollisionComponent.h"
 #include "Terrain.h"
 #include "TerrainRectangleArea.h"
 #include "AABBCell.h"
@@ -45,8 +47,9 @@ void CollisionTestTerrainCommand::testCollisionGroup(CollidableGroup* pCollidabl
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
 	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
-
+	// Update to use ONLY CollisionComponent
 	for (Collidable* pCollidable : collection)
+	//for (CollisionComponent* pCollidable : collection)
 	{
 		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollidable);
 
@@ -118,4 +121,9 @@ void CollisionTestTerrainCommand::debugTestCollisionGroup(CollidableGroup* pColl
 void CollisionTestTerrainCommand::processCallback(Collidable* pCollidable) const
 {
 	pCollidable->terrainCollision();
+}
+
+void CollisionTestTerrainCommand::processCallback(CollisionComponent* pCollisionComponent) const
+{
+	pCollisionComponent->terrainCollision();
 }

@@ -10,7 +10,9 @@
 #include "SceneManager.h"
 #include "TextureManager.h"
 #include "Scene.h"
+// Update to use ONLY CollisionComponent
 #include "Collidable.h"
+#include "CollisionComponent.h"
 #include "CollisionVolumeAABB.h"
 #include "CollisionVolumeBSphere.h"
 #include "MathTools.h"
@@ -145,6 +147,19 @@ TerrainRectangleArea TerrainObject::getTerrainRectangleArea(Collidable* pCollida
 	CollisionVolumeAABB AABB;
 
 	AABB.computeData(pCollidable->getBSphere());
+
+	// The real test
+	AABBCellIndex max = getCellIndexAt(AABB.getMinWorldVertex());
+	AABBCellIndex min = getCellIndexAt(AABB.getMaxWorldVertex());
+
+	return TerrainRectangleArea(this, min, max);
+}
+
+TerrainRectangleArea TerrainObject::getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const
+{
+	CollisionVolumeAABB AABB;
+
+	AABB.computeData(pCollisionComponent->getBSphere());
 
 	// The real test
 	AABBCellIndex max = getCellIndexAt(AABB.getMinWorldVertex());
