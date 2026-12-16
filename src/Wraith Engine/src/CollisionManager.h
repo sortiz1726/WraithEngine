@@ -11,8 +11,6 @@
 
 class CollidableGroup;
 class CollisionTestCommand;
-class Collidable;
-
 class CollisionManager
 {
 public:

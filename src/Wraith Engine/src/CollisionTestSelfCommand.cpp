@@ -1,7 +1,10 @@
 #include "CollisionTestSelfCommand.h"
+
 #include "CollidableGroup.h"
 #include "CollisionDispatch.h"
+// Update to use ONLY CollisionComponent
 #include "Collidable.h"
+#include "CollisionComponent.h"
 #include "CollisionVolumeAABB.h"
 #include "CollisionVolumeBSphere.h"
 #include "MathTools.h"
@@ -30,6 +33,7 @@ void CollisionTestSelfCommand::execute()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
+// Update to use ONLY CollisionComponent
 void CollisionTestSelfCommand::testCollisionGroup(CollidableGroup* pCollidableGroup) const
 {
 	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
@@ -83,6 +87,54 @@ void CollisionTestSelfCommand::testCollidablesCollisionVolume(Collidable* pColli
 #endif // CollisionTestSelfCommand_DEBUG
 
 		_pCollisionDispatch->processCallBacks(pCollidable_1, pCollidable_2);
+	}
+	else
+	{
+#if CollisionTestSelfCommand_DEBUG
+		Visualizer::ShowCollisionVolume(collisionVolume_1);
+		Visualizer::ShowCollisionVolume(collisionVolume_2);
+#endif // CollisionTestSelfCommand_DEBUG
+	}
+}
+
+void CollisionTestSelfCommand::testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const
+{
+	const CollisionVolumeBSphere& BSphereLeft = pCollisionComponentLeft->getBSphere();
+	const CollisionVolumeBSphere& BSphereRight = pCollisionComponentRight->getBSphere();
+
+	// If collidables's BSphere_1 1 collides with collidable'2 BSphere_1 2 then..
+	if (MathTools::Intersect(BSphereLeft, BSphereRight))
+	{
+#if CollisionTestSelfCommand_DEBUG
+		Visualizer::ShowCollisionVolume(BSphere_1, Colors::Red);
+		Visualizer::ShowCollisionVolume(BSphere_2, Colors::Red);
+#endif // CollisionTestSelfCommand_DEBUG
+
+		testCollidablesCollisionVolume(pCollisionComponentLeft, pCollisionComponentRight);
+	}
+	else
+	{
+#if CollisionTestSelfCommand_DEBUG
+		Visualizer::ShowCollisionVolume(BSphere_1);
+		Visualizer::ShowCollisionVolume(BSphere_2);
+#endif // CollisionTestSelfCommand_DEBUG
+	}
+}
+
+void CollisionTestSelfCommand::testCollidablesCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const
+{
+	const CollisionVolume& collisionVolumeLeft = pCollsionComponentLeft->getCollisionVolume();
+	const CollisionVolume& collisionVolumeRight = pCollisionComponentRight->getCollisionVolume();
+
+	// If collidables's collision volume 1 collides with collidables's collision volume 2 then..
+	if (MathTools::Intersect(collisionVolumeLeft, collisionVolumeRight))
+	{
+#if CollisionTestSelfCommand_DEBUG
+		Visualizer::ShowCollisionVolume(collisionVolume_1, Colors::Red);
+		Visualizer::ShowCollisionVolume(collisionVolume_2, Colors::Red);
+#endif // CollisionTestSelfCommand_DEBUG
+
+		_pCollisionDispatch->processCallBacks(pCollsionComponentLeft, pCollisionComponentRight);
 	}
 	else
 	{

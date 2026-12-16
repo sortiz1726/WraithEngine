@@ -1,7 +1,10 @@
 #include "CollisionTestPairCommand.h"
+
 #include "CollidableGroup.h"
 #include "CollisionDispatch.h"
+// Update to use ONLY CollisionComponent
 #include "Collidable.h"
+#include "CollisionComponent.h"
 #include "CollisionVolumeAABB.h"
 #include "CollisionVolumeBSphere.h"
 #include "MathTools.h"
@@ -128,6 +131,82 @@ void CollisionTestPairCommand::testCollidablesCollisionVolume(Collidable* pColli
 #endif // CollisionTestPairCommand_DEBUG
 
 		_pCollisionDispatch->processCallBacks(pCollidable_1, pCollidable_2);
+	}
+	else
+	{
+#if CollisionTestPairCommand_DEBUG
+		Visualizer::ShowCollisionVolume(collisionVolume_1, Colors::Green);
+		Visualizer::ShowCollisionVolume(collisionVolume_2, Colors::Green);
+#endif // CollisionTestPairCommand_DEBUG
+	}
+}
+
+void CollisionTestPairCommand::testCollidableAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollidableGroup* pCollisionGroup) const
+{
+	const CollisionVolumeBSphere& collisionComponentBSphere = pCollisionComponent->getBSphere();
+	const CollisionVolumeAABB& collisionGroupAABB = pCollisionGroup->getGroupAABB();
+
+	// If collidable's BSphere_1 1 collides with group AABB 2 then...
+	if (MathTools::Intersect(collisionComponentBSphere, collisionGroupAABB))
+	{
+#if CollisionTestPairCommand_DEBUG
+		Visualizer::ShowCollisionVolume(BSphere_1, Colors::Red);
+		Visualizer::ShowCollisionVolume(groupAABB_2, Colors::Red);
+#endif // CollisionTestPairCommand_DEBUG
+		// Update to use ONLY CollisionComponent
+		//const CollidableGroup::Collection& collection_2 = _pCollidableGroup_2->getColliderCollection();
+		//for (CollisionComponent* pOtherCollisionComponent : colliderCollection)
+		//{
+		//	testCollidablesBSphere(pCollisionComponent, pOtherCollisionComponent);
+		//}
+	}
+	else
+	{
+#if CollisionTestPairCommand_DEBUG
+		Visualizer::ShowCollisionVolume(BSphere_1);
+		Visualizer::ShowCollisionVolume(groupAABB_2);
+#endif // CollisionTestPairCommand_DEBUG
+	}
+}
+
+void CollisionTestPairCommand::testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const
+{
+	const CollisionVolumeBSphere& BSphereLeft = pCollisionComponentLeft->getBSphere();
+	const CollisionVolumeBSphere& BSphereRight = pCollisionComponentRight->getBSphere();
+
+	// If collidables's BSphere_1 1 collides with collidable'2 BSphere_1 2 then..
+	if (MathTools::Intersect(BSphereLeft, BSphereRight))
+	{
+#if CollisionTestPairCommand_DEBUG
+		Visualizer::ShowCollisionVolume(BSphere_1, Colors::Red);
+		Visualizer::ShowCollisionVolume(BSphere_2, Colors::Red);
+#endif // CollisionTestPairCommand_DEBUG
+
+		testCollidablesCollisionVolume(pCollisionComponentLeft, pCollisionComponentRight);
+	}
+	else
+	{
+#if CollisionTestPairCommand_DEBUG
+		Visualizer::ShowCollisionVolume(BSphere_1);
+		Visualizer::ShowCollisionVolume(BSphere_2);
+#endif // CollisionTestPairCommand_DEBUG
+	}
+}
+
+void CollisionTestPairCommand::testCollidablesCollisionVolume(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const
+{
+	const CollisionVolume& collisionVolumeLeft = pCollisionComponentLeft->getCollisionVolume();
+	const CollisionVolume& collisionVolumeRight = pCollisionComponentRight->getCollisionVolume();
+
+	// If collidables's collision volume 1 collides with collidables's collision volume 2 then..
+	if (MathTools::Intersect(collisionVolumeLeft, collisionVolumeRight))
+	{
+#if CollisionTestPairCommand_DEBUG
+		Visualizer::ShowCollisionVolume(collisionVolume_1, Colors::Red);
+		Visualizer::ShowCollisionVolume(collisionVolume_2, Colors::Red);
+#endif // CollisionTestPairCommand_DEBUG
+
+		_pCollisionDispatch->processCallBacks(pCollisionComponentLeft, pCollisionComponentRight);
 	}
 	else
 	{

@@ -5,7 +5,9 @@
 
 class CollidableGroup;
 class CollisionDispatchBase;
+// Update to use ONLY CollisionComponent
 class Collidable;
+class CollisionComponent;
 
 class CollisionTestSelfCommand : public CollisionTestCommand
 {
@@ -26,8 +28,12 @@ public:
 private:
 	// Execute helpers
 	void testCollisionGroup(CollidableGroup*) const;
+	// Update to use ONLY CollisionComponent
 	void testCollidablesBSphere(Collidable*, Collidable*) const;
 	void testCollidablesCollisionVolume(Collidable*, Collidable*) const;
+
+	void testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollidablesCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
 	CollidableGroup* _pCollidableGroup;
