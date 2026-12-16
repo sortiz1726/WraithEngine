@@ -89,7 +89,7 @@ public:
 	**************************************************************************************************/
 	void terrainCollision();
 
-protected:
+public:
 	// Collsion Volumes
 
 	/**********************************************************************************************//**
@@ -163,6 +163,15 @@ protected:
 	 * <returns> True if registered for collisions, false if not.</returns>
 	 **************************************************************************************************/
 	bool isRegisteredForCollisions() const;
+
+	/**********************************************************************************************//**
+	 * <summary> Sets terrain collision callback.</summary>
+	 * \ingroup COLLISION
+	 * <remarks> </remarks>
+	 *
+	 * <param name="terrainCollisionCallback"> callback the user wants when it collides with the terrain </param>
+	 **************************************************************************************************/
+	void setTerrainCollisionCallback(TerrainCollisionCallback&& terrainCollisionCallback) { _terrainCollisionCallback = std::move(terrainCollisionCallback); };
 
 private:
 	// Registration/Deregistration

@@ -3,11 +3,13 @@
 
 #include <list>
 
+// Update to use ONLY CollisionComponent
 class Collidable;
+class CollisionComponent;
 class CollisionVolumeAABB;
 
 /**********************************************************************************************//**
- * <summary> A collidable group holding collidables of a specific type</summary>
+ * <summary> A collidable group holding CollisionComponent of a specific type</summary>
  *
  * <remarks> </remarks>
  **************************************************************************************************/
@@ -25,15 +27,18 @@ public:
 	CollidableGroup& operator=(CollidableGroup&&) = default;
 	~CollidableGroup();
 
+	// Update to use ONLY CollisionComponent
+	void registerEntity(Collidable* pCollidable, StorageReference& rStorageReference);
+
 	/**********************************************************************************************//**
 	 * <summary> Registers the entity.</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
-	 * <param name="pCollidable"> the collidable.</param>
+	 * <param name="pCollisionComponent"> the CollisionComponent.</param>
 	 * <param name="rStorageReference"> [in,out] The storage reference.</param>
 	 **************************************************************************************************/
-	void registerEntity(Collidable* pCollidable, StorageReference& rStorageReference);
+	void registerEntity(CollisionComponent* pCollisionComponent, StorageReference& storageReference);
 
 	/**********************************************************************************************//**
 	 * <summary> Deregisters the entity described by StorageReference.</summary>

@@ -41,7 +41,9 @@ public:
 		friend class DrawComponent;
 		friend class AlarmComponent;
 		friend class InputComponent;
+		// Update to use ONLY CollisionComponent
 		friend class Collidable;
+		friend class CollisionComponent;
 		friend class GameObject;
 
 		static void SubmitCommand(Scene* pScene, SceneRegistrationCommand* pCommand) { pScene->submitCommand(pCommand); }

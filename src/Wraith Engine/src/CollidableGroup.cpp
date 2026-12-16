@@ -20,6 +20,13 @@ void CollidableGroup::registerEntity(Collidable* pCollidable, StorageReference& 
 	deleteReference = _registeredEntities.insert(_registeredEntities.end(), pCollidable);
 }
 
+void CollidableGroup::registerEntity(CollisionComponent* pCollisionComponent, StorageReference& storageReference)
+{
+	(void)pCollisionComponent;
+	(void)storageReference;
+	//storageReference = _registeredEntities.insert(_registeredEntities.end(), pCollisionComponent);
+}
+
 void CollidableGroup::deregisterEntity(const StorageReference& deleteReference)
 {
 	_registeredEntities.erase(deleteReference);

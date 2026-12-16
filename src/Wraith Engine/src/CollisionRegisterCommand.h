@@ -3,7 +3,9 @@
 
 #include "SceneRegistrationCommand.h"
 
+// Update to use ONLY CollisionComponent
 class Collidable;
+class CollisionComponent;
 
 class CollisionRegisterCommand : public SceneRegistrationCommand
 {
@@ -16,12 +18,15 @@ public:
 	// Is it a base class? Should it be virtual?
 	~CollisionRegisterCommand() = default;
 
+	// Update to use ONLY CollisionComponent
 	CollisionRegisterCommand(Collidable*);
+	CollisionRegisterCommand(CollisionComponent* pCollisionComponent);
 
 	void execute();
 
 private:
 	Collidable* _pCollidable;
+	CollisionComponent* _pCollisionComponent;
 };
 #endif // !_CollisionRegisterCommand
 

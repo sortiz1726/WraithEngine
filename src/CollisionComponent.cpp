@@ -15,8 +15,8 @@
 CollisionComponent::CollisionComponent()
 	: _pCollisionVolume(nullptr), _pBSphere(new CollisionVolumeBSphere()), _pColliderModel(nullptr),
 	_myCollisionTypeID(CollisionManager::ID_UNDEFINED),
-	//_pCollisionRegisterCommand(new CollisionRegisterCommand(this)),
-	//_pCollisionDeregisterCommand(new CollisionDeregisterCommand(this)),
+	_pCollisionRegisterCommand(new CollisionRegisterCommand(this)),
+	_pCollisionDeregisterCommand(new CollisionDeregisterCommand(this)),
 	_currentRegistrationState(RegistrationState::CURRENTLY_DEREGISTERED)
 {
 }
@@ -83,25 +83,22 @@ void CollisionComponent::updateCollisionData(const Matrix& world)
 void CollisionComponent::submitCollisionRegistration()
 {
 	assert(_currentRegistrationState == RegistrationState::CURRENTLY_DEREGISTERED);
-	// Update to use ONLY CollisionComponent
-	//SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pCollisionRegisterCommand);
+	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pCollisionRegisterCommand);
 	_currentRegistrationState = RegistrationState::PENDING_REGISTRATION;
 }
 
 void CollisionComponent::registerToScene()
 {
 	assert(_currentRegistrationState == RegistrationState::PENDING_REGISTRATION);
-	// Update to use ONLY CollisionComponent
-	//CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
-	//collisionManager.getCollisionComponentGroup(_myCollisionTypeID)->registerEntity(this, _deleteReference);
+	CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
+	collisionManager.getCollidableGroup(_myCollisionTypeID)->registerEntity(this, _deleteReference);
 	_currentRegistrationState = RegistrationState::CURRENTLY_REGISTERED;
 }
 
 void CollisionComponent::submitCollisionDeregistration()
 {
 	assert(_currentRegistrationState == RegistrationState::CURRENTLY_REGISTERED);
-	// Update to use ONLY CollisionComponent
-	//SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pCollisionDeregisterCommand);
+	SceneAttorney::RegistrationAccess::SubmitCommand(SceneManager::GetCurrentScene(), _pCollisionDeregisterCommand);
 	_currentRegistrationState = RegistrationState::PENDING_DEREGISTRATION;
 }
 
@@ -122,8 +119,7 @@ void CollisionComponent::terrainCollision()
 void CollisionComponent::deregisterFromScene()
 {
 	assert(_currentRegistrationState == RegistrationState::PENDING_DEREGISTRATION);
-	// Update to use ONLY CollisionComponent
-	//CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
-	//collisionManager.getCollidableGroup(_myCollisionTypeID)->deregisterEntity(_deleteReference);
+	CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
+	collisionManager.getCollidableGroup(_myCollisionTypeID)->deregisterEntity(_deleteReference);
 	_currentRegistrationState = RegistrationState::CURRENTLY_DEREGISTERED;
 }
