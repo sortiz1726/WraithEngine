@@ -2,6 +2,7 @@
 #define _CollisionDispatch
 
 #include "CollisionDispatchBase.h"
+#include "CollisionComponent.h"
 
 template<class UserClass1, class UserClass2>
 class CollisionDispatch : public CollisionDispatchBase
@@ -22,6 +23,15 @@ public:
 
 		pDervivedCollidable1->collision(pDervivedCollidable2);
 		pDervivedCollidable2->collision(pDervivedCollidable1);
+	}
+
+	virtual void processCallBacks(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight)
+	{
+		UserClass1* pGameObjectLeft = static_cast<UserClass1*>(pCollisionComponentLeft->getGameObject());
+		UserClass2* pGameObjectRight = static_cast<UserClass2*>(pCollisionComponentRight->getGameObject());
+
+		pGameObjectLeft->collision(pGameObjectRight);
+		pGameObjectRight->collision(pGameObjectLeft);
 	}
 
 };

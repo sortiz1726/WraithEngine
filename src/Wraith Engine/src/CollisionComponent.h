@@ -6,16 +6,15 @@
 #include <functional>
 
 #include "CollidableGroup.h"
-#include "CollisionManager.h"
 #include "RegistrationStates.h"
-#include "SceneAttorney.h"
-#include "SceneManager.h"
 #include "TypeID.h"
 
-class CollisionDeregisterCommand;
-class CollisionRegisterCommand;
 class CollisionVolume;
 class CollisionVolumeBSphere;
+class CollisionRegisterCommand;
+class CollisionDeregisterCommand;
+class Matrix;
+class Model;
 
 class CollisionComponent : public GameComponent
 {
@@ -134,12 +133,9 @@ public:
 	 * <typeparam name="UserClass"> Type of the user class.</typeparam>
 	 **************************************************************************************************/
 	template<class UserClass>
-	void setCollisionGroup()
+	void setCollidableGroup()
 	{
-		{
-			CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
-			_myCollisionTypeID = collisionManager.getCollisionTypeID<UserClass>();
-		}
+		_myCollisionTypeID = UserClass::getClassTypeID<UserClass>();
 	}
 
 	/**********************************************************************************************//**
