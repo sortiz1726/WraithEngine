@@ -49,7 +49,7 @@ void Wall::InitiailizeWallGraphicsObject()
 	//_pWallGraphicsObject = new GraphicsObject_TextureLight(pWallModel, pWallShader, pStackedBrickTexture, pStackedBrickTexture, pStackedBrickTexture, pStackedBrickTexture, lightColor, lightPosition);
 	
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(_pWallGraphicsObject->getModel(), CollisionComponent::VolumeType::OBB);
+	_pCollisionComponent->setColliderModel(_pWallGraphicsObject->getModel(), VolumeType::OBB);
 }
 
 Wall::~Wall()

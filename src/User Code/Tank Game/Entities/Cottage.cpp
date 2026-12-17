@@ -34,7 +34,7 @@ void Cottage::InitiailizeCottageGraphicsObject()
 	_pCottageGraphicsObject = new GraphicsObject_TextureLight(pCottageModel, pCottageShader, pCottageTexture, lightColor, lightPosition);
 
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(_pCottageGraphicsObject->getModel(), CollisionComponent::VolumeType::OBB);
+	_pCollisionComponent->setColliderModel(_pCottageGraphicsObject->getModel(), VolumeType::OBB);
 
 	//Texture* pBrickWallTexture = TextureManager::GetTexture("BrickWallTexture");
 	//Texture* pRoofTexture = TextureManager::GetTexture("RoofTexture");

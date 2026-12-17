@@ -95,7 +95,7 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_D, InputEvent::KEY_RELEASE);
 	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
 
-	_pCollisionComponent->setColliderModel(_pGraphicsObject_Cube->getModel(), CollisionComponent::VolumeType::BSPHERE);
+	_pCollisionComponent->setColliderModel(_pGraphicsObject_Cube->getModel(), VolumeType::BSPHERE);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });

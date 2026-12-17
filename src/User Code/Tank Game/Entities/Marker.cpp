@@ -36,7 +36,7 @@ Marker::Marker()
 	_pMarkerGraphicsObject = _pMarkerGraphicsObject_Red;
 
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(_pMarkerGraphicsObject->getModel(), CollisionComponent::VolumeType::BSPHERE);
+	_pCollisionComponent->setColliderModel(_pMarkerGraphicsObject->getModel(), VolumeType::BSPHERE);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });

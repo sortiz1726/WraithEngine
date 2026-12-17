@@ -45,7 +45,7 @@ Tank::Tank()
 	Model* pColliderModel = ModelManager::GetModel("TankBodyHitBox");
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
 	_pCollisionComponent->setTerrainCollisionCallback([this]() { terrainCollision(); });
-	_pCollisionComponent->setColliderModel(pColliderModel, CollisionComponent::VolumeType::OBB);
+	_pCollisionComponent->setColliderModel(pColliderModel, VolumeType::OBB);
 
 	_cameraPositionOffset.set(Vect(0.0f, 4.0f, -20.0f));
 	_cameraLookAtOffset.set(Vect(0.0f, 1.0f, 1.0f));

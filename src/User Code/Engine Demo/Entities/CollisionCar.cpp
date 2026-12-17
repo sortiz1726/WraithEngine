@@ -51,7 +51,7 @@ CollisionCar::CollisionCar()
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
 	_pCollisionComponent->setCollidableGroup<CollisionCar>();
 	// IMPORTANT: set the model for the collider
-	_pCollisionComponent->setColliderModel(_pCarGraphicsObject->getModel(), CollisionComponent::VolumeType::BSPHERE);
+	_pCollisionComponent->setColliderModel(_pCarGraphicsObject->getModel(), VolumeType::BSPHERE);
 	_pCollisionComponent->submitCollisionRegistration();
 }
 

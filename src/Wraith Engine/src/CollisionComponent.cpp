@@ -42,13 +42,13 @@ void CollisionComponent::setColliderModel(Model* pColliderModel, VolumeType volu
 	delete _pCollisionVolume;
 	switch (volumeType)
 	{
-	case CollisionComponent::VolumeType::BSPHERE:
+	case VolumeType::BSPHERE:
 		_pCollisionVolume = new CollisionVolumeBSphere();
 		break;
-	case CollisionComponent::VolumeType::AABB:
+	case VolumeType::AABB:
 		_pCollisionVolume = new CollisionVolumeAABB();
 		break;
-	case CollisionComponent::VolumeType::OBB:
+	case VolumeType::OBB:
 		_pCollisionVolume = new CollisionVolumeOBB();
 		break;
 	default:

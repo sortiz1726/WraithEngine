@@ -34,7 +34,7 @@ Turret::Turret()
 	initializeTurretParts();
 	Model* pColliderModel = ModelManager::GetModel("TurretHead");
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(pColliderModel, CollisionComponent::VolumeType::BSPHERE);
+	_pCollisionComponent->setColliderModel(pColliderModel, VolumeType::BSPHERE);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });

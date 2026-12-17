@@ -38,7 +38,7 @@ Bullet::Bullet()
 	_pBulletGraphicsObject = new GraphicsObject_TextureLight(pBulletModel, pBulletShader, pBulletTexture, lightColor, lightPosition);
 
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(_pBulletGraphicsObject->getModel(), CollisionComponent::VolumeType::OBB);
+	_pCollisionComponent->setColliderModel(_pBulletGraphicsObject->getModel(), VolumeType::OBB);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });

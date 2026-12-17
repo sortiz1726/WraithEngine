@@ -91,7 +91,7 @@ SpaceFrigate::SpaceFrigate()
 	Vect vect = pModel->getCenter();
 	Trace::out("SpaceFrigate: Model center (%f, %f, %f)\n", vect.X(), vect.Y(), vect.Z());
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(pModel, CollisionComponent::VolumeType::BSPHERE);
+	_pCollisionComponent->setColliderModel(pModel, VolumeType::BSPHERE);
 }
 
 SpaceFrigate::SpaceFrigate(const std::string& name)

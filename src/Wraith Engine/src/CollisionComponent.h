@@ -16,6 +16,22 @@ class CollisionDeregisterCommand;
 class Matrix;
 class Model;
 
+/**********************************************************************************************//**
+ * <summary> Values that represent volume types.</summary>
+ *	\ingroup COLLISION
+ *
+ * <remarks> To be used in CollisionComponent::setColliderModel(). Currently there is
+ *   Collidable::VolumeType::BSPHERE,
+ *	 Collidable::VolumeType::AABB,
+ *   and Collidable::VolumeType::OBB </remarks>
+ **************************************************************************************************/
+enum class VolumeType
+{
+	BSPHERE,
+	AABB,
+	OBB
+};
+
 class CollisionComponent : public GameComponent
 {
 	friend class CollisionComponentAttorney;
@@ -24,22 +40,6 @@ class CollisionComponent : public GameComponent
 	using TerrainCollisionCallback = std::function<void()>;
 
 public:
-	/**********************************************************************************************//**
-	 * <summary> Values that represent volume types.</summary>
-	 *	\ingroup COLLISION
-	 *
-	 * <remarks> To be used in CollisionComponent::setColliderModel(). Currently there is
-	 *   Collidable::VolumeType::BSPHERE,
-	 *	 Collidable::VolumeType::AABB,
-	 *   and Collidable::VolumeType::OBB </remarks>
-	 **************************************************************************************************/
-	enum class VolumeType
-	{
-		BSPHERE,
-		AABB,
-		OBB
-	};
-
 	/**********************************************************************************************//**
 	* <summary> Values that represent volume hierarchy htypes.</summary>
 	*	\ingroup COLLISION
