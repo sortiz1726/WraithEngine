@@ -15,51 +15,6 @@
   <Comment CommentText="Visualizer&#xD;&#xA;-+ Visualizer takes in Collision Volume Octree (as a Collision Volume) and depth&#xD;&#xA;-+ Calls on drawDebug which goes through every node and calls to render it OBB">
     <Position X="16.942" Y="10.099" Height="1.417" Width="2.589" />
   </Comment>
-  <Class Name="Collidable">
-    <Position X="3" Y="3.25" Width="2.5" />
-    <Members>
-      <Field Name="_currentRegistrationState" Hidden="true" />
-      <Field Name="_deleteReference" Hidden="true" />
-      <Field Name="_myCollisionTypeID" Hidden="true" />
-      <Field Name="_pBSphere" Hidden="true" />
-      <Field Name="_pColliderModel" Hidden="true" />
-      <Field Name="_pCollisionDeregisterCommand" Hidden="true" />
-      <Field Name="_pCollisionRegisterCommand" Hidden="true" />
-      <Method Name="~Collidable" Hidden="true" />
-      <Method Name="Collidable" Hidden="true" />
-      <Method Name="collisionTerrain" Hidden="true" />
-      <Method Name="deregisterFromScene" Hidden="true" />
-      <Method Name="getBSphere" Hidden="true" />
-      <Method Name="isRegisteredForCollisions" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-      <Method Name="registerToScene" Hidden="true" />
-      <Method Name="setCollidableGroup" Hidden="true" />
-      <Method Name="submitCollisionDeregistration" Hidden="true" />
-      <Method Name="submitCollisionRegistration" Hidden="true" />
-    </Members>
-    <Compartments>
-      <Compartment Name="Nested Types" Collapsed="false" />
-    </Compartments>
-    <NestedTypes>
-      <Enum Name="Collidable::VolumeType" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\include\WraithEngine\GameObject\Collidable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Enum>
-      <Enum Name="Collidable::VolumeHierarchyType">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\include\WraithEngine\GameObject\Collidable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Enum>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>gAAICAAAgMAIAAgAIQAACCAgAgAIYACAACAgAEQAAAA=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\Collidable.h</FileName>
-    </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_pCollisionVolume" />
-    </ShowAsAssociation>
-  </Class>
   <Class Name="CollisionVolume">
     <Position X="7" Y="3.25" Width="2.25" />
     <Members>
@@ -83,8 +38,15 @@
       <Method Name="getRoot" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
     </Members>
+    <NestedTypes>
+      <Typedef Name="CollisionVolumeOctree::OctreeNodeCollection" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\CollisionVolumeOctree.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+    </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AAEgEACAAAgAAAAQAAIAAAACAAAIAEAoAQAgGAAAAAA=</HashCode>
+      <HashCode>AAEgEACAAAAAAAAQAAIAAAACAAAIAEAIAQAgGAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionVolumeOctree.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
@@ -114,7 +76,7 @@
       <Method Name="setSize" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>BIQwAAQAAIAAACgAAAIAAAAigAAAAAAAQkAwAEJAAAA=</HashCode>
+      <HashCode>BIQwAIQAAIAAACgAAAIAAAAigAAAAAAAQkAwAEJAAAA=</HashCode>
       <FileName>Wraith Engine\src\OctreeNode.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -158,8 +120,8 @@
       <FileName>Wraith Engine\src\OctreeModelManager.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Field Name="_pOctreeBuilder" />
       <Field Name="pInstance" />
+      <Field Name="_pOctreeBuilder" />
     </ShowAsAssociation>
   </Class>
   <Class Name="OctreeBuilder">
@@ -179,12 +141,12 @@
           <NewMemberFileName>Wraith Engine\src\OctreeBuilder.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
-      <Typedef Name="OctreeBuilder::TriangleCollection" Collapsed="true">
+      <Typedef Name="OctreeBuilder::OctreeNodeIterator" Collapsed="true">
         <TypeIdentifier>
           <NewMemberFileName>Wraith Engine\src\OctreeBuilder.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
-      <Typedef Name="OctreeBuilder::OctreeNodeIterator" Collapsed="true">
+      <Typedef Name="OctreeBuilder::TriangleCollection" Collapsed="true">
         <TypeIdentifier>
           <NewMemberFileName>Wraith Engine\src\OctreeBuilder.h</NewMemberFileName>
         </TypeIdentifier>
@@ -198,14 +160,11 @@
   <Class Name="CollisionManager">
     <Position X="2.5" Y="10.75" Width="3" />
     <Members>
-      <Field Name="_collidableGroups" Hidden="true" />
       <Method Name="~CollisionManager" Hidden="true" />
       <Method Name="checkAndAdjustForIndex" Hidden="true" />
       <Method Name="CollisionManager" Hidden="true" />
       <Method Name="deinitializeCollisionGroups" Hidden="true" />
       <Method Name="deinitializeCollisionTestCommands" Hidden="true" />
-      <Method Name="getCollidableGroup" Hidden="true" />
-      <Method Name="getCollisionTypeID" Hidden="true" />
       <Field Name="ID_UNDEFINED" Hidden="true" />
       <Method Name="isValidIndex" Hidden="true" />
       <Field Name="MAX_GROUP_SIZE" Hidden="true" />
@@ -235,7 +194,7 @@
       </Typedef>
     </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AABEBCgAAgAAQAAAAACAKAAAAAAAAgCAAAEwAgCAAAE=</HashCode>
+      <HashCode>AAAABCgAAgAAQAAAAACAKAAAAAAAAgCAAAEgAgCgEAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionManager.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -329,7 +288,6 @@
     <Members>
       <Field Name="_pCubeGraphicsObject" Hidden="true" />
       <Field Name="_pSphereGraphicsObject" Hidden="true" />
-      <Field Name="_renderCollisonVolumeCommands" Hidden="true" />
       <Method Name="~Visualizer" Hidden="true" />
       <Field Name="DEFAULT_COLOR" Hidden="true" />
       <Method Name="Delete" Hidden="true" />
@@ -349,7 +307,6 @@
       <Method Name="renderPoint" Hidden="true" />
       <Method Name="ShowAABB" Hidden="true" />
       <Method Name="ShowBSphere" Hidden="true" />
-      <Method Name="ShowLineSegement" Hidden="true" />
       <Method Name="ShowOBB" Hidden="true" />
       <Method Name="ShowPointAt" Hidden="true" />
       <Method Name="ShowRay" Hidden="true" />
@@ -364,9 +321,41 @@
       </Typedef>
     </NestedTypes>
     <TypeIdentifier>
-      <HashCode>ACAACAwAAIAAAAEAAACAEEigFAECAAIAgVgo0ASAAAA=</HashCode>
+      <HashCode>ACAACAwAAIAAAAFAAACAEEigFQECAAIAgUgo0AQAAAA=</HashCode>
       <FileName>Wraith Engine\include\WraithEngine\Tools\Visualizer.h</FileName>
     </TypeIdentifier>
+  </Class>
+  <Class Name="CollisionComponent">
+    <Position X="3" Y="3.25" Width="2.5" />
+    <Members>
+      <Field Name="_currentRegistrationState" Hidden="true" />
+      <Field Name="_deleteReference" Hidden="true" />
+      <Field Name="_myCollisionTypeID" Hidden="true" />
+      <Field Name="_pBSphere" Hidden="true" />
+      <Field Name="_pColliderModel" Hidden="true" />
+      <Field Name="_pCollisionDeregisterCommand" Hidden="true" />
+      <Field Name="_pCollisionRegisterCommand" Hidden="true" />
+      <Method Name="~CollisionComponent" Hidden="true" />
+      <Method Name="CollisionComponent" Hidden="true" />
+      <Method Name="deregisterFromScene" Hidden="true" />
+      <Method Name="getBSphere" Hidden="true" />
+      <Method Name="isRegisteredForCollisions" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+      <Method Name="registerToScene" Hidden="true" />
+      <Method Name="setCollidableGroup" Hidden="true" />
+      <Method Name="submitCollisionDeregistration" Hidden="true" />
+      <Method Name="submitCollisionRegistration" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>ggAICEAAgMAIgAgBIQAAACAgAgAIQACAAAAgAEQAIIA=</HashCode>
+      <FileName>Wraith Engine\src\CollisionComponent.h</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="_pCollisionVolume" />
+    </ShowAsAssociation>
   </Class>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>

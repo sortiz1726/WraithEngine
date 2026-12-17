@@ -15,9 +15,6 @@
   <Comment CommentText="Coomands for which Game Object Properties use to execute relevant functions">
     <Position X="47.25" Y="16.436" Height="0.75" Width="1.7" />
   </Comment>
-  <Comment CommentText="Game Object Properties&#xD;&#xA;- Each class has own data and functions that Game Object Class inherits">
-    <Position X="68.79" Y="21.078" Height="0.75" Width="1.7" />
-  </Comment>
   <Comment CommentText="Time Manager&#xD;&#xA;- acts the single source and accesss of total time and frame time.&#xD;&#xA;- Uses Freeze Time class for freeze frame ability. Only for debug use only">
     <Position X="29.5" Y="5.75" Height="1.415" Width="2.052" />
   </Comment>
@@ -508,11 +505,6 @@
           <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\AlarmableManager\AlarmableManager.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
-      <Typedef Name="AlarmableManager::AlarmEvent" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\AlarmableManager\AlarmableManager.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
       <Typedef Name="AlarmableManager::TimeLine" Collapsed="true">
         <TypeIdentifier>
           <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\AlarmableManager\AlarmableManager.h</NewMemberFileName>
@@ -580,7 +572,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAABAAQAAAAAAAAEAAAAAAAAAAgAAAAgAAAAAAA=</HashCode>
+      <HashCode>AAAAAAEBAAAAAAAAAAAEAAAAAAAAAAgAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\DrawRegistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -592,7 +584,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAIQAAAAAAAgEAAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
+      <HashCode>AAAAAAEAAIAAAAAAAAgEAAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\DrawDeregistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -605,7 +597,7 @@
       <Method Name="setTimeDelay" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAEAAAAAAIAAAAgAAAwBgAAAQA=</HashCode>
+      <HashCode>AAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAgAAAgBgAAAQA=</HashCode>
       <FileName>Wraith Engine\src\AlarmRegistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -617,100 +609,8 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAACAIAAEAAAAAAIAAAAAAAAwAAAAAAA=</HashCode>
+      <HashCode>AAQAAAAAAAAAAACAIAAEAAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\AlarmDeregistrationCommand.h</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="Updatable">
-    <Position X="54.5" Y="22.75" Width="2.5" />
-    <Members>
-      <Method Name="~Updatable" Hidden="true" />
-      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
-      <Method Name="DebugPrint" Hidden="true" />
-      <Method Name="getDeleteReference" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-      <Method Name="setDeleteReference" Hidden="true" />
-      <Method Name="Updatable" Hidden="true" />
-    </Members>
-    <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="55.75" Y="22.75" />
-        <Point X="55.75" Y="22.375" />
-        <Point X="74.417" Y="22.375" Type="JumpStart" />
-        <Point X="74.583" Y="22.375" Type="JumpEnd" />
-        <Point X="80" Y="22.375" />
-        <Point X="80" Y="23.5" />
-      </Path>
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="1.012" Y="0.707" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <TypeIdentifier>
-      <HashCode>gAEAQAAAgkAIAAAAAAAAAAAACAAIAQAEABAgAEAFAAI=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\Updatable.h</FileName>
-    </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_currentRegistrationState" />
-    </ShowAsAssociation>
-  </Class>
-  <Class Name="Drawable">
-    <Position X="57.25" Y="22.75" Width="2.5" />
-    <Members>
-      <Method Name="~Drawable" Hidden="true" />
-      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
-      <Method Name="DebugPrint" Hidden="true" />
-      <Method Name="Drawable" Hidden="true" />
-      <Method Name="getDeleteReference" Hidden="true" />
-      <Method Name="isRegisteredForDraw" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-      <Method Name="setDeleteReference" Hidden="true" />
-    </Members>
-    <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="58.438" Y="22.75" />
-        <Point X="58.438" Y="22.5" />
-        <Point X="79.562" Y="22.5" />
-        <Point X="79.562" Y="23.5" />
-      </Path>
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="0.589" Y="1.063" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <TypeIdentifier>
-      <HashCode>AAAAgQEAgMEIgAAAICKEBAIAGgAIAAAAgAAgAEhBAgI=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\Drawable.h</FileName>
-    </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_currentRegistrationState" />
-    </ShowAsAssociation>
-  </Class>
-  <Class Name="Alarmable">
-    <Position X="60" Y="22.75" Width="2.5" />
-    <Members>
-      <Method Name="~Alarmable" Hidden="true" />
-      <Method Name="Alarmable" Hidden="true" />
-      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
-      <Method Name="DebugPrint" Hidden="true" />
-      <Method Name="deinitializeRegistrationData" Hidden="true" />
-      <Method Name="getDeleteReference" Hidden="true" />
-      <Method Name="getRegistrationData" Hidden="true" />
-      <Method Name="getRegistrationDataReference" Hidden="true" />
-      <Method Name="incrementAlarmID" Hidden="true" />
-      <Method Name="initializeRegistrationData" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-      <Method Name="setDeleteReference" Hidden="true" />
-      <Method Name="triggerAlarm" Hidden="true" />
-    </Members>
-    <NestedTypes>
-      <Struct Name="Alarmable::RegistrationData">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Alarmable\Alarmable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Struct>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>AAAACEAAAMAUEAQAAIAAACAACCAAAEAQEAAggIABABI=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\Alarmable.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="UpdatableAttorney">
@@ -816,36 +716,6 @@
       <Method Name="GameObject" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
     </Members>
-    <InheritanceLine Type="Updatable" FixedToPoint="true">
-      <Path>
-        <Point X="55.75" Y="25.651" />
-        <Point X="55.75" Y="29.625" />
-        <Point X="61.25" Y="29.625" />
-        <Point X="61.25" Y="30" />
-      </Path>
-    </InheritanceLine>
-    <InheritanceLine Type="Drawable" FixedToPoint="true">
-      <Path>
-        <Point X="58.5" Y="27.767" />
-        <Point X="58.5" Y="29.625" />
-        <Point X="61.25" Y="29.625" />
-        <Point X="61.25" Y="30" />
-      </Path>
-    </InheritanceLine>
-    <InheritanceLine Type="Alarmable" FixedToPoint="true">
-      <Path>
-        <Point X="61.25" Y="26.103" />
-        <Point X="61.25" Y="30" />
-      </Path>
-    </InheritanceLine>
-    <InheritanceLine Type="Inputable" FixedToPoint="true">
-      <Path>
-        <Point X="63.75" Y="25.718" />
-        <Point X="63.75" Y="29.625" />
-        <Point X="61.25" Y="29.625" />
-        <Point X="61.25" Y="30" />
-      </Path>
-    </InheritanceLine>
     <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
       <Path>
         <Point X="62.5" Y="33" />
@@ -874,52 +744,6 @@
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAgCAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\SceneRegistrationCommand.h</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="Inputable">
-    <Position X="62.75" Y="22.75" Width="2" />
-    <Members>
-      <Method Name="~Inputable" Hidden="true" />
-      <Method Name="createRegistrationData" Hidden="true" />
-      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
-      <Method Name="DebugPrint" Hidden="true" />
-      <Method Name="deinitializeRegistrationData" Hidden="true" />
-      <Method Name="getKeyboardDeleteReference" Hidden="true" />
-      <Method Name="getRegistrationData" Hidden="true" />
-      <Method Name="getRegistrationDataReference" Hidden="true" />
-      <Method Name="getSingleKeyDeleteReference" Hidden="true" />
-      <Method Name="Inputable" Hidden="true" />
-      <Method Name="isIteratorValid" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-      <Method Name="setKeyboardDeleteReference" Hidden="true" />
-      <Method Name="setSingleKeyDeleteReference" Hidden="true" />
-      <Method Name="tryToFind" Hidden="true" />
-    </Members>
-    <NestedTypes>
-      <Struct Name="Inputable::RegistrationData">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\Inputable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Struct>
-      <Typedef Name="Inputable::KeyEventPair" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\Inputable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-      <Typedef Name="Inputable::InputDataMap" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\Inputable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-      <Typedef Name="Inputable::MapPair" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\Inputable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>ECQAABYAAMAAgAAAAAAAEAIAAAAABAAAAFAgkEAFAFQ=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\Inputable.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="InputableAttorney">
@@ -1103,7 +927,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAICAAIAAAAAAAACEAAAAAAAAAAAAABAgAAAAAAA=</HashCode>
+      <HashCode>AAQAAIAAAAAAAQAAAACEAAAAAAAAAAAAABAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\KeyDeregistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -1115,7 +939,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAACAAIAAAAAAAACEEAAAAAAAAAQAAAAgAAAAAAA=</HashCode>
+      <HashCode>AAQAAAAAAAAAAQAAAACEEAAAAAAAAAQAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\KeyRegistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -1165,80 +989,6 @@
       <FileName>Wraith Engine\src\GameObjectAttorney.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Collidable">
-    <Position X="65" Y="22.75" Width="2.5" />
-    <Members>
-      <Field Name="_pCollisionDeregisterCommand" Hidden="true" />
-      <Field Name="_pCollisionRegisterCommand" Hidden="true" />
-      <Method Name="~Collidable" Hidden="true" />
-      <Method Name="Collidable" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-    </Members>
-    <Compartments>
-      <Compartment Name="Nested Types" Collapsed="false" />
-    </Compartments>
-    <NestedTypes>
-      <Enum Name="Collidable::VolumeType">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\include\WraithEngine\GameObject\Collidable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Enum>
-      <Enum Name="Collidable::VolumeHierarchyType" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\include\WraithEngine\GameObject\Collidable.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Enum>
-    </NestedTypes>
-    <AssociationLine Name="_pCollisionVolume" Type="CollisionVolume">
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="1.359" Y="0.198" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="66.25" Y="22.75" />
-        <Point X="66.25" Y="22.5" />
-        <Point X="79.917" Y="22.5" Type="JumpStart" />
-        <Point X="80.083" Y="22.5" Type="JumpEnd" />
-        <Point X="80.406" Y="22.5" />
-        <Point X="80.406" Y="23.5" />
-      </Path>
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="1.416" Y="0.33" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <TypeIdentifier>
-      <HashCode>gAAICAAAgMAIAAgAIQAACCAgAgAIQACAACAgAEQAAIA=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\Collidable.h</FileName>
-    </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_pCollisionVolume" />
-      <Field Name="_pColliderModel" />
-      <Field Name="_currentRegistrationState" />
-    </ShowAsAssociation>
-  </Class>
-  <Class Name="CollidableAttorney">
-    <Position X="65.5" Y="19.5" Width="2" />
-    <Members>
-      <Method Name="~CollidableAttorney" Hidden="true" />
-      <Method Name="CollidableAttorney" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-    </Members>
-    <Compartments>
-      <Compartment Name="Nested Types" Collapsed="false" />
-    </Compartments>
-    <NestedTypes>
-      <Class Name="CollidableAttorney::RegistrationAccess">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Collidable\CollidableAttorney\CollidableAttorney.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Class>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAgAAAAAAA=</HashCode>
-      <FileName>Wraith Engine\src\CollidableAttorney.h</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="CollisionDeregisterCommand">
     <Position X="45.25" Y="32" Width="2.25" />
     <Members>
@@ -1247,7 +997,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAIAEAAAAEAAAAAABAAAAAAAAgAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAEAAAAEAAAAABBAAAAAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionDeregisterCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -1259,7 +1009,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAIAAAAAAEAAAAAAAAAAAAAAAgAABEAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAEAAAAABAAAAAAAAAgAABEAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionRegisterCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -1293,32 +1043,8 @@
       </Typedef>
     </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AABEBCgAAgAAQAAAAACAKAAAAAAAAgCAAAEwAgCAAAE=</HashCode>
+      <HashCode>AAAABCgAAgAAQAAAAACAKAAAAAAAAgCAAAEgAgCgEAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionManager.h</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="CollidableGroup">
-    <Position X="33.5" Y="31.25" Width="1.75" />
-    <Members>
-      <Method Name="~CollidableGroup" Hidden="true" />
-      <Method Name="CollidableGroup" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-    </Members>
-    <NestedTypes>
-      <Typedef Name="CollidableGroup::Collection" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\CollisionManager\CollidableGroup\CollidableGroup.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-      <Typedef Name="CollidableGroup::StorageReference" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\CollisionManager\CollidableGroup\CollidableGroup.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>iAIAAAEAAAAIAAIAAAAAQACAAAAAAAAAAAAgAACAQAA=</HashCode>
-      <FileName>Wraith Engine\src\CollidableGroup.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CollisionTestCommand">
@@ -1343,29 +1069,11 @@
       <Method Name="testCollidablesCollisionVolume" Hidden="true" />
       <Method Name="testCollisionGroup" Hidden="true" />
     </Members>
-    <AssociationLine Name="_pCollidableGroup" Type="CollidableGroup" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="36.375" Y="29.733" />
-        <Point X="36.375" Y="31.938" />
-        <Point X="35.25" Y="31.938" />
-      </Path>
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="0.046" Y="0.267" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <AssociationLine Name="_pCollisionDispatch" Type="CollisionDispatchBase" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="36.938" Y="29.733" />
-        <Point X="36.938" Y="35.302" />
-        <Point X="35.25" Y="35.302" />
-      </Path>
-    </AssociationLine>
     <TypeIdentifier>
       <HashCode>EAAAAAAAAAAEAAAAEAAEACIAAAAACACAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestSelfCommand.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Field Name="_pCollidableGroup" />
       <Field Name="_pCollisionDispatch" />
     </ShowAsAssociation>
   </Class>
@@ -1380,32 +1088,7 @@
       <Method Name="testCollidablesCollisionVolume" Hidden="true" />
       <Method Name="testCollisionGroups" Hidden="true" />
     </Members>
-    <AssociationLine Name="_pCollidableGroup_1" Type="CollidableGroup" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="32" Y="29.733" />
-        <Point X="32" Y="31.961" />
-        <Point X="33.5" Y="31.961" />
-      </Path>
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="0.089" Y="0.209" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <AssociationLine Name="_pCollidableGroup_2" Type="CollidableGroup" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="31.5" Y="29.733" />
-        <Point X="31.5" Y="32.734" />
-        <Point X="33.5" Y="32.734" />
-      </Path>
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="0.276" Y="0.205" />
-      </MemberNameLabel>
-    </AssociationLine>
-    <AssociationLine Name="_pCollisionDispatch" Type="CollisionDispatchBase" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="30.75" Y="29.733" />
-        <Point X="30.75" Y="35.302" />
-        <Point X="33.5" Y="35.302" />
-      </Path>
+    <AssociationLine Name="_pCollisionDispatch" Type="CollisionDispatchBase">
       <MemberNameLabel ManuallyPlaced="true">
         <Position X="0.134" Y="-0.414" />
       </MemberNameLabel>
@@ -1415,8 +1098,6 @@
       <FileName>Wraith Engine\src\CollisionTestPairCommand.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Field Name="_pCollidableGroup_1" />
-      <Field Name="_pCollidableGroup_2" />
       <Field Name="_pCollisionDispatch" />
     </ShowAsAssociation>
   </Class>
@@ -1478,7 +1159,7 @@
     <Position X="69" Y="22.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>gQgAAbAACIARgEAAgAAAEIEAAAgBICAACAgAAAQUABA=</HashCode>
-      <FileName>C:\Users\Steven\Desktop\Depaul Offline\2020 - 2021\3 - Spring\Wraith Engine\dist\AzulCore\include\Model.h</FileName>
+      <FileName>C:\Users\ghost\OneDrive\Desktop\Coding projects\WraithEngine\dist\AzulCore\include\Model.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Visualizer">
@@ -1686,7 +1367,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AQAAAAAAAAQAAAAAAAAEAAAAAAgAAAAAAAAgAAAAAAA=</HashCode>
+      <HashCode>AQAAAAEAAAAAAAAAAAAEAAAAAAgAAAAAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\Draw2DRegistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -1698,7 +1379,7 @@
       <Method Name="operator=" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAQAAAAAAAAEAAAAAAAAAEABAAAgAAAAAAA=</HashCode>
+      <HashCode>AAAAAAEAAAAAAAAAAAAEAAAAAAAAAEABAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\Draw2DDeregistrationCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -2115,18 +1796,10 @@
       <Method Name="processCallback" Hidden="true" />
       <Method Name="testCollisionGroup" Hidden="true" />
     </Members>
-    <AssociationLine Name="_pCollidableGroup" Type="CollidableGroup">
-      <MemberNameLabel ManuallyPlaced="true">
-        <Position X="0.102" Y="0.835" />
-      </MemberNameLabel>
-    </AssociationLine>
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAABAAAAAQAECAIAAAAACABAAAAgAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestTerrainCommand.h</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_pCollidableGroup" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="CollisionVolumeAABB">
     <Position X="71" Y="26.5" Width="2.25" />
@@ -2348,7 +2021,6 @@
       <Method Name="computeVertices" Hidden="true" />
       <Method Name="convert" Hidden="true" />
       <Method Name="interpolate" Hidden="true" />
-      <Method Name="intersect" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
       <Method Name="outputBetaGamma" Hidden="true" />
       <Method Name="submitTerrainDrawDeregistration" Hidden="true" />
@@ -2364,7 +2036,7 @@
       </Struct>
     </NestedTypes>
     <TypeIdentifier>
-      <HashCode>UAAAAQAAgAAAgQQAIAIAgRgwRAQHAAgAAwAgAQMAAAI=</HashCode>
+      <HashCode>UAAAAQEAgAAAgQQAIAIAgRgwQAQHAAgAAwAgAQMAAAI=</HashCode>
       <FileName>Wraith Engine\src\TerrainObject.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -2433,7 +2105,7 @@
   <Class Name="Terrain" Collapsed="true">
     <Position X="73.75" Y="14" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>EAAAAAAAAAAAAAAAAAAAABAwBAABAACAAkAgAAAAAAA=</HashCode>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAABAwAAABAACAAkAgAAAAAAA=</HashCode>
       <FileName>User Code\Engine Demo\Entities\Terrain.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -2524,6 +2196,216 @@
       <FileName>Wraith Engine\src\RenderPointCommand.h</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="CollisionGroup">
+    <Position X="33.5" Y="31.25" Width="1.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Typedef Name="CollisionGroup::Collection" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+      <Typedef Name="CollisionGroup::StorageReference" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>iAIAAAACAAAIAAIAAAAAAACAAAAAAAAAAAAgAECAQAA=</HashCode>
+      <FileName>Wraith Engine\src\CollidableGroup.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UpdateComponent">
+    <Position X="54.5" Y="22.75" Width="2.5" />
+    <Members>
+      <Method Name="getDeleteReference" Hidden="true" />
+      <Method Name="setDeleteReference" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="55.75" Y="22.75" />
+        <Point X="55.75" Y="22.375" />
+        <Point X="80" Y="22.375" />
+        <Point X="80" Y="23.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="1.012" Y="0.707" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>gAAAQAAAgwAIAAEABAAAAAAACAAJAAAQAEAgAEAEAAI=</HashCode>
+      <FileName>Wraith Engine\src\UpdateComponent.h</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="_currentRegistrationState" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DrawComponent">
+    <Position X="57.25" Y="22.75" Width="2.5" />
+    <Members>
+      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
+      <Method Name="DebugPrint" Hidden="true" />
+      <Method Name="getDeleteReference" Hidden="true" />
+      <Method Name="isRegisteredForDraw" Hidden="true" />
+      <Method Name="setDeleteReference" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="58.438" Y="22.75" />
+        <Point X="58.438" Y="22.375" />
+        <Point X="79.562" Y="22.375" />
+        <Point X="79.562" Y="23.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="0.589" Y="1.063" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AAAAhUEAgMGIgAAAJCKEAAIAGgAIAAAQQAAgAEhBAgI=</HashCode>
+      <FileName>Wraith Engine\src\DrawComponent.h</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="_currentRegistrationState" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="AlarmComponent">
+    <Position X="60" Y="22.75" Width="2.5" />
+    <Members>
+      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
+      <Method Name="DebugPrint" Hidden="true" />
+      <Method Name="deinitializeRegistrationData" Hidden="true" />
+      <Method Name="getDeleteReference" Hidden="true" />
+      <Method Name="initializeRegistrationData" Hidden="true" />
+      <Method Name="setDeleteReference" Hidden="true" />
+      <Method Name="triggerAlarm" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAgEAQEgUABAAAAKAACCABAAAQAAAggECBAAI=</HashCode>
+      <FileName>Wraith Engine\src\AlarmComponent.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InputComponent">
+    <Position X="62.75" Y="22.75" Width="2" />
+    <Members>
+      <Method Name="createRegistrationData" Hidden="true" />
+      <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
+      <Method Name="DebugPrint" Hidden="true" />
+      <Method Name="deinitializeRegistrationData" Hidden="true" />
+      <Method Name="getKeyboardDeleteReference" Hidden="true" />
+      <Method Name="getRegistrationData" Hidden="true" />
+      <Method Name="getRegistrationDataReference" Hidden="true" />
+      <Method Name="getSingleKeyDeleteReference" Hidden="true" />
+      <Method Name="isIteratorValid" Hidden="true" />
+      <Method Name="setKeyboardDeleteReference" Hidden="true" />
+      <Method Name="setSingleKeyDeleteReference" Hidden="true" />
+      <Method Name="tryToFind" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Struct Name="InputComponent::RegistrationData" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponent.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Struct>
+      <Typedef Name="InputComponent::KeyEventPair" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponent.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+      <Typedef Name="InputComponent::InputDataMap" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponent.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+      <Typedef Name="InputComponent::MapPair" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponent.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>EKQAgBYAAMAAgAAAAAABEAIAAAAAAAAAAFAgkAAFENQ=</HashCode>
+      <FileName>Wraith Engine\src\InputComponent.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CollisionComponent">
+    <Position X="65" Y="22.75" Width="2.5" />
+    <Members>
+      <Field Name="_pCollisionDeregisterCommand" Hidden="true" />
+      <Field Name="_pCollisionRegisterCommand" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <AssociationLine Name="_pCollisionVolume" Type="CollisionVolume">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="1.359" Y="0.198" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="66.25" Y="22.75" />
+        <Point X="66.25" Y="22.375" />
+        <Point X="80.406" Y="22.375" />
+        <Point X="80.406" Y="23.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="1.416" Y="0.33" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>ggAICEAAgMAIgAgBIQAAACAgAgAIQACAAAAgAEQAIIA=</HashCode>
+      <FileName>Wraith Engine\src\CollisionComponent.h</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="_pCollisionVolume" />
+      <Field Name="_pColliderModel" />
+      <Field Name="_currentRegistrationState" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="CollisionComponentAttorney">
+    <Position X="65.5" Y="16.5" Width="2.75" />
+    <Members>
+      <Method Name="~CollisionComponentAttorney" Hidden="true" />
+      <Method Name="CollisionComponentAttorney" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="CollisionComponentAttorney::RegistrationAccess">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\CollisionComponentAttorney.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAgAAgAAAA=</HashCode>
+      <FileName>Wraith Engine\src\CollisionComponentAttorney.h</FileName>
+    </TypeIdentifier>
+  </Class>
   <Struct Name="AABBCell">
     <Position X="71.25" Y="16" Width="1.5" />
     <TypeIdentifier>
@@ -2543,13 +2425,6 @@
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAQAABAAAAAQAAAAIAAAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\RegistrationStates.h</FileName>
-    </TypeIdentifier>
-  </Enum>
-  <Enum Name="AlarmID">
-    <Position X="58.5" Y="30.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAAA=</HashCode>
-      <FileName>Wraith Engine\include\WraithEngine\GameObject\AlarmIDs.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="InputEvent">
