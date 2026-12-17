@@ -1,6 +1,6 @@
 #include "CollisionRegisterCommand.h"
 
-#include "CollidableAttorney.h"
+#include "CollisionComponentAttorney.h"
 
 CollisionRegisterCommand::CollisionRegisterCommand(CollisionComponent* pCollisionComponent)
 	: _pCollisionComponent(pCollisionComponent)
