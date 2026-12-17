@@ -14,6 +14,9 @@
 #include "Colors.h"
 #include "MathTools.h"
 
+#include "SceneManager.h"
+#include "Scene.h"
+
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
 #include "AlarmComponent.h"

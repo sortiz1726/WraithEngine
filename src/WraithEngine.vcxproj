@@ -329,6 +329,7 @@
     <ClInclude Include="Wraith Engine\src\GameObjectAttorney.h" />
     <ClInclude Include="Wraith Engine\src\GameObjectEntryCommand.h" />
     <ClInclude Include="Wraith Engine\src\GameObjectExitCommand.h" />
+    <ClInclude Include="Wraith Engine\src\TypeID.h" />
     <ClInclude Include="Wraith Engine\src\ImageManagerAttorney.h" />
     <ClInclude Include="Wraith Engine\src\InputableAttorney.h" />
     <ClInclude Include="Wraith Engine\src\InputComponent.h" />

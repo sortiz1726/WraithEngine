@@ -2,6 +2,7 @@
 #include "CameraManager.h"
 #include "CameraController.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "InputComponent.h"
 
 CameraSwitcher::CameraSwitcher()

@@ -9,6 +9,10 @@
 #include "TimeManager.h"
 #include "Visualizer.h"
 
+// include Scene header files
+#include "SceneManager.h"
+#include "Scene.h"
+
 // include Component header files
 #include "UpdateComponent.h"
 #include "DrawComponent.h"

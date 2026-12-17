@@ -4,6 +4,11 @@
 #include "SceneAttorney.h"
 #include "SceneManager.h"
 
+namespace GameObjectType
+{
+	WraithTypes::TypeID _nextClassTypeID = 0;
+}
+
 GameObject::GameObject()
 	: _pGameObjectEntryCommand(new GameObjectEntryCommand(this)),
 	_pGameObjectExitCommand(new GameObjectExitCommand(this)),

@@ -5,8 +5,9 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 
-// include Scene Manager and Scene header files
+// include Scene header files
 #include "SceneManager.h"
+#include "Scene.h"
 
 // include Collision header files
 #include "CollisionVolumeOBB.h"

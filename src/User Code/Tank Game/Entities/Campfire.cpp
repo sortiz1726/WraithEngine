@@ -5,6 +5,7 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "vmath.h"
 
 const float Campfire::adjustedScale = 0.5f;

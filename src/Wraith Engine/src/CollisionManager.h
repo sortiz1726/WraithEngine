@@ -8,13 +8,15 @@
 #include "CollisionTestPairCommand.h"
 #include "CollisionTestSelfCommand.h"
 #include "CollisionTestTerrainCommand.h"
+#include "TypeID.h"
 
 class CollidableGroup;
-class CollisionTestCommand;
+
 class CollisionManager
 {
+private:
+	typedef WraithTypes::TypeID CollisionTypeID;
 public:
-	typedef int CollisionTypeID;
 	static const CollisionTypeID ID_UNDEFINED = -1;
 private:
 	typedef std::vector<CollidableGroup*> GroupCollection;
@@ -35,10 +37,12 @@ public:
 	 * <typeparam name="UserClass2"> Type of the user class 2.</typeparam>
 	 **************************************************************************************************/
 	template<class UserClass1, class UserClass2>
-	void setCollisionPair()
+	void setCollisionPair(WraithTypes::TypeID classTypeIDLeft, WraithTypes::TypeID classTypeIDRight)
 	{
-		CollidableGroup* collidablegroup1 = _collidableGroups.at(getCollisionTypeID<UserClass1>());
-		CollidableGroup* collidablegroup2 = _collidableGroups.at(getCollisionTypeID<UserClass2>());
+		setGroupForTypeID(classTypeIDLeft);
+		setGroupForTypeID(classTypeIDRight);
+		CollidableGroup* collidablegroup1 = _collidableGroups.at(classTypeIDLeft);
+		CollidableGroup* collidablegroup2 = _collidableGroups.at(classTypeIDRight);
 	
 		CollisionDispatch<UserClass1, UserClass2>* pDispatch = new CollisionDispatch<UserClass1, UserClass2>();
 	
@@ -51,9 +55,10 @@ public:
 	 * <typeparam name="UserClass"> Type of the user class.</typeparam>
 	 **************************************************************************************************/
 	template<class UserClass>
-	void setCollisionSelf()
+	void setCollisionSelf(WraithTypes::TypeID classTypeID)
 	{
-		CollidableGroup* collidablegroup = _collidableGroups.at(getCollisionTypeID<UserClass>());
+		setGroupForTypeID(classTypeID);
+		CollidableGroup* collidablegroup = _collidableGroups.at(classTypeID);
 	
 		CollisionDispatch<UserClass, UserClass>* pDispatch = new CollisionDispatch<UserClass, UserClass>();
 	
@@ -71,24 +76,6 @@ public:
 		CollidableGroup* collidablegroup = _collidableGroups.at(getCollisionTypeID<UserClass>());
 
 		_collisionTestCommands.push_back(new CollisionTestTerrainCommand(collidablegroup));
-	}
-
-	/**********************************************************************************************//**
-	 * <summary> Gets collision type identifier.</summary>
-	 *
-	 * <typeparam name="UserClass"> Type of the user class.</typeparam>
-	 *
-	 * <returns> The collision type identifier.</returns>
-	 **************************************************************************************************/
-	template<class UserClass>
-	CollisionTypeID getCollisionTypeID()
-	{
-		static CollisionTypeID collisionID = CollisionManager::NextCollisionIDNumber++;
-
-		setGroupForTypeID(collisionID);
-
-		//Trace::out("Collision ID = %d\n", collisionID);
-		return collisionID;
 	}
 
 	/**********************************************************************************************//**

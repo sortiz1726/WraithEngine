@@ -8,6 +8,10 @@
 // include CameraManager header files
 #include "CameraManager.h"
 
+// include Scene header files
+#include "SceneManager.h"
+#include "Scene.h"
+
 // include Component header files
 #include "DrawComponent.h"
 

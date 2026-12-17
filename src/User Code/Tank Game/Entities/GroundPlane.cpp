@@ -3,6 +3,7 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "DrawComponent.h"
 
 const int GroundPlane::UV_LENGTH = 5;

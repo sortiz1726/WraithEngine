@@ -7,6 +7,10 @@
 // include Tools header files
 #include "TimeManager.h"
 
+// include Scene header files
+#include "SceneManager.h"
+#include "Scene.h"
+
 // include Component header files
 #include "UpdateComponent.h"
 #include "DrawComponent.h"

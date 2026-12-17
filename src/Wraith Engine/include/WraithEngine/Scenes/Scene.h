@@ -12,6 +12,7 @@
 #include "KeyboardEventManager.h"
 #include "CollisionManager.h"
 #include "TerrainManager.h"
+#include "TypeID.h"
 
 class SceneRegistrationCommand;
 class UpdateComponent;
@@ -138,7 +139,9 @@ protected:
 	template<class UserClass1, class UserClass2>
 	void setCollisionPair()
 	{
-		_collisionManager.setCollisionPair<UserClass1, UserClass2>();
+		const WraithTypes::TypeID classTypeIDLeft = UserClass1::getClassTypeID<UserClass1>();
+		const WraithTypes::TypeID classTypeIDRight = UserClass2::getClassTypeID<UserClass2>();
+		_collisionManager.setCollisionPair<UserClass1, UserClass2>(classTypeIDLeft, classTypeIDRight);
 	}
 
 	/**********************************************************************************************//**
@@ -149,7 +152,8 @@ protected:
 	template<class UserClass>
 	void setCollisionSelf()
 	{
-		_collisionManager.setCollisionSelf<UserClass>();
+		const WraithTypes::TypeID classTypeID = UserClass::getClassTypeID<UserClass>();
+		_collisionManager.setCollisionSelf<UserClass>(classTypeID);
 	}
 
 	/**********************************************************************************************//**

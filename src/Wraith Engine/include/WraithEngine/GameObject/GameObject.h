@@ -1,11 +1,14 @@
 #ifndef _GameObject
 #define _GameObject
 
+#include <vector>
+
 #include "AzulCore.h"
 #include "GameComponent.h"
 #include "GameComponentAttorney.h"
 #include "Collidable.h"
 #include "RegistrationStates.h"
+#include "TypeID.h"
 
 class GameObjectEntryCommand;
 class GameObjectExitCommand;
@@ -27,6 +30,11 @@ class InputComponent;
  * 
  * <remarks> remarks>
  **************************************************************************************************/
+
+namespace GameObjectType
+{
+	extern WraithTypes::TypeID _nextClassTypeID;
+}
 
 class GameObject : public Collidable
 {
@@ -59,13 +67,20 @@ public:
 	 * 
 	 * <remarks> Any GameObjects must be created by calling this function and should not manually be deleted. </remarks>
 	 **************************************************************************************************/
-	template<typename T, typename... Args>
-	T* AddNewComponent(Args&&... args)
+	template<class UserClass, typename... Args>
+	UserClass* AddNewComponent(Args&&... args)
 	{
-		T* component = new T(std::forward<Args>(args)...);
+		UserClass* component = new UserClass(std::forward<Args>(args)...);
 		GameComponentAttorney::PropertyAccess::SetGameObject(component, this);
 		_gameComponents.push_back(component);
 		return component;
+	}
+
+	template<class UserClass>
+	static WraithTypes::TypeID getClassTypeID()
+	{
+		static WraithTypes::TypeID classTypeID = GameObjectType::_nextClassTypeID++;
+		return classTypeID;
 	}
 
 	/**********************************************************************************************//**

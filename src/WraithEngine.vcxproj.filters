@@ -1260,6 +1260,9 @@
     <ClInclude Include="Wraith Engine\src\CollisionComponent.h">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\TypeID.h">
+      <Filter>Application\Wraith Engine\Entities\Game Object</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">

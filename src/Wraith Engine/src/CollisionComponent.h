@@ -7,9 +7,10 @@
 
 #include "CollidableGroup.h"
 #include "CollisionManager.h"
+#include "RegistrationStates.h"
 #include "SceneAttorney.h"
 #include "SceneManager.h"
-#include "RegistrationStates.h"
+#include "TypeID.h"
 
 class CollisionDeregisterCommand;
 class CollisionRegisterCommand;
@@ -199,7 +200,7 @@ private:
 	Model* _pColliderModel;
 
 	// De/Registration Properties
-	CollisionManager::CollisionTypeID _myCollisionTypeID;
+	WraithTypes::TypeID _myCollisionTypeID;
 
 	CollidableGroup::StorageReference _deleteReference;
 

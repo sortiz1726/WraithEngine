@@ -6,6 +6,7 @@
 #include "SpriteFontManager.h"
 
 #include "SceneManager.h"
+#include "Scene.h"
 #include "TimeManager.h"
 #include "Wraith.h"
 

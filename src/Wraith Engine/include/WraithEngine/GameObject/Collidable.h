@@ -1,16 +1,16 @@
 #ifndef _Collidable
 #define _Collidable
 
-#include "RegistrationStates.h"
-#include "CollisionManager.h"
 #include "CollidableGroup.h"
-#include "SceneManager.h"
-#include "SceneAttorney.h"
+#include "RegistrationStates.h"
+#include "TypeID.h"
 
 class CollisionVolume;
 class CollisionVolumeBSphere;
 class CollisionRegisterCommand;
 class CollisionDeregisterCommand;
+class Matrix;
+class Model;
 
 class Collidable
 {
@@ -116,6 +116,7 @@ protected:
 
 	// Registration/Deregistration
 
+	// Update to use ONLY WraithTypes::TypeID
 	/**********************************************************************************************//**
 	 * <summary> Sets collidable group.</summary>
 	 * \ingroup COLLISION
@@ -127,10 +128,7 @@ protected:
 	template<class UserClass>
 	void setCollidableGroup()
 	{
-		{
-			CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
-			_myCollisionTypeID = collisionManager.getCollisionTypeID<UserClass>();
-		}
+		_myCollisionTypeID = UserClass::getClassTypeID<UserClass>();
 	}
 
 	/**********************************************************************************************//**
@@ -180,7 +178,7 @@ private:
 	Model* _pColliderModel;
 
 	// De/Registration Properties
-	CollisionManager::CollisionTypeID _myCollisionTypeID;
+	WraithTypes::TypeID _myCollisionTypeID;
 
 	CollidableGroup::StorageReference _deleteReference;
 

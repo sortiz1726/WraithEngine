@@ -3,6 +3,7 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "TimeManager.h"
 #include "Visualizer.h"
 #include "Colors.h"

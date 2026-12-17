@@ -4,6 +4,7 @@
 #include "TextureManager.h"
 
 #include "SceneManager.h"
+#include "Scene.h"
 #include "Visualizer.h"
 #include "Colors.h"
 
