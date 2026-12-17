@@ -8,6 +8,7 @@
 #include "Colors.h"
 #include "vmath.h"
 #include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 FlatArch::FlatArch()
 	: _pFlatArchGraphicsObject(nullptr),
@@ -15,6 +16,7 @@ FlatArch::FlatArch()
 	_localRotation(Matrix(IDENTITY)),
 	_localPosition(Vect(0.0f, 0.0f, 0.0f))
 {
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
 	InitiailizeFlatArchGraphicsObject();
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
@@ -32,7 +34,7 @@ void FlatArch::InitiailizeFlatArchGraphicsObject()
 
 	_pFlatArchGraphicsObject = new GraphicsObject_TextureLight(pFlatArchModel, pFlatArchShader, pFlatArchTexture, lightColor, lightPosition);
 
-	setColliderModel(_pFlatArchGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent->setColliderModel(_pFlatArchGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
 }
 
 FlatArch::~FlatArch()
@@ -53,11 +55,11 @@ void FlatArch::initialize(const Vect& position, const Vect& rotation, const Vect
 
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pFlatArchGraphicsObject->SetWorld(world);
-	setCollidableGroup<FlatArch>();
-	updateCollisionData(_pFlatArchGraphicsObject->getWorld());
+	_pCollisionComponent->setCollidableGroup<FlatArch>();
+	_pCollisionComponent->updateCollisionData(_pFlatArchGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();
-	submitCollisionRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties

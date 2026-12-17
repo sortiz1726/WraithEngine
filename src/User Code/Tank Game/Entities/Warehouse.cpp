@@ -13,6 +13,7 @@
 #include "vmath.h"
 
 #include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 const float Warehouse::adjustedScale = 1.0f / 5.0f;
 
@@ -30,8 +31,9 @@ Warehouse::Warehouse()
 	Matrix world = Matrix(IDENTITY);
 	_pWarehouseGraphicsObject->SetWorld(world);
 
-	setCollidableGroup<Warehouse>();
-	setColliderModel(_pWarehouseGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollidableGroup<Warehouse>();
+	_pCollisionComponent->setColliderModel(_pWarehouseGraphicsObject->getModel(), CollisionComponent::VolumeType::OBB);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
@@ -51,7 +53,7 @@ void Warehouse::initialize(const Vect& position, float rotationY, float uniformS
 	updateWorldMatrix();
 
 	_pDrawComponent->submitDrawRegistration();
-	submitCollisionRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties
@@ -104,7 +106,7 @@ void Warehouse::draw()
 
 void Warehouse::sceneExit()
 {
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 	_pDrawComponent->submitDrawDeregistration();
 }
 
@@ -114,7 +116,7 @@ void Warehouse::updateWorldMatrix()
 {
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pWarehouseGraphicsObject->SetWorld(world);
-	updateCollisionData(world);
+	_pCollisionComponent->updateCollisionData(world);
 }
 
 float Warehouse::getHealthPercentage() const
@@ -132,7 +134,7 @@ void Warehouse::applyDamage(float damage)
 		{
 			_pDestroyMonitor->removeBuildingToDestroy(this);
 		}
-		submitCollisionDeregistration();
+		_pCollisionComponent->submitCollisionDeregistration();
 		_pDrawComponent->submitDrawDeregistration();
 	}
 }

@@ -41,7 +41,7 @@ public:
 	void collision(RoundArch*);
 	void collision(FlatArch*);
 
-	virtual void terrainCollision() override;
+	void terrainCollision();
 	
 	// Setter/Getters
 
@@ -78,6 +78,7 @@ private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
 	AlarmComponent* _pAlarmComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	// Bullet Properties
 	float _speed;

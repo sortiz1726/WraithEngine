@@ -37,7 +37,8 @@ Bullet::Bullet()
 
 	_pBulletGraphicsObject = new GraphicsObject_TextureLight(pBulletModel, pBulletShader, pBulletTexture, lightColor, lightPosition);
 
-	setColliderModel(_pBulletGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pBulletGraphicsObject->getModel(), CollisionComponent::VolumeType::OBB);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
@@ -76,7 +77,7 @@ void Bullet::updateBulletWorldMatrix()
 {
 	Matrix world = _localScale * _localRotation * Matrix(TRANS, _localPosition);
 	_pBulletGraphicsObject->SetWorld(world);
-	updateCollisionData(_pBulletGraphicsObject->getWorld());
+	_pCollisionComponent->updateCollisionData(_pBulletGraphicsObject->getWorld());
 }
 
 #pragma region GameObject Properties
@@ -217,7 +218,7 @@ void Bullet::sceneExit()
 		_pAlarmComponent->submitDeregistration();
 	}
 
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 
 	_pTankOwner = nullptr;
 
@@ -230,8 +231,8 @@ void Bullet::sceneEntry()
 	_pDrawComponent->submitDrawRegistration();
 	_pAlarmComponent->submitRegistration(Bullet::MAX_LIFESPAN);
 
-	setCollidableGroup<Bullet>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollidableGroup<Bullet>();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma endregion

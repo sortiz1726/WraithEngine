@@ -11,6 +11,7 @@
 #include "TimeManager.h"
 #include "DrawComponent.h"
 #include "InputComponent.h"
+#include "CollisionComponent.h"
 
 RoundArch::RoundArch()
 	: _pRoundArchGraphicsObject(nullptr),
@@ -21,6 +22,7 @@ RoundArch::RoundArch()
 	_canMove(false),
 	_canDrawDebug(false)
 {
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
 	InitiailizeRoundArchGraphicsObject();
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
@@ -41,7 +43,7 @@ void RoundArch::InitiailizeRoundArchGraphicsObject()
 
 	_pRoundArchGraphicsObject = new GraphicsObject_TextureLight(pRoundArchModel, pRoundArchShader, pRoundArchTexture, lightColor, lightPosition);
 
-	setColliderModel(_pRoundArchGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent->setColliderModel(_pRoundArchGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
 }
 
 RoundArch::~RoundArch()
@@ -62,11 +64,11 @@ void RoundArch::initialize(const Vect& position, const Vect& rotation, const Vec
 
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pRoundArchGraphicsObject->SetWorld(world);
-	setCollidableGroup<RoundArch>();
-	updateCollisionData(_pRoundArchGraphicsObject->getWorld());
+	_pCollisionComponent->setCollidableGroup<RoundArch>();
+	_pCollisionComponent->updateCollisionData(_pRoundArchGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();
-	submitCollisionRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 
 	//submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
@@ -135,7 +137,7 @@ void RoundArch::keyPressed(AZUL_KEY key)
 {
 	if (key == AZUL_KEY::KEY_1) _renderLevel -= 1;
 	if (key == AZUL_KEY::KEY_2) _renderLevel += 1;
-	_renderLevel = MathTools::Clamp(_renderLevel, 0, getCollisionVolume().getMaxDepth());
+	_renderLevel = MathTools::Clamp(_renderLevel, 0, _pCollisionComponent->getCollisionVolume().getMaxDepth());
 
 	if (key == AZUL_KEY::KEY_3)
 	{

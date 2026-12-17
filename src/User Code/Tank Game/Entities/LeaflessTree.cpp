@@ -8,6 +8,7 @@
 #include "Colors.h"
 #include "vmath.h"
 #include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 const float LeaflessTree::adjustedScale = 0.5f;
 
@@ -18,7 +19,9 @@ LeaflessTree::LeaflessTree()
 	_localPosition(Vect(0.0f, 0.0f, 0.0f))
 {
 	InitiailizeLeaflessTreeGraphicsObject();
-	setColliderModel(_pLeaflessTreeGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+	
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pLeaflessTreeGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
@@ -54,11 +57,11 @@ void LeaflessTree::initialize(const Vect& position, const Vect& rotation, const 
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pLeaflessTreeGraphicsObject->SetWorld(world);
-	setCollidableGroup<LeaflessTree>();
-	updateCollisionData(_pLeaflessTreeGraphicsObject->getWorld());
+	_pCollisionComponent->setCollidableGroup<LeaflessTree>();
+	_pCollisionComponent->updateCollisionData(_pLeaflessTreeGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();
-	submitCollisionRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties

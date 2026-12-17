@@ -15,6 +15,7 @@
 #include "Scene.h"
 
 #include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 Marker::Marker()
 	: _pMarkerGraphicsObject_Red(nullptr),
@@ -34,7 +35,8 @@ Marker::Marker()
 
 	_pMarkerGraphicsObject = _pMarkerGraphicsObject_Red;
 
-	setColliderModel(_pMarkerGraphicsObject->getModel(), VolumeType::BSPHERE);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pMarkerGraphicsObject->getModel(), CollisionComponent::VolumeType::BSPHERE);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });
@@ -65,7 +67,7 @@ void Marker::updateMarkerWorldMatrix()
 	Matrix world = _localScale * _localRotation * Matrix(TRANS, _localPosition);
 	_pMarkerGraphicsObject_Red->SetWorld(world);
 	_pMarkerGraphicsObject_Green->SetWorld(world);
-	updateCollisionData(_pMarkerGraphicsObject->getWorld());
+	_pCollisionComponent->updateCollisionData(_pMarkerGraphicsObject->getWorld());
 }
 
 #pragma region GameObject Properties
@@ -89,15 +91,15 @@ void Marker::collision(Tank* pTank)
 void Marker::sceneExit()
 {
 	_pDrawComponent->submitDrawDeregistration();
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 }
 
 void Marker::sceneEntry()
 {
 	_pDrawComponent->submitDrawRegistration();
 
-	setCollidableGroup<Marker>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollidableGroup<Marker>();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma endregion

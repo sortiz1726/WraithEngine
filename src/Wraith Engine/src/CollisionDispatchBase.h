@@ -1,8 +1,6 @@
 #ifndef _CollisionDispatchBase
 #define _CollisionDispatchBase
 
-// Update to use ONLY CollisionComponent
-class Collidable;
 class CollisionComponent;
 
 class CollisionDispatchBase
@@ -15,7 +13,6 @@ public:
 	CollisionDispatchBase& operator=(CollisionDispatchBase&&) = default;
 	virtual ~CollisionDispatchBase() = default;
 
-	virtual void processCallBacks(Collidable*, Collidable*);
 	virtual void processCallBacks(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight);
 };
 #endif // !_CollisionDispatchBase

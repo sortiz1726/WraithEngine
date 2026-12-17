@@ -26,6 +26,7 @@
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
 #include "AlarmComponent.h"
+#include "CollisionComponent.h"
 
 const float Tank::MAX_HEALTH = 100.0f;
 const float Tank::MAX_SPEED = 12.0f;
@@ -42,7 +43,9 @@ Tank::Tank()
 {
 	initializeTankParts();
 	Model* pColliderModel = ModelManager::GetModel("TankBodyHitBox");
-	setColliderModel(pColliderModel, VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setTerrainCollisionCallback([this]() { terrainCollision(); });
+	_pCollisionComponent->setColliderModel(pColliderModel, CollisionComponent::VolumeType::OBB);
 
 	_cameraPositionOffset.set(Vect(0.0f, 4.0f, -20.0f));
 	_cameraLookAtOffset.set(Vect(0.0f, 1.0f, 1.0f));
@@ -156,7 +159,7 @@ void Tank::updateTankWorldMatrix()
 	_pTankHull->updateWorldMatrix();
 	_pTankTurret->updateWorldMatrix();
 	_pTankBarrel->updateWorldMatrix();
-	updateCollisionData(getWorldMatrix());
+	_pCollisionComponent->updateCollisionData(getWorldMatrix());
 }
 
 void Tank::updateTankCamera()
@@ -238,8 +241,8 @@ void Tank::sceneEntry()
 	_pUpdateComponent->submitRegistration();
 	_pDrawComponent->submitDrawRegistration();
 
-	setCollidableGroup<Tank>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollidableGroup<Tank>();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 void Tank::sceneExit()
@@ -254,7 +257,7 @@ void Tank::sceneExit()
 		_pAlarmComponent->submitDeregistration();
 	}
 
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 
 	_pRecycleStrategy->recycle(this);
 	//TankFactory::RecycleTank(this);

@@ -12,18 +12,6 @@ void NullTerrain::submitTerrainDrawDeregistration()
 	// Does nothing
 }
 
-void NullTerrain::intersect(Collidable*) const
-{
-	// Does nothing
-}
-
-TerrainRectangleArea NullTerrain::getTerrainRectangleArea(Collidable*) const
-{
-	AABBCellIndex minIndex;
-	AABBCellIndex maxIndex;
-	return TerrainRectangleArea(this, minIndex, maxIndex);
-}
-
 TerrainRectangleArea NullTerrain::getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const
 {
 	(void)pCollisionComponent;

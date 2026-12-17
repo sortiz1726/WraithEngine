@@ -1,8 +1,6 @@
 #ifndef _CollidableAttorney
 #define _CollidableAttorney
 
-// Update to use ONLY CollisionComponent
-#include "Collidable.h"
 #include "CollisionComponent.h"
 
 /**********************************************************************************************//**
@@ -32,9 +30,6 @@ public:
 		friend class CollisionRegisterCommand;
 		friend class CollisionDeregisterCommand;
 
-		// Update to use ONLY CollisionComponent
-		static void RegisterToScene(Collidable* pCollidable) { pCollidable->registerToScene(); }
-		static void DeregisterFromScene(Collidable* pCollidable) { pCollidable->deregisterFromScene(); }
 		static void RegisterToScene(CollisionComponent* pCollisionComponent) { pCollisionComponent->registerToScene(); }
 		static void DeregisterFromScene(CollisionComponent* pCollisionComponent) { pCollisionComponent->deregisterFromScene(); }
 	};

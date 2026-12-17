@@ -19,7 +19,7 @@ class UpdateComponent;
 class DrawComponent;
 class AlarmComponent;
 class InputComponent;
-class Collidable;
+class CollisionComponent;
 
 /**********************************************************************************************//**
  * <summary> A scene.

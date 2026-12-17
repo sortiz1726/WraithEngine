@@ -21,6 +21,7 @@
 #include "UpdateComponent.h"
 #include "DrawComponent.h"
 #include "InputComponent.h"
+#include "CollisionComponent.h"
 
 Matrix gworld;
 
@@ -41,8 +42,9 @@ TesterObject::TesterObject()
 	gworld = Matrix(SCALE, Vect(1.0f, 1.0f, 1.0f) * 2.0f) * Matrix(ROT_X, vmath::radians(90.0f)) * Matrix(TRANS, Vect(0.0f, 10.0f, 0.0f));
 
 	pGraphicsObject->SetWorld(gworld);
-	Collidable::setColliderModel(pModel, VolumeHierarchyType::OCTREE, 1);
-	Collidable::updateCollisionData(gworld);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(pModel, CollisionComponent::VolumeHierarchyType::OCTREE, 1);
+	_pCollisionComponent->updateCollisionData(gworld);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this]() { update(); });
@@ -169,7 +171,7 @@ TesterObject::~TesterObject()
 
 void TesterObject::update()
 {
-	Visualizer::ShowCollisionVolume(getCollisionVolume());
+	Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume());
 }
 
 #pragma region Draw

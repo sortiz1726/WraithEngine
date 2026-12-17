@@ -42,6 +42,7 @@ private:
 private:
 	// Internals
 	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	GraphicsObject_TextureLight* _pCottageGraphicsObject;
 

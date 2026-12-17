@@ -16,6 +16,7 @@
 #include "DrawComponent.h"
 #include "AlarmComponent.h"
 #include "InputComponent.h"
+#include "CollisionComponent.h"
 
 DebugRegistrationCube::DebugRegistrationCube()
 	: _pGraphicsObject_Cube(nullptr),
@@ -49,7 +50,9 @@ DebugRegistrationCube::DebugRegistrationCube()
 
 	setCanDraw(true);
 
-	Trace::out("DebugRegistrationCube: "); setCollidableGroup<DebugRegistrationCube>();
+	Trace::out("DebugRegistrationCube: "); 
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollidableGroup<DebugRegistrationCube>();
 
 	_pInputComponent = AddNewComponent<InputComponent>();
 	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
@@ -79,7 +82,8 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
-	setCollidableGroup<DebugRegistrationCube>();
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollidableGroup<DebugRegistrationCube>();
 	setCanUpdate(true);
 	setCanDraw(true);
 	setCanCollide(true);
@@ -91,7 +95,7 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_D, InputEvent::KEY_RELEASE);
 	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
 
-	setColliderModel(_pGraphicsObject_Cube->getModel(), VolumeType::BSPHERE);
+	_pCollisionComponent->setColliderModel(_pGraphicsObject_Cube->getModel(), CollisionComponent::VolumeType::BSPHERE);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
@@ -146,7 +150,7 @@ void DebugRegistrationCube::setPosition(const Vect& position)
 void DebugRegistrationCube::update()
 {
 	updateDebugRegistrationCube();
-	updateCollisionData(_pGraphicsObject_Cube->getWorld());
+	_pCollisionComponent->updateCollisionData(_pGraphicsObject_Cube->getWorld());
 }
 
 void DebugRegistrationCube::updateDebugRegistrationCube()
@@ -285,12 +289,12 @@ void DebugRegistrationCube::setCanCollide(bool canCollide)
 	if (_canCollide)
 	{
 		Trace::out("DebugRegistrationCube: (%s) register collision\n", _name.c_str());
-		submitCollisionRegistration();
+		_pCollisionComponent->submitCollisionRegistration();
 	}
 	else
 	{
 		Trace::out("DebugRegistrationCube: (%s) deregister collision\n", _name.c_str());
-		submitCollisionDeregistration();
+		_pCollisionComponent->submitCollisionDeregistration();
 	}
 }
 

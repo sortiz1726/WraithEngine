@@ -2,11 +2,6 @@
 
 #include "CollidableAttorney.h"
 
-// Update to use ONLY CollisionComponent
-CollisionDeregisterCommand::CollisionDeregisterCommand(Collidable* pCollidable)
-	: _pCollidable(pCollidable)
-{}
-
 CollisionDeregisterCommand::CollisionDeregisterCommand(CollisionComponent* pCollisionComponent)
 	: _pCollisionComponent(pCollisionComponent)
 {
@@ -15,7 +10,5 @@ CollisionDeregisterCommand::CollisionDeregisterCommand(CollisionComponent* pColl
 
 void CollisionDeregisterCommand::execute()
 {
-	// Update to use ONLY CollisionComponent
-	CollidableAttorney::RegistrationAccess::DeregisterFromScene(_pCollidable);
-	//CollidableAttorney::RegistrationAccess::DeregisterFromScene(_pCollisionComponent);
+	CollidableAttorney::RegistrationAccess::DeregisterFromScene(_pCollisionComponent);
 }

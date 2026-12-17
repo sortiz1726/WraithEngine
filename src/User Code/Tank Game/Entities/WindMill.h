@@ -45,6 +45,7 @@ private:
 	// Internals
 	DrawComponent* _pDrawComponent;
 	InputComponent* _pInputComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	GraphicsObject_TextureLight* _pWindMillGraphicsObject;
 

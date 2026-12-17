@@ -33,7 +33,8 @@ Turret::Turret()
 {
 	initializeTurretParts();
 	Model* pColliderModel = ModelManager::GetModel("TurretHead");
-	setColliderModel(pColliderModel, VolumeType::BSPHERE);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(pColliderModel, CollisionComponent::VolumeType::BSPHERE);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();
 	_pUpdateComponent->setCallback([this](){ update(); });
@@ -106,7 +107,7 @@ void Turret::updateTurretWorldMatrix()
 {
 	_pTurretBase->updateWorldMatrix();
 	_pTurretHead->updateWorldMatrix();
-	updateCollisionData(getWorldMatrix());
+	_pCollisionComponent->updateCollisionData(getWorldMatrix());
 	//_pOctree->update(getWorldMatrix());
 }
 
@@ -136,8 +137,8 @@ void Turret::sceneEntry()
 	_pUpdateComponent->submitRegistration();
 	_pDrawComponent->submitDrawRegistration();
 
-	setCollidableGroup<Turret>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollidableGroup<Turret>();
+	_pCollisionComponent->submitCollisionRegistration();
 
 	_pAlarmComponent->submitRegistration(1.0f);
 }
@@ -152,7 +153,7 @@ void Turret::sceneExit()
 		_pAlarmComponent->submitDeregistration();
 	}
 
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 }
 
 #pragma endregion

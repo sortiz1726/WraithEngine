@@ -11,7 +11,6 @@
 #include "SceneAttorney.h"
 #include "SceneManager.h"
 
-// Update to use ONLY CollisionComponent
 CollisionComponent::CollisionComponent()
 	: _pCollisionVolume(nullptr), _pBSphere(new CollisionVolumeBSphere()), _pColliderModel(nullptr),
 	_myCollisionTypeID(CollisionManager::ID_UNDEFINED),

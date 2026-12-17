@@ -15,6 +15,7 @@
 
 // include Component header files
 #include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 OtherCollisionCar::OtherCollisionCar()
 {
@@ -42,14 +43,15 @@ OtherCollisionCar::OtherCollisionCar()
 	_pDrawComponent->submitDrawRegistration();
 
 	// Register for collisions
-	setCollidableGroup<OtherCollisionCar>();
+	_pCollisionComponent = AddNewComponent< CollisionComponent>();
+	_pCollisionComponent->setCollidableGroup<OtherCollisionCar>();
 	// IMPORTANT: set the model for the collider
-	setColliderModel(_pCarGraphicsObject->getModel(), VolumeType::BSPHERE);
-	submitCollisionRegistration();
+	_pCollisionComponent->setColliderModel(_pCarGraphicsObject->getModel(), CollisionComponent::VolumeType::BSPHERE);
+	_pCollisionComponent->submitCollisionRegistration();
 
 	// NOTE: if the object is not going to move after being created
 	// then one call to updateCollisionData is good enough
-	updateCollisionData(_pCarGraphicsObject->getWorld());
+	_pCollisionComponent->updateCollisionData(_pCarGraphicsObject->getWorld());
 }
 
 OtherCollisionCar::~OtherCollisionCar()
@@ -78,11 +80,11 @@ void OtherCollisionCar::draw()
 	
 	if (_hasCollidedDebug)
 	{
-		Visualizer::ShowCollisionVolume(getCollisionVolume(), Colors::Red);
+		Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Red);
 	}
 	else
 	{
-		Visualizer::ShowCollisionVolume(getCollisionVolume(), Colors::Blue);
+		Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Blue);
 	}
 
 	_hasCollidedDebug = false;

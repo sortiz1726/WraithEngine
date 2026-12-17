@@ -270,7 +270,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\SpriteFontManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\TerrainObjectManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\TextureManager.h" />
-    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\Collidable.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\GameObject.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\Scenes\Scene.h" />
@@ -493,7 +492,6 @@
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\CameraManager.cpp" />
-    <ClCompile Include="Wraith Engine\src\Collidable.cpp" />
     <ClCompile Include="Wraith Engine\src\CollidableAttorney.cpp" />
     <ClCompile Include="Wraith Engine\src\CollidableGroup.cpp" />
     <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp" />

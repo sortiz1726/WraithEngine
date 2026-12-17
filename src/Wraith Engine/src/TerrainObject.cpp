@@ -10,8 +10,6 @@
 #include "SceneManager.h"
 #include "TextureManager.h"
 #include "Scene.h"
-// Update to use ONLY CollisionComponent
-#include "Collidable.h"
 #include "CollisionComponent.h"
 #include "CollisionVolumeAABB.h"
 #include "CollisionVolumeBSphere.h"
@@ -90,71 +88,6 @@ TerrainObject::~TerrainObject()
 	delete _pDrawComponent;
 }
 
-// NOT USED ANY MORE
-void TerrainObject::intersect(Collidable* pCollidable) const
-{
-	CollisionVolumeAABB AABB;
-
-	// Visualizes BSphere and AABB to see which AABB cells it may intersect ith
-	//Visualizer::ShowCollisionVolume(pCollidable.getBSphere(), Colors::Green);
-	AABB.computeData(pCollidable->getBSphere());
-	Visualizer::ShowCollisionVolume(AABB, Colors::Black);
-
-	// The real test
-	AABBCellIndex max = getCellIndexAt(AABB.getMinWorldVertex());
-	AABBCellIndex min = getCellIndexAt(AABB.getMaxWorldVertex());
-
-	bool doesIntersect = false;
-
-	for (int row = min._row; row <= max._row; row++)
-	{
-		for (int column = min._column; column <= max._column; column++)
-		{
-			const AABBCell& cell_1 = _AABBCells[row][column];
-			AABB.setMinMaxWorldVertex(cell_1._minVertex, cell_1._maxVertex);
-
-			// If BSphere intersects  AABB cell then...
-			if (MathTools::Intersect(pCollidable->getBSphere(), AABB))
-			{
-				// If Collision Volume intersects  AABB cell then...
-				if (MathTools::Intersect(pCollidable->getCollisionVolume(), AABB))
-				{
-					Visualizer::ShowCollisionVolume(AABB, Colors::Green);
-					doesIntersect = true;
-				}
-				else // else it only intersects with BSphere
-				{
-					Visualizer::ShowCollisionVolume(AABB, Colors::Yellow);
-				}
-			}
-			else // It does not intersect
-			{
-				Visualizer::ShowCollisionVolume(AABB, Colors::Red);
-			}
-		}
-	}
-
-	if (doesIntersect)
-	{
-		Vect terrainPosition = computePointOnTerrainObject(pCollidable->getBSphere().getCenter());
-		Vect terrainNormal = computeNormalOnTerrainObject(pCollidable->getBSphere().getCenter());
-		pCollidable->terrainCollision();
-	}
-}
-
-TerrainRectangleArea TerrainObject::getTerrainRectangleArea(Collidable* pCollidable) const
-{
-	CollisionVolumeAABB AABB;
-
-	AABB.computeData(pCollidable->getBSphere());
-
-	// The real test
-	AABBCellIndex max = getCellIndexAt(AABB.getMinWorldVertex());
-	AABBCellIndex min = getCellIndexAt(AABB.getMaxWorldVertex());
-
-	return TerrainRectangleArea(this, min, max);
-}
-
 TerrainRectangleArea TerrainObject::getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const
 {
 	CollisionVolumeAABB AABB;
@@ -173,16 +106,16 @@ const AABBCell& TerrainObject::getAABBCellAt(int row, int column) const
 	return _AABBCells[row][column];
 }
 
-void TerrainObject::visualizeCellAt(const Collidable& collidable) const
+void TerrainObject::visualizeCellAt(const CollisionComponent& CollisionComponent) const
 {
-	visualizeCellAt(collidable.getBSphere().getCenter());
+	visualizeCellAt(CollisionComponent.getBSphere().getCenter());
 }
 
 void TerrainObject::visualizeCellAt(const Vect& position) const
 {
 	CollisionVolumeAABB AABB;
 
-	// Visualizes the cell below or above the pCollidable
+	// Visualizes the cell below or above the pCollisionComponent
 	AABBCellIndex cellIndex = getCellIndexAt(position);
 	const AABBCell& cell = _AABBCells[cellIndex._row][cellIndex._column];
 	AABB.setMinMaxWorldVertex(cell._minVertex, cell._maxVertex);
@@ -568,9 +501,9 @@ Vect TerrainObject::convert(const VertexStride_VUN& vertexStride) const
 	return Vect(vertexStride.x, vertexStride.y, vertexStride.z);
 }
 
-TerrainObject::CellTriangle TerrainObject::computeCellTriangleAt(const Collidable& collidable) const
+TerrainObject::CellTriangle TerrainObject::computeCellTriangleAt(const CollisionComponent& CollisionComponent) const
 {
-	return computeCellTriangleAt(collidable.getBSphere().getCenter());
+	return computeCellTriangleAt(CollisionComponent.getBSphere().getCenter());
 }
 
 TerrainObject::CellTriangle TerrainObject::computeCellTriangleAt(const Vect& position) const

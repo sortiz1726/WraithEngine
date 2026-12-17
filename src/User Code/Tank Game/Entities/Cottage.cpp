@@ -1,6 +1,7 @@
 #include "Cottage.h"
 
 #include "DrawComponent.h"
+#include "CollisionComponent.h"
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
@@ -32,7 +33,8 @@ void Cottage::InitiailizeCottageGraphicsObject()
 
 	_pCottageGraphicsObject = new GraphicsObject_TextureLight(pCottageModel, pCottageShader, pCottageTexture, lightColor, lightPosition);
 
-	setColliderModel(_pCottageGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pCottageGraphicsObject->getModel(), CollisionComponent::VolumeType::OBB);
 
 	//Texture* pBrickWallTexture = TextureManager::GetTexture("BrickWallTexture");
 	//Texture* pRoofTexture = TextureManager::GetTexture("RoofTexture");
@@ -63,11 +65,11 @@ void Cottage::initialize(const Vect& position, const Vect& rotation, const Vect&
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pCottageGraphicsObject->SetWorld(world);
-	setCollidableGroup<Cottage>();
-	updateCollisionData(_pCottageGraphicsObject->getWorld());
+	_pCollisionComponent->setCollidableGroup<Cottage>();
+	_pCollisionComponent->updateCollisionData(_pCottageGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();
-	submitCollisionRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties

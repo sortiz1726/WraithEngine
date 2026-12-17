@@ -99,7 +99,7 @@ public:
 	void collision(LeaflessTree*);
 	void collision(Marker*) {};
 	void collision(Wall*) {};
-	virtual void terrainCollision() override;
+	void terrainCollision();
 
 private:
 	void update();
@@ -126,6 +126,7 @@ private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
 	AlarmComponent* _pAlarmComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	TankController* _pController;
 	Tank* _pTarget;

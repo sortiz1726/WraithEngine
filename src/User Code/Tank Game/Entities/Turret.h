@@ -78,6 +78,7 @@ private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
 	AlarmComponent* _pAlarmComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	Tank* _pTarget;
 	float _health;

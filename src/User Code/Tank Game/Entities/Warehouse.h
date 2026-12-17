@@ -49,6 +49,7 @@ private:
 	void updateWorldMatrix();
 private:
 	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	float _health;
 

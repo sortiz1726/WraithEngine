@@ -46,6 +46,7 @@ private:
 
 private:
 	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	DestinationMonitor* _pDestinationMonitor;
 

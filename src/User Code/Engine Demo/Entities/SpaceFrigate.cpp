@@ -18,6 +18,7 @@
 #include "DrawComponent.h"
 #include "AlarmComponent.h"
 #include "InputComponent.h"
+#include "CollisionComponent.h"
 
 SpaceFrigate::SpaceFrigate()
 	: _pGraphicsObject_SpaceFrigate(nullptr),
@@ -89,7 +90,8 @@ SpaceFrigate::SpaceFrigate()
 	Model* pModel = _pGraphicsObject_SpaceFrigate->getModel();
 	Vect vect = pModel->getCenter();
 	Trace::out("SpaceFrigate: Model center (%f, %f, %f)\n", vect.X(), vect.Y(), vect.Z());
-	setColliderModel(pModel, VolumeType::BSPHERE);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(pModel, CollisionComponent::VolumeType::BSPHERE);
 }
 
 SpaceFrigate::SpaceFrigate(const std::string& name)
@@ -113,10 +115,10 @@ void SpaceFrigate::update()
 {
 	updateSpaceFrigate();
 	updateBoundingSphere();
-	updateCollisionData(_shipScale * _shipRotation * Matrix(TRANS, _shipPosition));
+	_pCollisionComponent->updateCollisionData(_shipScale * _shipRotation * Matrix(TRANS, _shipPosition));
 	
 
-	Visualizer::ShowCollisionVolume(getCollisionVolume());
+	Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume());
 
 	// Update BSphere Graphics Object
 	//const CollisionVolumeBSphere& BSphere = getCollsionBSphere();

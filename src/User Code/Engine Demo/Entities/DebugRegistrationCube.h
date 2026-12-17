@@ -61,6 +61,7 @@ private:
 	AlarmComponent* _pAlarmComponent1;
 	AlarmComponent* _pAlarmComponent2;
 	InputComponent* _pInputComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	GraphicsObject_TextureLight* _pGraphicsObject_Cube;
 	// DebugRegistrationCube scale, rotation, position

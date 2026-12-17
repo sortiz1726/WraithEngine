@@ -3,8 +3,6 @@
 
 #include <list>
 
-// Update to use ONLY CollisionComponent
-class Collidable;
 class CollisionComponent;
 class CollisionVolumeAABB;
 
@@ -16,9 +14,7 @@ class CollisionVolumeAABB;
 class CollidableGroup
 {
 public:
-	// Update to use ONLY CollisionComponent
-	typedef std::list<Collidable*> Collection;
-	//typedef std::list<CollisionComponent*> Collection;
+	typedef std::list<CollisionComponent*> Collection;
 	typedef Collection::iterator StorageReference;
 
 public:
@@ -28,9 +24,6 @@ public:
 	CollidableGroup(CollidableGroup&&) = default;
 	CollidableGroup& operator=(CollidableGroup&&) = default;
 	~CollidableGroup();
-
-	// Update to use ONLY CollisionComponent
-	void registerEntity(Collidable* pCollidable, StorageReference& rStorageReference);
 
 	/**********************************************************************************************//**
 	 * <summary> Registers the entity.</summary>

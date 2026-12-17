@@ -15,16 +15,9 @@ CollidableGroup::~CollidableGroup()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollidableGroup::registerEntity(Collidable* pCollidable, StorageReference& deleteReference)
-{
-	deleteReference = _registeredEntities.insert(_registeredEntities.end(), pCollidable);
-}
-
 void CollidableGroup::registerEntity(CollisionComponent* pCollisionComponent, StorageReference& storageReference)
 {
-	(void)pCollisionComponent;
-	(void)storageReference;
-	//storageReference = _registeredEntities.insert(_registeredEntities.end(), pCollisionComponent);
+	storageReference = _registeredEntities.insert(_registeredEntities.end(), pCollisionComponent);
 }
 
 void CollidableGroup::deregisterEntity(const StorageReference& deleteReference)
@@ -54,12 +47,10 @@ void CollidableGroup::updateGroupAABB()
 	{
 		CollisionVolumeAABB aabb;
 		StorageReference itCollidable = _registeredEntities.begin();
-		
-		// Update to use ONLY CollisionComponent
-		Collidable* pCollidable = *itCollidable;
-		//CollisionComponent* pCollidable = *itCollidable;
 
-		aabb.computeData(pCollidable->getBSphere());
+		CollisionComponent* pCollisionComponent = *itCollidable;
+
+		aabb.computeData(pCollisionComponent->getBSphere());
 
 		minVertex = aabb.getMinWorldVertex();
 		maxVertex = aabb.getMaxWorldVertex();
@@ -68,8 +59,8 @@ void CollidableGroup::updateGroupAABB()
 
 		while (itCollidable != _registeredEntities.end())
 		{
-			pCollidable = *itCollidable;
-			aabb.computeData(pCollidable->getBSphere());
+			pCollisionComponent = *itCollidable;
+			aabb.computeData(pCollisionComponent->getBSphere());
 
 			minVertex.set(MathTools::Min(aabb.getMinWorldVertex(), minVertex));
 			maxVertex.set(MathTools::Max(aabb.getMaxWorldVertex(), maxVertex));

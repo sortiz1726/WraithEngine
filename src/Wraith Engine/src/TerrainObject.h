@@ -50,24 +50,19 @@ public:
 		const std::string& textureName,
 		int uRepeat, int vRepeat);
 
-	// intersect not being used anymore
-	void intersect(Collidable*) const override;
-
-	// Update to use ONLY CollisionComponent
-	virtual TerrainRectangleArea getTerrainRectangleArea(Collidable*) const override;
 	virtual TerrainRectangleArea getTerrainRectangleArea(CollisionComponent* pCollisionComponent) const override;
 	virtual const AABBCell& getAABBCellAt(int row, int column) const override;
 
 	/**********************************************************************************************//**
-	* <summary> Visualizes the cell on the terrain that the collidable is currently above/below.
+	* <summary> Visualizes the cell on the terrain that the CollisionComponent is currently above/below.
 	*  </summary>
 	* \ingroup TERRAIN
 	*
-	* <remarks> Collidables uses BSphere center for its position. <remarks>
+	* <remarks> CollisionComponents uses BSphere center for its position. <remarks>
 	* 
-	* <param name="collidable"> a collidable.</param>
+	* <param name="CollisionComponent"> a CollisionComponent.</param>
 	**************************************************************************************************/
-	void visualizeCellAt(const Collidable& collidable) const;
+	void visualizeCellAt(const CollisionComponent& CollisionComponent) const;
 
 	/**********************************************************************************************//**
 	* <summary> Visualizes the cell on the terrain given a position.
@@ -123,7 +118,7 @@ private:
 
 	Vect convert(const VertexStride_VUN&) const;
 
-	CellTriangle computeCellTriangleAt(const Collidable&) const;
+	CellTriangle computeCellTriangleAt(const CollisionComponent& collisionComponent) const;
 	CellTriangle computeCellTriangleAt(const Vect& position) const;
 
 	// compute closest helpers

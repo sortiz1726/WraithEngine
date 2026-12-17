@@ -35,6 +35,7 @@ private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
 	InputComponent* _pInputComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	std::vector<GraphicsObject*> _graphicsObjects;
 	std::vector<Sprite*> _sprites;

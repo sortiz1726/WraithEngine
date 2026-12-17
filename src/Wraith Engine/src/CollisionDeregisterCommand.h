@@ -3,8 +3,6 @@
 
 #include "SceneRegistrationCommand.h"
 
-// Update to use ONLY CollisionComponent
-class Collidable;
 class CollisionComponent;
 
 class CollisionDeregisterCommand : public SceneRegistrationCommand
@@ -17,15 +15,11 @@ public:
 	CollisionDeregisterCommand& operator=(CollisionDeregisterCommand&&) = default;
 	virtual ~CollisionDeregisterCommand() = default;
 
-	// Update to use ONLY CollisionComponent
-	CollisionDeregisterCommand(Collidable*);
 	CollisionDeregisterCommand(CollisionComponent* pCollisionComponent);
 
 	void execute();
 
 private:
-	// Update to use ONLY CollisionComponent
-	Collidable* _pCollidable;
 	CollisionComponent* _pCollisionComponent;
 };
 #endif // !_CollisionDeregisterCommand

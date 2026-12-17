@@ -35,6 +35,7 @@ private:
 	DrawComponent* _pDrawComponent;
 	AlarmComponent* _pAlarmComponent;
 	InputComponent* _pInputComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	GraphicsObject_TextureLight* _pGraphicsObject_SpaceFrigate;
 	GraphicsObject_WireframeConstantColor* _pGraphicsObject_BoundingSphere;

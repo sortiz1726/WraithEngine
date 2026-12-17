@@ -6,7 +6,6 @@
 #include "AzulCore.h"
 #include "GameComponent.h"
 #include "GameComponentAttorney.h"
-#include "Collidable.h"
 #include "RegistrationStates.h"
 #include "TypeID.h"
 
@@ -17,6 +16,7 @@ class UpdateComponent;
 class DrawComponent;
 class AlarmComponent;
 class InputComponent;
+class CollisionComponent;
 
 /**********************************************************************************************//**
  * <summary> A game object.
@@ -36,7 +36,7 @@ namespace GameObjectType
 	extern WraithTypes::TypeID _nextClassTypeID;
 }
 
-class GameObject : public Collidable
+class GameObject
 {
 	friend class GameObjectAttorney;
 public:

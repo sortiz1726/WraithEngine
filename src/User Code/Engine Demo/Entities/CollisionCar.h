@@ -24,6 +24,7 @@ private:
 private:
 	UpdateComponent* _pUpdateComponent;
 	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 
