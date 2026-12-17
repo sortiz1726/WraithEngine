@@ -225,19 +225,19 @@ Below is a simple example of a self-resetting alarm to make the Tank shoot at a 
 
 /** \defgroup COLLISION Collisions
 \ingroup GAMEOBJECT
-\brief For collision of GameObject entity tested every frame. NOTE: GameObject Entity must be registered in order to process collision callback
+\brief For collision of GameObject entity tested every frame. NOTE: CollisionComponent must be registered in order to process collision callback
 
 Collisions are a way for game objects to interact with each other on a virtual physical level.
 
 You set up the colliders by passing in the collider model  (which is just an ordinary model) and calling 
 	\code
-- GameObject::setColliderModel(pColliderModel, VolumeType::BSphere) for BSphere volume
+- CollisionComponent::setColliderModel(pColliderModel, VolumeType::BSphere) for BSphere volume
 
-- GameObject::setColliderModel(pColliderModel, VolumeType::OBB) for OBB volume
+- CollisionComponent::setColliderModel(pColliderModel, VolumeType::OBB) for OBB volume
 
-- GameObject::setColliderModel(pColliderModel, VolumeType::AABB) for AABB volume
+- CollisionComponent::setColliderModel(pColliderModel, VolumeType::AABB) for AABB volume
 
-- GameObject::setColliderModel(pColliderModel, VolumeHierarchyType::OCTREE, maxDept) for Octree (must pass in maximum depth that is greater than or equal to 1)
+- CollisionComponent::setColliderModel(pColliderModel, VolumeHierarchyType::OCTREE, maxDept) for Octree (must pass in maximum depth that is greater than or equal to 1)
 	\endcode
 
 Here is an example of setting up collision callbacks of tank, bullet, warehouse, wind mill, and tree game object.
@@ -271,18 +271,28 @@ That must be done within a user derived Scene entity in the Scene::initialize().
 	#include "Scene.h"
 	#include "Terrain.h"
 
+	// Include relevant component headers
+	#include "UpdateComponent.h"
+	#include "CollisionComponent.h"
+
 	// USES OBB for collision detection
 	Tank::Tank()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+		_pUpdateComponent = AddNewComponent<UpdateComponent>();
+
+		_pUpdateComponent->setCallback([this]() { update(); });
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// As well as setting the collider model 
-		// and Volume Type (refer to Collidable::VolumeType)
-		GameObject::setCollidableGroup<Tank>();
-		GameObject::setColliderModel(_pTankModel, VolumeType::OBB);
+		// and Volume Type (refer to VolumeType)
+		_pCollisionComponent->setCollidableGroup<Tank>();
+		_pCollisionComponent->setColliderModel(_pTankModel, VolumeType::OBB);
 
 		// Submit Registration
-		GameObject::submitUpdateRegistration();
-		GameObject::submitCollisionRegistration();
+		_UpdateComponent->submitRegistration();
+		_pCollisionComponent->submitRegistration();
 	}
 
 	void Tank::update()
@@ -291,7 +301,7 @@ That must be done within a user derived Scene entity in the Scene::initialize().
 		// A call to update collider data must be made
 
 		this->move(); // call to move changes position thus changes world matrix
-		GameObject::updateCollisionData(worldMatrix);
+		_pCollisionComponent->updateCollisionData(worldMatrix);
 	}
 
 	void Tank::collision(Bullet* pBullet) // Bullet collision callback
@@ -322,15 +332,21 @@ That must be done within a user derived Scene entity in the Scene::initialize().
 	// USES BSphere for collision detection
 	Bullet::Bullet()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+		_pUpdateComponent = AddNewComponent<UpdateComponent>();
+
+		_pUpdateComponent->setCallback([this]() { update(); });
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// As well as setting the collider model
-		// and Volume Type (refer to Collidable::VolumeType)
-		GameObject::setCollidableGroup<Bullet>();
-		GameObject::setColliderModel(_pBulletModel, VolumeType::BSPHERE);
+		// and Volume Type (refer to VolumeType)
+		_pCollisionComponent->setCollisionGroup<Bullet>();
+		_pCollisionComponent->setColliderModel(_pBulletModel, VolumeType::BSPHERE);
 
 		// Submit Registration
-		GameObject::submitUpdateRegistration();
-		GameObject::submitCollisionRegistration()
+		_pUpdateComponent->submitRegistration();
+		_pCollisionComponent->submitRegistration()
 	}
 
 	void Bullet::update()
@@ -371,18 +387,21 @@ That must be done within a user derived Scene entity in the Scene::initialize().
 	// USES AABB for collision detection
 	Warehouse::Warehouse()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// As well as setting the collider model
-		// and Volume Type (refer to Collidable::VolumeType)
-		GameObject::setCollidableGroup<Warehouse>();
-		GameObject::setColliderModel(_pWarehouseModel, VolumeType::AABB);
+		// and Volume Type (refer to VolumeType)
+		_pCollisionComponent->setCollisionGroup<Warehouse>();
+		_pCollisionComponent->setColliderModel(_pWarehouseModel, VolumeType::AABB);
 
 		// IMPORTANT: Since this game object is stationary (meaning world matrix will not change)
 		// You may update collision data once here
-		GameObject::updateCollisionData(worldMatrix);
+		_pCollisionComponent->updateCollisionData(worldMatrix);
 
 		// Submit Registration
-		GameObject::submitCollisionRegistration()
+		_pCollisionComponent->submitCollisionRegistration()
 	}
 
 	void Warehouse::collision(Bullet*) // Bullet collision callback
@@ -402,19 +421,22 @@ IMPORTANT: The depth value must be greater than or equal to 1. Anything less wil
 	// USES OCTREE for collision detection
 	WindMill::WindMill()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// As well as setting the collider model 
-		// and Volume HiearchyType (refer to Collidable::VolumeHierarchyType)
-		GameObject::setCollidableGroup<WindMill>();
+		// and Volume HiearchyType (refer to VolumeHierarchyType)
+		_pCollisionComponent->setCollisionGroup<WindMill>();
 		// IMPORTANT: Octree also takes in maximum depth (depth value must be equal to or greater than 1)
-		GameObject::setColliderModel(_pWindMillModel, VolumeHierarchyType::OCTREE, 4);
+		_pCollisionComponent->setColliderModel(_pWindMillModel, VolumeHierarchyType::OCTREE, 4);
 
 		// IMPORTANT: Since this game object is stationary (meaning world matrix will not change)
 		// You may update collision data once here
-		GameObject::updateCollisionData(worldMatrix);
+		_pCollisionComponent->updateCollisionData(worldMatrix);
 
 		// Submit Registration
-		GameObject::submitCollisionRegistration()
+		_pCollisionComponent->submitRegistration()
 	}
 
 	void WindMill::collision(Bullet*) // Bullet collision callback
@@ -429,19 +451,22 @@ IMPORTANT: The depth value must be greater than or equal to 1. Anything less wil
 	// USES OCTREE for collision detection
 	Tree::Tree()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// As well as setting the collider model
-		// and Volume HiearchyType (refer to Collidable::VolumeHierarchyType)
-		GameObject::setCollidableGroup<Tree>();
+		// and Volume HiearchyType (refer to VolumeHierarchyType)
+		_pCollisionComponent->setCollisionGroup<Tree>();
 		// IMPORTANT: Octree also takes in maximum depth (depth value must be equal to or greater than 1)
-		GameObject::setColliderModel(_pTreeModel, VolumeHierarchyType::OCTREE, 5);
+		_pCollisionComponent->setColliderModel(_pTreeModel, VolumeHierarchyType::OCTREE, 5);
 
 		// IMPORTANT: Since this game object is stationary (meaning world matrix will not change)
 		// You may update collision data once here
-		GameObject::updateCollisionData(worldMatrix);
+		_pCollisionComponent->updateCollisionData(worldMatrix);
 
 		// Submit Registration
-		GameObject::submitCollisionRegistration()
+		_pCollisionComponent->submitRegistration()
 	}
 
 	void Tree::collision(Bullet*) // Bullet collision callback
@@ -752,7 +777,7 @@ NOTE: Tanks create bullets with a factory so the factory must recall all bullets
 		Scene::setTerrain ("MountainTerrain");
 		
 		// Setting Collision Tests
-		// -> Collidable vs Collidable
+		// -> Collision vs Collision
 		setCollisionSelf<Tank>();
 		setCollisionPair<Tank, Bullet>();
 
@@ -761,7 +786,7 @@ NOTE: Tanks create bullets with a factory so the factory must recall all bullets
 		setCollisionPair<Bullet, Warehouse>();
 		setCollisionPair<Bullet, Tree>();
 
-		// -> Collidable vs Terrain
+		// -> Collision vs Terrain
 		setCollisionTerrain<Tank>();
 		setCollisionTerrain<Bullet>();
 
@@ -1000,9 +1025,9 @@ for using preset color.
 
 Here are some methods that you may want to call (shown with some input examples)
 	\code
-- Visualizer::ShowCollisionVolume(this->Collidable::getCollisionVolume(), Colors::Red) -> or any other color from Color namespace.
+- Visualizer::ShowCollisionVolume(CollisionComponent::getCollisionVolume(), Colors::Red) -> or any other color from Color namespace.
 
-- Visualizer::ShowCollisionVolume(this->Collidable::getCollisionVolume(), Colors::Blue, 4) -> Depth value only used for Octree.
+- Visualizer::ShowCollisionVolume(CollisionComponent::getCollisionVolume(), Colors::Blue, 4) -> Depth value only used for Octree.
 
 - Visualizer::ShowRay(myPosition, moveDirection, Colors::Red) -> ray length based on moveDirection vector length
 
@@ -1022,16 +1047,25 @@ Here is an example of how this can be used for debugging collisions.
 	// NOTE: Tank class has a bool variable call _hasCollidedDebug which is used
 	//  for visualizing a collision with color change
 
+	#include "UpdateComponent.h"
+	#include "CollisionComponent.h"
+
 	Tank::Tank()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pUpdateComponent = AddNewComponent<UpdateComponent>();
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+
+		_pUpdateComponent->setCallback([this]() { update(); });
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// Also set collider model
-		GameObject::setCollidableGroup<Tank>();
-		GameObject::setColliderModel(_pTankModel, VolumeType::OBB);
+		_pCollisionComponent->setCollidableGroup<Tank>();
+		_pCollisionComponent->setColliderModel(_pTankModel, VolumeType::OBB);
 
 		// Submit Registration
-		GameObject::submitUpdateRegistration();
-		GameObject::submitCollisionRegistration();
+		_pUpdateComponent->submitUpdateRegistration();
+		_pCollisionComponent->submitCollisionRegistration();
 	}
 
 	void Tank::update()
@@ -1048,11 +1082,11 @@ Here is an example of how this can be used for debugging collisions.
 		{
 			// Colors::Red is just a Vect object.
 			// You may pass in Vect object or use Colors namespace for quick access to colors
-			Visualizer::ShowCollisionVolume(this->Collidable::getCollisionVolume(), Colors::Red)
+			Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Red)
 		}
 		else // else show blue sphere
 		{
-			Visualizer::ShowCollisionVolume(this->Collidable::getCollisionVolume(), Colors::Blue)
+			Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Blue)
 		}
 
 		// Set _hasCollidedDebug to false afterwards
@@ -1082,20 +1116,32 @@ Here is an example of how this can be used for debugging collisions with </B>Oct
 	// NOTE: WindMill class has a bool variable call _hasCollidedDebug which is used
 	//  for visualizing a collision with color change
 
+	#include "UpdateComponent.h"
+	#include "CollisionComponent.h"
+	#include "InputComponent.h"
+
 	WindMill::WindMill()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pUpdateComponent = AddNewComponent<UpdateComponent>();
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+		_pInputComponent = AddNewComponent<InputComponent>();
+
+		_pInputComponent->setKeyPressCallback([this](AZUL_KEY key) { keyPressed(key); });
+		_pUpdateComponent->setCallback([this]() { update(); });
+
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// Also set collider model
-		GameObject::setCollidableGroup<WindMill>();
-		GameObject::setColliderModel(_pWindMillModel, VolumeHierarchyType::OCTREE, 4);
+		_pCollisionComponent->setCollidableGroup<WindMill>();
+		_pCollisionComponent->setColliderModel(_pWindMillModel, VolumeHierarchyType::OCTREE, 4);
 
 		// Submit Registration
-		GameObject::submitUpdateRegistration();
-		GameObject::submitCollisionRegistration();
+		_pUpdateComponent->submitUpdateRegistration();
+		_pCollisionComponent->submitCollisionRegistration();
 
 		// Keys used for changing render levels
-		submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
-		submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
+		_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
+		_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
 
 		_renderLevel = 0;
 	}
@@ -1108,11 +1154,11 @@ Here is an example of how this can be used for debugging collisions with </B>Oct
 		{
 			// Colors::Red is just a Vect object.
 			// You may pass in Vect object or use Colors namespace for quick access to colors
-			Visualizer::ShowCollisionVolume(this->Collidable::getCollisionVolume(), Colors::Red, _renderLevel)
+			Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Red, _renderLevel)
 		}
 		else // else show blue sphere
 		{
-			Visualizer::ShowCollisionVolume(this->Collidable::getCollisionVolume(), Colors::Blue, _renderLevel)
+			Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Blue, _renderLevel)
 		}
 
 		// Set _hasCollidedDebug to false afterwards
@@ -1132,12 +1178,12 @@ Here is an example of how this can be used for debugging collisions with </B>Oct
 	}
 
 	// Used for changing render level my clamping value 
-	// between 0 and the max depth through getCollisionVolume.getMaxDepth()
+	// between 0 and the max depth _pCollisionComponent->through getCollisionVolume.getMaxDepth()
 	void WindMill::keyPressed(AZUL_KEY key)
 	{
 		if (key == AZUL_KEY::KEY_1) _renderLevel -= 1;
 		if (key == AZUL_KEY::KEY_2) _renderLevel += 1;
-		_renderLevel = MathTools::Clamp(_renderLevel, 0, getCollisionVolume().getMaxDepth());
+		_renderLevel = MathTools::Clamp(_renderLevel, 0, _pCollisionComponent->getCollisionVolume().getMaxDepth());
 	}
 
 	\endcode
@@ -1147,16 +1193,25 @@ Here is another example of how the visualizing the point, line segment, and ray 
 	#include "Visualizer.h"
 	#include "Colors.h"
 
+	#include "UpdateComponent.h"
+	#include "CollisionComponent.h"
+
 	Tank::Tank()
 	{
-		// IMPORTANT: Set collidable group here using the class type of the object.
+		// Create components and prefer to saving it as a member variable
+		_pUpdateComponent = AddNewComponent<UpdateComponent>();
+		_pCollisionComponent = AddNewComponent<CollisionComponent>();
+		
+		_pUpdateComponent->setCallback([this]() { update(); });
+		
+		// IMPORTANT: Set collision group here using the class type of the object.
 		// Also set collider model
-		GameObject::setCollidableGroup<Tank>();
-		GameObject::setColliderModel(_pTankModel);
+		_pCollisionComponent->setCollidableGroup<Tank>();
+		_pCollisionComponent->setColliderModel(_pTankModel);
 
 		// Submit Registration
-		GameObject::submitUpdateRegistration();
-		GameObject::submitCollisionRegistration();
+		_pUpdateComponent->submitUpdateRegistration();
+		_pCollisionComponent->submitCollisionRegistration();
 	}
 
 	void Tank::update()
@@ -1343,7 +1398,7 @@ When recycling Game Objects, the usage of GameObject::sceneEntry() and GameObjec
 is important to use.
 
 With what ever mechanism is used to recall and deactive Game Objects (like through a factory) one must be careful of making sure
-to deregister the GameObject's X-ables (Updatable, Drawable, Alarmable, Inputable, and Collidable) from the scene.
+to deregister the GameObject's GameComponent from the scene.
 
 The game will stop if you deregister and X-able that wasn't registered or register one that had not been deregistered. Each
 X-able has methods to determine if and X-able is registered
@@ -1449,8 +1504,8 @@ In the tank class the GameObject::sceneEntry() and GameObject::sceneExit() must 
 \ingroup WRAITH_INTERNALS
 \brief Game Object is the central entitiy of Engine for deriving and creating user define object for the game.
 
-Game Object derives from Updatable, Drawable, Alarmable, Inputable, and Collidable. The main purpose of this object is to provide
-centralize hub for all functions from derived class and registration/deregistration for the Game Object itself.
+Game Object can be composed from UpdateComponent, DrawComponent, AlarmComponent, InputComponent, and CollisionComponent. 
+The main purpose of this object is to help user compose what they need for their uses
 
 */
 
