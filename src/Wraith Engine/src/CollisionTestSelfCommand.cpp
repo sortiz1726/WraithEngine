@@ -51,7 +51,7 @@ void CollisionTestSelfCommand::testCollidablesBSphere(CollisionComponent* pColli
 	const CollisionVolumeBSphere& BSphereLeft = pCollisionComponentLeft->getBSphere();
 	const CollisionVolumeBSphere& BSphereRight = pCollisionComponentRight->getBSphere();
 
-	// If collidables's BSphere_1 1 collides with collidable'2 BSphere_1 2 then..
+	// If collisonComponent's Sphere collides with collisionComponent's Sphere then..
 	if (MathTools::Intersect(BSphereLeft, BSphereRight))
 	{
 #if CollisionTestSelfCommand_DEBUG

@@ -43,7 +43,7 @@ TesterObject::TesterObject()
 
 	pGraphicsObject->SetWorld(gworld);
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(pModel, CollisionComponent::VolumeHierarchyType::OCTREE, 1);
+	_pCollisionComponent->setColliderModel(pModel, VolumeHierarchyType::OCTREE, 1);
 	_pCollisionComponent->updateCollisionData(gworld);
 
 	_pUpdateComponent = AddNewComponent<UpdateComponent>();

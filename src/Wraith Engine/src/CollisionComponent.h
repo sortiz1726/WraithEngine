@@ -21,15 +21,27 @@ class Model;
  *	\ingroup COLLISION
  *
  * <remarks> To be used in CollisionComponent::setColliderModel(). Currently there is
- *   Collidable::VolumeType::BSPHERE,
- *	 Collidable::VolumeType::AABB,
- *   and Collidable::VolumeType::OBB </remarks>
+ *   VolumeType::BSPHERE,
+ *	 VolumeType::AABB,
+ *   and VolumeType::OBB </remarks>
  **************************************************************************************************/
 enum class VolumeType
 {
 	BSPHERE,
 	AABB,
 	OBB
+};
+
+/**********************************************************************************************//**
+* <summary> Values that represent volume hierarchy htypes.</summary>
+*	\ingroup COLLISION
+*
+* <remarks> To be used in CollisionComponent::setColliderModel(). Currently there is
+*   VolumeHierarchyType::OCTREE </remarks>
+**************************************************************************************************/
+enum class VolumeHierarchyType
+{
+	OCTREE
 };
 
 class CollisionComponent : public GameComponent
@@ -40,17 +52,7 @@ class CollisionComponent : public GameComponent
 	using TerrainCollisionCallback = std::function<void()>;
 
 public:
-	/**********************************************************************************************//**
-	* <summary> Values that represent volume hierarchy htypes.</summary>
-	*	\ingroup COLLISION
-	*
-	 * <remarks> To be used in CollisionComponent::setColliderModel(). Currently there is
-	 *   Collidable::VolumeHierarchyType::OCTREE </remarks>
-	**************************************************************************************************/
-	enum class VolumeHierarchyType
-	{
-		OCTREE
-	};
+	
 
 public:
 	CollisionComponent();

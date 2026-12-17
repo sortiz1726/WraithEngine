@@ -68,7 +68,7 @@ void CollisionTestPairCommand::testCollidableAgainstCollisionGroup(CollisionComp
 	const CollisionVolumeBSphere& collisionComponentBSphere = pCollisionComponent->getBSphere();
 	const CollisionVolumeAABB& collisionGroupAABB = pCollisionGroup->getGroupAABB();
 
-	// If collidable's BSphere_1 1 collides with group AABB 2 then...
+	// If collisionComponent's Sphere collides with collisionGroups's AABB then...
 	if (MathTools::Intersect(collisionComponentBSphere, collisionGroupAABB))
 	{
 #if CollisionTestPairCommand_DEBUG
@@ -95,7 +95,7 @@ void CollisionTestPairCommand::testCollidablesBSphere(CollisionComponent* pColli
 	const CollisionVolumeBSphere& BSphereLeft = pCollisionComponentLeft->getBSphere();
 	const CollisionVolumeBSphere& BSphereRight = pCollisionComponentRight->getBSphere();
 
-	// If collidables's BSphere_1 1 collides with collidable'2 BSphere_1 2 then..
+	// If collisionComponent's Sphere collides with collisionComponent's Sphere then..
 	if (MathTools::Intersect(BSphereLeft, BSphereRight))
 	{
 #if CollisionTestPairCommand_DEBUG

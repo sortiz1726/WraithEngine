@@ -34,7 +34,7 @@ void FlatArch::InitiailizeFlatArchGraphicsObject()
 
 	_pFlatArchGraphicsObject = new GraphicsObject_TextureLight(pFlatArchModel, pFlatArchShader, pFlatArchTexture, lightColor, lightPosition);
 
-	_pCollisionComponent->setColliderModel(_pFlatArchGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent->setColliderModel(_pFlatArchGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
 }
 
 FlatArch::~FlatArch()

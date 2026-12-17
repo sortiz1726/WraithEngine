@@ -10,9 +10,9 @@ const size_t CollisionManager::MAX_GROUP_SIZE = 20;
 
 CollisionManager::CollisionManager()
 {
-	_collidableGroups.resize(CollisionManager::MAX_GROUP_SIZE, nullptr);
+	_collisionGroups.resize(CollisionManager::MAX_GROUP_SIZE, nullptr);
 
-	for (CollisionGroup*& pCollidableGroups : _collidableGroups)
+	for (CollisionGroup*& pCollidableGroups : _collisionGroups)
 	{
 		pCollidableGroups = new CollisionGroup();
 	}
@@ -29,11 +29,11 @@ CollisionManager::~CollisionManager()
 
 void CollisionManager::deinitializeCollisionGroups()
 {
-	for (CollisionGroup* pCollidableGroup : _collidableGroups)
+	for (CollisionGroup* pCollidableGroup : _collisionGroups)
 	{
 		delete pCollidableGroup;
 	}
-	_collidableGroups.clear();
+	_collisionGroups.clear();
 }
 
 void CollisionManager::deinitializeCollisionTestCommands()
@@ -51,7 +51,7 @@ void CollisionManager::deinitializeCollisionTestCommands()
 void CollisionManager::processCollisions()
 {
 	// First update all group AABBs before...
-	for (CollisionGroup* pCollidableGroup : _collidableGroups)
+	for (CollisionGroup* pCollidableGroup : _collisionGroups)
 	{
 		pCollidableGroup->updateGroupAABB();
 	}
@@ -64,22 +64,22 @@ void CollisionManager::processCollisions()
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
-// Setting/Getting Collidable Groups
+// Setting/Getting Collision Groups
 //-----------------------------------------------------------------------------------------------------------------------------
-CollisionGroup* CollisionManager::getCollidableGroup(CollisionTypeID collisionIDIndex) const
+CollisionGroup* CollisionManager::getCollisionGroup(CollisionTypeID collisionIDIndex) const
 {
-	return _collidableGroups.at(collisionIDIndex);
+	return _collisionGroups.at(collisionIDIndex);
 }
 
 void CollisionManager::setGroupForTypeID(CollisionTypeID collisionIDIndex)
 {
-	if (_collidableGroups.at(collisionIDIndex) == nullptr)
+	if (_collisionGroups.at(collisionIDIndex) == nullptr)
 	{
-		_collidableGroups.at(collisionIDIndex) = new CollisionGroup();
+		_collisionGroups.at(collisionIDIndex) = new CollisionGroup();
 	}
 }
 
-// ---> Setting Collidable Groups helper
+// ---> Setting Collision Groups helper
 void CollisionManager::checkAndAdjustForIndex(CollisionTypeID collisionIDIndex)
 {
 	if (!isValidIndex(collisionIDIndex))
@@ -90,10 +90,10 @@ void CollisionManager::checkAndAdjustForIndex(CollisionTypeID collisionIDIndex)
 
 bool CollisionManager::isValidIndex(CollisionTypeID collisionIDIndex) const
 {
-	return (_collidableGroups.size() > static_cast<size_t>(collisionIDIndex));
+	return (_collisionGroups.size() > static_cast<size_t>(collisionIDIndex));
 }
 
 void CollisionManager::resizeToFit(CollisionTypeID collisionIDIndex)
 {
-	_collidableGroups.resize(collisionIDIndex + 1, nullptr);
+	_collisionGroups.resize(collisionIDIndex + 1, nullptr);
 }

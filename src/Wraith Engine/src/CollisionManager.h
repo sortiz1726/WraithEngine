@@ -41,8 +41,8 @@ public:
 	{
 		setGroupForTypeID(classTypeIDLeft);
 		setGroupForTypeID(classTypeIDRight);
-		CollisionGroup* collidablegroup1 = _collidableGroups.at(classTypeIDLeft);
-		CollisionGroup* collidablegroup2 = _collidableGroups.at(classTypeIDRight);
+		CollisionGroup* collidablegroup1 = _collisionGroups.at(classTypeIDLeft);
+		CollisionGroup* collidablegroup2 = _collisionGroups.at(classTypeIDRight);
 	
 		CollisionDispatch<UserClass1, UserClass2>* pDispatch = new CollisionDispatch<UserClass1, UserClass2>();
 	
@@ -58,7 +58,7 @@ public:
 	void setCollisionSelf(WraithTypes::TypeID classTypeID)
 	{
 		setGroupForTypeID(classTypeID);
-		CollisionGroup* collidablegroup = _collidableGroups.at(classTypeID);
+		CollisionGroup* collidablegroup = _collisionGroups.at(classTypeID);
 	
 		CollisionDispatch<UserClass, UserClass>* pDispatch = new CollisionDispatch<UserClass, UserClass>();
 	
@@ -73,21 +73,21 @@ public:
 	template<class UserClass>
 	void setCollisionTerrain()
 	{
-		CollisionGroup* collidablegroup = _collidableGroups.at(getCollisionTypeID<UserClass>());
+		CollisionGroup* collidablegroup = _collisionGroups.at(getCollisionTypeID<UserClass>());
 
 		_collisionTestCommands.push_back(new CollisionTestTerrainCommand(collidablegroup));
 	}
 
 	/**********************************************************************************************//**
-	 * <summary> Gets collidable group.</summary>
+	 * <summary> Gets collision group.</summary>
 	 *
 	 * <remarks> </remarks>
 	 *
 	 * <param name="id"> The identifier.</param>
 	 *
-	 * <returns> the collidable group.</returns>
+	 * <returns> the collision group.</returns>
 	 **************************************************************************************************/
-	CollisionGroup* getCollidableGroup(CollisionTypeID id) const;
+	CollisionGroup* getCollisionGroup(CollisionTypeID id) const;
 
 	/**********************************************************************************************//**
 	 * <summary> Process the registered collisions.</summary>
@@ -97,9 +97,9 @@ public:
 	void processCollisions();
 
 private:	
-	// Setting Collidable Group
+	// Setting Collision Group
 	void setGroupForTypeID(CollisionTypeID);
-	// ---> Set Collidable Group helper
+	// ---> Set Collision Group helper
 	void checkAndAdjustForIndex(CollisionTypeID);
 	bool isValidIndex(CollisionTypeID) const;
 	void resizeToFit(CollisionTypeID);
@@ -111,7 +111,7 @@ private:
 private:
 	static CollisionTypeID NextCollisionIDNumber;
 
-	GroupCollection _collidableGroups;
+	GroupCollection _collisionGroups;
 	StorageList _collisionTestCommands;
 	
 	static const size_t MAX_GROUP_SIZE;

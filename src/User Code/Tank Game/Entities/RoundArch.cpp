@@ -43,7 +43,7 @@ void RoundArch::InitiailizeRoundArchGraphicsObject()
 
 	_pRoundArchGraphicsObject = new GraphicsObject_TextureLight(pRoundArchModel, pRoundArchShader, pRoundArchTexture, lightColor, lightPosition);
 
-	_pCollisionComponent->setColliderModel(_pRoundArchGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent->setColliderModel(_pRoundArchGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
 }
 
 RoundArch::~RoundArch()

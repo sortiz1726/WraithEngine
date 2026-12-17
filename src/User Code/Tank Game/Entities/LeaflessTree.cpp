@@ -21,7 +21,7 @@ LeaflessTree::LeaflessTree()
 	InitiailizeLeaflessTreeGraphicsObject();
 	
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(_pLeaflessTreeGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent->setColliderModel(_pLeaflessTreeGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });

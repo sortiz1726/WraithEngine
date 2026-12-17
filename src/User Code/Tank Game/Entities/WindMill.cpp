@@ -23,7 +23,7 @@ WindMill::WindMill()
 {
 	InitiailizeWindMillGraphicsObject();
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setColliderModel(_pWindMillGraphicsObject->getModel(), CollisionComponent::VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent->setColliderModel(_pWindMillGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();
 	_pDrawComponent->setCallback([this]() { draw(); });

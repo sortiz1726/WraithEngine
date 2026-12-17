@@ -62,7 +62,7 @@ void CollisionComponent::setColliderModel(Model* pColliderModel, VolumeHierarchy
 	delete _pCollisionVolume;
 	switch (volumeHierarchyType)
 	{
-	case CollisionComponent::VolumeHierarchyType::OCTREE:
+	case VolumeHierarchyType::OCTREE:
 		_pCollisionVolume = new CollisionVolumeOctree(pColliderModel, maxDepth);
 		break;
 	default:
@@ -90,7 +90,7 @@ void CollisionComponent::registerToScene()
 {
 	assert(_currentRegistrationState == RegistrationState::PENDING_REGISTRATION);
 	CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
-	collisionManager.getCollidableGroup(_myCollisionTypeID)->registerEntity(this, _deleteReference);
+	collisionManager.getCollisionGroup(_myCollisionTypeID)->registerEntity(this, _deleteReference);
 	_currentRegistrationState = RegistrationState::CURRENTLY_REGISTERED;
 }
 
@@ -119,6 +119,6 @@ void CollisionComponent::deregisterFromScene()
 {
 	assert(_currentRegistrationState == RegistrationState::PENDING_DEREGISTRATION);
 	CollisionManager& collisionManager = SceneAttorney::RegistrationAccess::GetCollisionManager();
-	collisionManager.getCollidableGroup(_myCollisionTypeID)->deregisterEntity(_deleteReference);
+	collisionManager.getCollisionGroup(_myCollisionTypeID)->deregisterEntity(_deleteReference);
 	_currentRegistrationState = RegistrationState::CURRENTLY_DEREGISTERED;
 }
