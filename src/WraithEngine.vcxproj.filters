@@ -1251,9 +1251,15 @@
     <ClInclude Include="Wraith Engine\src\DrawComponent.h">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\AlarmComponent.h" />
-    <ClInclude Include="Wraith Engine\src\InputComponent.h" />
-    <ClInclude Include="Wraith Engine\src\CollisionComponent.h" />
+    <ClInclude Include="Wraith Engine\src\AlarmComponent.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\InputComponent.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\CollisionComponent.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1849,12 +1855,18 @@
     <ClCompile Include="Wraith Engine\src\UpdateComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClCompile>
-    <ClCompile Include="DrawComponent.cpp">
+    <ClCompile Include="Wraith Engine\src\AlarmComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
     </ClCompile>
-    <ClCompile Include="AlarmComponent.cpp" />
-    <ClCompile Include="InputComponent.cpp" />
-    <ClCompile Include="CollisionComponent.cpp" />
+    <ClCompile Include="Wraith Engine\src\InputComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\DrawComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Diagrams\Layout.cd">

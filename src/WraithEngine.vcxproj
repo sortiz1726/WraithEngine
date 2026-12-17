@@ -394,10 +394,6 @@
     <Library Include="..\dist\SB6\lib\sb6_Debug.lib" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AlarmComponent.cpp" />
-    <ClCompile Include="CollisionComponent.cpp" />
-    <ClCompile Include="DrawComponent.cpp" />
-    <ClCompile Include="InputComponent.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\AlarmCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\BasicCar.cpp" />
     <ClCompile Include="User Code\Engine Demo\Entities\CollisionCar.cpp" />
@@ -492,12 +488,14 @@
     <ClCompile Include="Wraith Engine\src\AABBCell.cpp" />
     <ClCompile Include="Wraith Engine\src\AABBCellIndex.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmableManager.cpp" />
+    <ClCompile Include="Wraith Engine\src\AlarmComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\CameraManager.cpp" />
     <ClCompile Include="Wraith Engine\src\Collidable.cpp" />
     <ClCompile Include="Wraith Engine\src\CollidableAttorney.cpp" />
     <ClCompile Include="Wraith Engine\src\CollidableGroup.cpp" />
+    <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\CollisionDeregisterCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\CollisionDispatch.cpp" />
     <ClCompile Include="Wraith Engine\src\CollisionDispatchBase.cpp" />
@@ -519,6 +517,7 @@
     <ClCompile Include="Wraith Engine\src\Draw2DRegistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\Drawable2DManager.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawableManager.cpp" />
+    <ClCompile Include="Wraith Engine\src\DrawComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawRegistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\FreezeTime.cpp" />
@@ -528,6 +527,7 @@
     <ClCompile Include="Wraith Engine\src\GameObjectExitCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\ImageManager.cpp" />
     <ClCompile Include="Wraith Engine\src\ImageManagerAttorney.cpp" />
+    <ClCompile Include="Wraith Engine\src\InputComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\KeyboardEventManager.cpp" />
     <ClCompile Include="Wraith Engine\src\KeyDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\KeyRegistrationCommand.cpp" />
