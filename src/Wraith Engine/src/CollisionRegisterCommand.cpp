@@ -9,5 +9,5 @@ CollisionRegisterCommand::CollisionRegisterCommand(CollisionComponent* pCollisio
 
 void CollisionRegisterCommand::execute()
 {
-	CollidableAttorney::RegistrationAccess::RegisterToScene(_pCollisionComponent);
+	CollisionComponentAttorney::RegistrationAccess::RegisterToScene(_pCollisionComponent);
 }

@@ -1,6 +1,6 @@
 #include "CollisionDeregisterCommand.h"
 
-#include "CollidableAttorney.h"
+#include "CollisionComponentAttorney.h"
 
 CollisionDeregisterCommand::CollisionDeregisterCommand(CollisionComponent* pCollisionComponent)
 	: _pCollisionComponent(pCollisionComponent)
@@ -10,5 +10,5 @@ CollisionDeregisterCommand::CollisionDeregisterCommand(CollisionComponent* pColl
 
 void CollisionDeregisterCommand::execute()
 {
-	CollidableAttorney::RegistrationAccess::DeregisterFromScene(_pCollisionComponent);
+	CollisionComponentAttorney::RegistrationAccess::DeregisterFromScene(_pCollisionComponent);
 }

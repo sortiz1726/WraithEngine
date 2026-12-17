@@ -762,9 +762,6 @@
     <ClInclude Include="Wraith Engine\src\KeyDeregistrationCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable\Commands</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\CollidableAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Collidable\Attorney</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionDeregisterCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Collidable\Commands</Filter>
     </ClInclude>
@@ -1260,6 +1257,9 @@
     <ClInclude Include="Wraith Engine\src\TypeID.h">
       <Filter>Application\Wraith Engine\Entities\Game Object</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\CollisionComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Attorney</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1410,9 +1410,6 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\KeyRegistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Inputable\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\CollidableAttorney.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Collidable\Attorney</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionDeregisterCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Properties\Collidable\Commands</Filter>

@@ -295,7 +295,7 @@
     <ClInclude Include="Wraith Engine\src\AlarmRegistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\CameraManager.h" />
     <ClInclude Include="Wraith Engine\src\CameraManagerAttorney.h" />
-    <ClInclude Include="Wraith Engine\src\CollidableAttorney.h" />
+    <ClInclude Include="Wraith Engine\src\CollisionComponentAttorney.h" />
     <ClInclude Include="Wraith Engine\src\CollidableGroup.h" />
     <ClInclude Include="Wraith Engine\src\CollisionComponent.h" />
     <ClInclude Include="Wraith Engine\src\CollisionDeregisterCommand.h" />
@@ -492,7 +492,6 @@
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\CameraManager.cpp" />
-    <ClCompile Include="Wraith Engine\src\CollidableAttorney.cpp" />
     <ClCompile Include="Wraith Engine\src\CollidableGroup.cpp" />
     <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\CollisionDeregisterCommand.cpp" />

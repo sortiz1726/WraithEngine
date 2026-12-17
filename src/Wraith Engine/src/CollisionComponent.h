@@ -18,7 +18,7 @@ class Model;
 
 class CollisionComponent : public GameComponent
 {
-	friend class CollidableAttorney;
+	friend class CollisionComponentAttorney;
 
 	using CollisionCallback = std::function<void()>;
 	using TerrainCollisionCallback = std::function<void()>;
