@@ -1,13 +1,13 @@
 #include "CollidableGroup.h"
-#include "CollidableAttorney.h"
+#include "CollisionComponentAttorney.h"
 #include "CollisionVolumeAABB.h"
 #include "MathTools.h"
 
-CollidableGroup::CollidableGroup()
+CollisionGroup::CollisionGroup()
 	: _pGroupAABB(new CollisionVolumeAABB())
 {}
 
-CollidableGroup::~CollidableGroup()
+CollisionGroup::~CollisionGroup()
 {
 	delete _pGroupAABB;
 }
@@ -15,12 +15,12 @@ CollidableGroup::~CollidableGroup()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollidableGroup::registerEntity(CollisionComponent* pCollisionComponent, StorageReference& storageReference)
+void CollisionGroup::registerEntity(CollisionComponent* pCollisionComponent, StorageReference& storageReference)
 {
 	storageReference = _registeredEntities.insert(_registeredEntities.end(), pCollisionComponent);
 }
 
-void CollidableGroup::deregisterEntity(const StorageReference& deleteReference)
+void CollisionGroup::deregisterEntity(const StorageReference& deleteReference)
 {
 	_registeredEntities.erase(deleteReference);
 }
@@ -28,17 +28,17 @@ void CollidableGroup::deregisterEntity(const StorageReference& deleteReference)
 //-----------------------------------------------------------------------------------------------------------------------------
 // Getting Collider Collection
 //-----------------------------------------------------------------------------------------------------------------------------
-const CollidableGroup::Collection& CollidableGroup::getColliderCollection() const
+const CollisionGroup::Collection& CollisionGroup::getColliderCollection() const
 {
 	return _registeredEntities;
 }
 
-const CollisionVolumeAABB& CollidableGroup::getGroupAABB() const
+const CollisionVolumeAABB& CollisionGroup::getGroupAABB() const
 {
 	return *_pGroupAABB;
 }
 
-void CollidableGroup::updateGroupAABB()
+void CollisionGroup::updateGroupAABB()
 {
 	Vect minVertex = Vect(0.0f, 0.0f, 0.0f);
 	Vect maxVertex = Vect(0.0f, 0.0f, 0.0f);
@@ -72,7 +72,7 @@ void CollidableGroup::updateGroupAABB()
 	_pGroupAABB->setMinMaxWorldVertex(minVertex, maxVertex);
 }
 
-bool CollidableGroup::isEmpty() const
+bool CollisionGroup::isEmpty() const
 {
 	return _registeredEntities.empty();
 }

@@ -3,7 +3,7 @@
 
 #include "CollisionTestCommand.h"
 
-class CollidableGroup;
+class CollisionGroup;
 class CollisionDispatchBase;
 class CollisionComponent;
 
@@ -18,20 +18,20 @@ public:
 	// Is it a base class? Should it be virtual?
 	~CollisionTestSelfCommand();
 
-	CollisionTestSelfCommand(CollidableGroup*, CollisionDispatchBase*);
+	CollisionTestSelfCommand(CollisionGroup*, CollisionDispatchBase*);
 
 	// Inherited via CollisionTestCommand
 	virtual void execute() override;
 
 private:
 	// Execute helpers
-	void testCollisionGroup(CollidableGroup*) const;
+	void testCollisionGroup(CollisionGroup*) const;
 
 	void testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 	void testCollidablesCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
-	CollidableGroup* _pCollidableGroup;
+	CollisionGroup* _pCollidableGroup;
 	CollisionDispatchBase* _pCollisionDispatch;
 
 };

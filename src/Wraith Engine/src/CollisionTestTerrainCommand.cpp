@@ -19,7 +19,7 @@
 #define CollisionTestTerrainCommand_DEBUG 1
 #endif // !CollisionTestTerrainCommand_DEBUG
 
-CollisionTestTerrainCommand::CollisionTestTerrainCommand(CollidableGroup* pCollidableGroup)
+CollisionTestTerrainCommand::CollisionTestTerrainCommand(CollisionGroup* pCollidableGroup)
 	: _pCollidableGroup(pCollidableGroup)
 {}
 
@@ -41,10 +41,10 @@ void CollisionTestTerrainCommand::execute()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollisionTestTerrainCommand::testCollisionGroup(CollidableGroup* pCollidableGroup) const
+void CollisionTestTerrainCommand::testCollisionGroup(CollisionGroup* pCollidableGroup) const
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
-	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollidableGroup->getColliderCollection();
 	for (CollisionComponent* pCollisionComponent : collection)
 	{
 		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollisionComponent);
@@ -67,10 +67,10 @@ void CollisionTestTerrainCommand::testCollisionGroup(CollidableGroup* pCollidabl
 	}
 }
 
-void CollisionTestTerrainCommand::debugTestCollisionGroup(CollidableGroup* pCollidableGroup) const
+void CollisionTestTerrainCommand::debugTestCollisionGroup(CollisionGroup* pCollidableGroup) const
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
-	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollidableGroup->getColliderCollection();
 
 	for (CollisionComponent* pCollisionComponent : collection)
 	{

@@ -13,7 +13,7 @@
 #define CollisionTestPairCommand_DEBUG 0
 #endif // !CollisionTestPairCommand_DEBUG
 
-CollisionTestPairCommand::CollisionTestPairCommand(CollidableGroup* pCollidableGroup1, CollidableGroup* pCollidableGroup2, CollisionDispatchBase* pCollisionDispatch)
+CollisionTestPairCommand::CollisionTestPairCommand(CollisionGroup* pCollidableGroup1, CollisionGroup* pCollidableGroup2, CollisionDispatchBase* pCollisionDispatch)
 	: _pCollidableGroup_1(pCollidableGroup1),
 	_pCollidableGroup_2(pCollidableGroup2),
 	_pCollisionDispatch(pCollisionDispatch)
@@ -33,7 +33,7 @@ void CollisionTestPairCommand::execute()
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
 
-void CollisionTestPairCommand::testCollisionGroups(CollidableGroup* pCollidableGroup_1, CollidableGroup* pCollidableGroup_2) const
+void CollisionTestPairCommand::testCollisionGroups(CollisionGroup* pCollidableGroup_1, CollisionGroup* pCollidableGroup_2) const
 {
 	if (pCollidableGroup_1->isEmpty() || pCollidableGroup_2->isEmpty()) return;
 
@@ -48,7 +48,7 @@ void CollisionTestPairCommand::testCollisionGroups(CollidableGroup* pCollidableG
 		Visualizer::ShowCollisionVolume(groupAABB_2, Colors::Red);
 #endif // CollisionTestPairCommand_DEBUG
 
-		const CollidableGroup::Collection& collection_1 = _pCollidableGroup_1->getColliderCollection();
+		const CollisionGroup::Collection& collection_1 = _pCollidableGroup_1->getColliderCollection();
 		for (CollisionComponent* pCollisionComponent : collection_1)
 		{
 			testCollidableAgainstCollisionGroup(pCollisionComponent, pCollidableGroup_2);
@@ -63,7 +63,7 @@ void CollisionTestPairCommand::testCollisionGroups(CollidableGroup* pCollidableG
 	}
 }
 
-void CollisionTestPairCommand::testCollidableAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollidableGroup* pCollisionGroup) const
+void CollisionTestPairCommand::testCollidableAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollisionGroup* pCollisionGroup) const
 {
 	const CollisionVolumeBSphere& collisionComponentBSphere = pCollisionComponent->getBSphere();
 	const CollisionVolumeAABB& collisionGroupAABB = pCollisionGroup->getGroupAABB();
@@ -75,7 +75,7 @@ void CollisionTestPairCommand::testCollidableAgainstCollisionGroup(CollisionComp
 		Visualizer::ShowCollisionVolume(BSphere_1, Colors::Red);
 		Visualizer::ShowCollisionVolume(groupAABB_2, Colors::Red);
 #endif // CollisionTestPairCommand_DEBUG
-		const CollidableGroup::Collection& colliderCollection = _pCollidableGroup_2->getColliderCollection();
+		const CollisionGroup::Collection& colliderCollection = _pCollidableGroup_2->getColliderCollection();
 		for (CollisionComponent* pOtherCollisionComponent : colliderCollection)
 		{
 			testCollidablesBSphere(pCollisionComponent, pOtherCollisionComponent);

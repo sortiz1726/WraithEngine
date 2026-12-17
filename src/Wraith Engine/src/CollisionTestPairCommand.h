@@ -3,7 +3,7 @@
 
 #include "CollisionTestCommand.h"
 
-class CollidableGroup;
+class CollisionGroup;
 class CollisionDispatchBase;
 class CollisionComponent;
 
@@ -17,22 +17,22 @@ public:
 	CollisionTestPairCommand& operator=(CollisionTestPairCommand&&) = default;
 	~CollisionTestPairCommand();
 
-	CollisionTestPairCommand(CollidableGroup*, CollidableGroup*, CollisionDispatchBase*);
+	CollisionTestPairCommand(CollisionGroup*, CollisionGroup*, CollisionDispatchBase*);
 
 	// Inherited via CollisionTestCommand
 	virtual void execute() override;
 
 private:
 	// Execute helpers
-	void testCollisionGroups(CollidableGroup*, CollidableGroup*) const;
+	void testCollisionGroups(CollisionGroup*, CollisionGroup*) const;
 
-	void testCollidableAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollidableGroup* pCollisionGroup) const;
+	void testCollidableAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollisionGroup* pCollisionGroup) const;
 	void testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 	void testCollidablesCollisionVolume(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
-	CollidableGroup* _pCollidableGroup_1;
-	CollidableGroup* _pCollidableGroup_2;
+	CollisionGroup* _pCollidableGroup_1;
+	CollisionGroup* _pCollidableGroup_2;
 	CollisionDispatchBase* _pCollisionDispatch;
 
 };

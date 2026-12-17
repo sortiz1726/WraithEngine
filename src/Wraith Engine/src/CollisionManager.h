@@ -10,7 +10,7 @@
 #include "CollisionTestTerrainCommand.h"
 #include "TypeID.h"
 
-class CollidableGroup;
+class CollisionGroup;
 
 class CollisionManager
 {
@@ -19,7 +19,7 @@ private:
 public:
 	static const CollisionTypeID ID_UNDEFINED = -1;
 private:
-	typedef std::vector<CollidableGroup*> GroupCollection;
+	typedef std::vector<CollisionGroup*> GroupCollection;
 	typedef std::list<CollisionTestCommand*> StorageList;
 
 public:
@@ -41,8 +41,8 @@ public:
 	{
 		setGroupForTypeID(classTypeIDLeft);
 		setGroupForTypeID(classTypeIDRight);
-		CollidableGroup* collidablegroup1 = _collidableGroups.at(classTypeIDLeft);
-		CollidableGroup* collidablegroup2 = _collidableGroups.at(classTypeIDRight);
+		CollisionGroup* collidablegroup1 = _collidableGroups.at(classTypeIDLeft);
+		CollisionGroup* collidablegroup2 = _collidableGroups.at(classTypeIDRight);
 	
 		CollisionDispatch<UserClass1, UserClass2>* pDispatch = new CollisionDispatch<UserClass1, UserClass2>();
 	
@@ -58,7 +58,7 @@ public:
 	void setCollisionSelf(WraithTypes::TypeID classTypeID)
 	{
 		setGroupForTypeID(classTypeID);
-		CollidableGroup* collidablegroup = _collidableGroups.at(classTypeID);
+		CollisionGroup* collidablegroup = _collidableGroups.at(classTypeID);
 	
 		CollisionDispatch<UserClass, UserClass>* pDispatch = new CollisionDispatch<UserClass, UserClass>();
 	
@@ -73,7 +73,7 @@ public:
 	template<class UserClass>
 	void setCollisionTerrain()
 	{
-		CollidableGroup* collidablegroup = _collidableGroups.at(getCollisionTypeID<UserClass>());
+		CollisionGroup* collidablegroup = _collidableGroups.at(getCollisionTypeID<UserClass>());
 
 		_collisionTestCommands.push_back(new CollisionTestTerrainCommand(collidablegroup));
 	}
@@ -87,7 +87,7 @@ public:
 	 *
 	 * <returns> the collidable group.</returns>
 	 **************************************************************************************************/
-	CollidableGroup* getCollidableGroup(CollisionTypeID id) const;
+	CollisionGroup* getCollidableGroup(CollisionTypeID id) const;
 
 	/**********************************************************************************************//**
 	 * <summary> Process the registered collisions.</summary>

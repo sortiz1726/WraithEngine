@@ -13,7 +13,7 @@
 #define CollisionTestSelfCommand_DEBUG 0
 #endif // !CollisionTestSelfCommand_DEBUG
 
-CollisionTestSelfCommand::CollisionTestSelfCommand(CollidableGroup* pCollidableGroup, CollisionDispatchBase* pCollisionDispatch)
+CollisionTestSelfCommand::CollisionTestSelfCommand(CollisionGroup* pCollidableGroup, CollisionDispatchBase* pCollisionDispatch)
 	: _pCollidableGroup(pCollidableGroup),
 	_pCollisionDispatch(pCollisionDispatch)
 {}
@@ -31,9 +31,9 @@ void CollisionTestSelfCommand::execute()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollisionTestSelfCommand::testCollisionGroup(CollidableGroup* pCollidableGroup) const
+void CollisionTestSelfCommand::testCollisionGroup(CollisionGroup* pCollidableGroup) const
 {
-	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollidableGroup->getColliderCollection();
 
 	for (auto current = collection.begin(); current != collection.end(); current++)
 	{

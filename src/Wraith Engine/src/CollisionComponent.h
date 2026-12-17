@@ -198,7 +198,7 @@ private:
 	// De/Registration Properties
 	WraithTypes::TypeID _myCollisionTypeID;
 
-	CollidableGroup::StorageReference _deleteReference;
+	CollisionGroup::StorageReference _deleteReference;
 
 	CollisionRegisterCommand* _pCollisionRegisterCommand;
 	CollisionDeregisterCommand* _pCollisionDeregisterCommand;

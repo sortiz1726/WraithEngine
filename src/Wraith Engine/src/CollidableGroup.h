@@ -7,23 +7,23 @@ class CollisionComponent;
 class CollisionVolumeAABB;
 
 /**********************************************************************************************//**
- * <summary> A collidable group holding CollisionComponent of a specific type</summary>
+ * <summary> A collision group holding CollisionComponent of a specific type</summary>
  *
  * <remarks> </remarks>
  **************************************************************************************************/
-class CollidableGroup
+class CollisionGroup
 {
 public:
 	typedef std::list<CollisionComponent*> Collection;
 	typedef Collection::iterator StorageReference;
 
 public:
-	CollidableGroup();
-	CollidableGroup(const CollidableGroup&) = default;
-	CollidableGroup& operator=(const CollidableGroup&) = default;
-	CollidableGroup(CollidableGroup&&) = default;
-	CollidableGroup& operator=(CollidableGroup&&) = default;
-	~CollidableGroup();
+	CollisionGroup();
+	CollisionGroup(const CollisionGroup&) = default;
+	CollisionGroup& operator=(const CollisionGroup&) = default;
+	CollisionGroup(CollisionGroup&&) = default;
+	CollisionGroup& operator=(CollisionGroup&&) = default;
+	~CollisionGroup();
 
 	/**********************************************************************************************//**
 	 * <summary> Registers the entity.</summary>
@@ -60,5 +60,5 @@ private:
 #endif // !_CollidableGroup
 
 //-----------------------------------------------------------------------------------------------------------------------------
-// CollidableGroup Comment Template
+// CollisionGroup Comment Template
 //-----------------------------------------------------------------------------------------------------------------------------

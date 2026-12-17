@@ -208,9 +208,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Properties\Inputable\Commands">
       <UniqueIdentifier>{5496ee63-777f-4764-9e1a-b3c613247d6b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Properties\Collidable\Attorney">
-      <UniqueIdentifier>{9cffcb2a-9d6d-4fcd-ac70-c4e64ecf2361}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Properties\Collidable\Commands">
       <UniqueIdentifier>{75c662e9-972b-4653-8ae3-083517017720}</UniqueIdentifier>
     </Filter>
