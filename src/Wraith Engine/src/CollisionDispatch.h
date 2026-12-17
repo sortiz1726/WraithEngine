@@ -15,7 +15,7 @@ public:
 	CollisionDispatch& operator=(CollisionDispatch&&) = default;
 	~CollisionDispatch() = default;
 
-	// Inherited via CollisionDispatchBase
+	// Update to use ONLY CollisionComponent
 	virtual void processCallBacks(Collidable* pCollidable1, Collidable* pCollidable2)
 	{
 		UserClass1* pDervivedCollidable1 = static_cast<UserClass1*>(pCollidable1);
