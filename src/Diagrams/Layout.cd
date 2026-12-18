@@ -2411,15 +2411,18 @@
       <Method Name="CollisionGroup" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
     </Members>
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
     <NestedTypes>
       <Typedef Name="CollisionGroup::Collection" Collapsed="true">
         <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
+          <NewMemberFileName>Wraith Engine\src\CollisionGroup.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
       <Typedef Name="CollisionGroup::StorageReference" Collapsed="true">
         <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
+          <NewMemberFileName>Wraith Engine\src\CollisionGroup.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
     </NestedTypes>
