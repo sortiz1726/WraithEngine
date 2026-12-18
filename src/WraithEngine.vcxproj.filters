@@ -358,12 +358,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties">
       <UniqueIdentifier>{0845869a-4fa0-4026-94e9-85b9c00cf028}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable">
-      <UniqueIdentifier>{d28756fc-9953-493d-9f64-bdc448bc397b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands">
-      <UniqueIdentifier>{ab1b1de1-1ba7-4a93-8483-527dd4a72f9e}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Inputable">
       <UniqueIdentifier>{5e3754f4-2fc6-4686-b0f2-a149277a3ac2}</UniqueIdentifier>
     </Filter>
