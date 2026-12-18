@@ -7,7 +7,7 @@
 #include "CameraManager.h"
 #include "SceneRegistrationBroker.h"
 #include "UpdateManager.h"
-#include "DrawableManager.h"
+#include "DrawManager.h"
 #include "AlarmableManager.h"
 #include "KeyboardEventManager.h"
 #include "CollisionManager.h"
@@ -188,7 +188,7 @@ private:
 	virtual void initialize() = 0;
 
 	/**********************************************************************************************//**
-	 * <summary> Calls on all managers (except DrawableManager)to perform their specified GameObject callbacks
+	 * <summary> Calls on all managers (except DrawManager)to perform their specified GameObject callbacks
 	 * 			 registered to this scene</summary>
 	 *
 	 * <remarks> This is called only by the SceneManager in SceneManager::Update()</remarks>
@@ -196,7 +196,7 @@ private:
 	void update();
 
 	/**********************************************************************************************//**
-	 * <summary> Calls on DrawableManager to call Drawable::draw() and Drawable::draw2D()
+	 * <summary> Calls on DrawManager to call DrawComponent::draw() and DrawComponent::draw2D()
 	 * 			 on registered entities.</summary>
 	 *
 	 * <remarks> This is called only by the SceneManager in SceneManager::Draw()</remarks>
@@ -244,7 +244,7 @@ private:
 	CameraManager _cameraManager;
 	SceneRegistrationBroker _sceneRegistrationBroker;
 	UpdateManager _updateManager;
-	DrawableManager _drawableManager;
+	DrawManager _drawManager;
 	AlarmableManager _alarmableManager;
 	KeyboardEventManager _keyboardEventManager;
 	CollisionManager _collisionManager;

@@ -1,5 +1,5 @@
 #include "Draw2DRegistrationCommand.h"
-#include "DrawableAttorney.h"
+#include "DrawComponentAttorney.h"
 
 Draw2DRegistrationCommand::Draw2DRegistrationCommand(DrawComponent* pDrawComponent)
 	: _pDrawComponent(pDrawComponent)
@@ -9,5 +9,5 @@ Draw2DRegistrationCommand::Draw2DRegistrationCommand(DrawComponent* pDrawCompone
 
 void Draw2DRegistrationCommand::execute()
 {
-	DrawableAttorney::RegistrationAccess::Register2DToScene(_pDrawComponent);
+	DrawComponentAttorney::RegistrationAccess::Register2DToScene(_pDrawComponent);
 }

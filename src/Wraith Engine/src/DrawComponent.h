@@ -1,12 +1,12 @@
-#ifndef _DrawComponent
-#define _DrawComponent
+#ifndef WRAITH_DRAW_COMPONENT_H
+#define WRAITH_DRAW_COMPONENT_H
 
 #include "GameComponent.h"
 
 #include <functional>
 
-#include "DrawableManager.h"
-#include "Drawable2DManager.h"
+#include "DrawManager.h"
+#include "Draw2DManager.h"
 #include "RegistrationStates.h"
 
 class DrawRegistrationCommand;
@@ -18,7 +18,7 @@ class DrawComponent : public GameComponent
 {
 	using DrawCallback = std::function<void()>;
 
-	friend class DrawableAttorney;
+	friend class DrawComponentAttorney;
 public:
 	DrawComponent();
 	DrawComponent(const DrawComponent&) = default;
@@ -80,11 +80,11 @@ public:
 
 private:
 	// Setter/Getter Terminate Reference
-	void setDeleteReference(const DrawableManager::StorageListReference&);
-	DrawableManager::StorageListReference getDeleteReference() const;
+	void setDeleteReference(const DrawManager::StorageListReference&);
+	DrawManager::StorageListReference getDeleteReference() const;
 
-	void setDeleteReference2D(const Drawable2DManager::StorageListReference&);
-	Drawable2DManager::StorageListReference getDeleteReference2D() const;
+	void setDeleteReference2D(const Draw2DManager::StorageListReference&);
+	Draw2DManager::StorageListReference getDeleteReference2D() const;
 
 	//  Register/Deregister
 
@@ -137,7 +137,7 @@ private:
 
 private:
 	// for 3d rendering
-	DrawableManager::StorageListReference _deleteReference;
+	DrawManager::StorageListReference _deleteReference;
 
 	DrawRegistrationCommand* _pDrawRegistrationCommand;
 	DrawDeregistrationCommand* _pDrawDeregistrationCommand;
@@ -145,7 +145,7 @@ private:
 	RegistrationState _currentRegistrationState;
 
 	// for 2d rendering
-	Drawable2DManager::StorageListReference _deleteReference2D;
+	Draw2DManager::StorageListReference _deleteReference2D;
 
 	Draw2DRegistrationCommand* _pDraw2DRegistrationCommand;
 	Draw2DDeregistrationCommand* _pDraw2DDeregistrationCommand;
@@ -166,4 +166,4 @@ private:
 #define Drawable_DEBUG false
 #endif // !Drawable_DEBUG
 
-#endif // !_DrawComponent
+#endif // !WRAITH_DRAW_COMPONENT_H

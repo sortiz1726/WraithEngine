@@ -101,22 +101,22 @@ bool DrawComponent::isRegisteredForDraw2D() const
 //-----------------------------------------------------------------------------------------------------------------------------
 // Setter/Getter Terminate Reference
 //-----------------------------------------------------------------------------------------------------------------------------
-void DrawComponent::setDeleteReference(const DrawableManager::StorageListReference& deleteReference)
+void DrawComponent::setDeleteReference(const DrawManager::StorageListReference& deleteReference)
 {
 	_deleteReference = deleteReference;
 }
 
-DrawableManager::StorageListReference DrawComponent::getDeleteReference() const
+DrawManager::StorageListReference DrawComponent::getDeleteReference() const
 {
 	return _deleteReference;
 }
 
-void DrawComponent::setDeleteReference2D(const Drawable2DManager::StorageListReference& deleteReference2D)
+void DrawComponent::setDeleteReference2D(const Draw2DManager::StorageListReference& deleteReference2D)
 {
 	_deleteReference2D = deleteReference2D;
 }
 
-Drawable2DManager::StorageListReference DrawComponent::getDeleteReference2D() const
+Draw2DManager::StorageListReference DrawComponent::getDeleteReference2D() const
 {
 	return _deleteReference2D;
 }

@@ -1402,11 +1402,11 @@ to deregister the GameObject's GameComponent from the scene.
 
 The game will stop if you deregister and X-able that wasn't registered or register one that had not been deregistered. Each
 X-able has methods to determine if and X-able is registered
-- GameObject::isRegisteredForUpdate()
-- GameObject::isRegisteredForDraw() and Drawable::isRegisteredForDraw2D()
-- GameObject::isRegisteredForAlarm() passing in an alarm ID to check (ALARM_0 , ALARM_1 , ALARM_2)
-- GameObject::isRegisterForKeyWithEvent(AZUL_KEY key, InputEvent eventType) event type are KEY_PRESS and KEY_RELEASE
-- GameObject::isRegisteredForCollisions()
+- UpdateComponent::isRegisteredForUpdate()
+- DrawComponent::isRegisteredForDraw() and DrawComponent::isRegisteredForDraw2D()
+- AlarmComponent::isRegisteredForAlarm()
+- InputComponent::isRegisterForKeyWithEvent(AZUL_KEY key, InputEvent eventType) event type are KEY_PRESS and KEY_RELEASE
+- Collision::isRegisteredForCollisions()
 
 The mechanism to recall the objects must be done in the user defined scene callback Scene::sceneEnd();
 

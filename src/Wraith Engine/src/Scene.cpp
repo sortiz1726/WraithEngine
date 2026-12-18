@@ -30,7 +30,7 @@ void Scene::update()
 
 void Scene::draw()
 {
-	_drawableManager.processEntities();
+	_drawManager.processEntities();
 }
 
 
@@ -109,25 +109,25 @@ void Scene::deregisterEntity(UpdateComponent* pUpdateComponent)
 	_updateManager.deregisterEntity(pUpdateComponent);
 }
 
-// ---> Drawable
+// ---> DrawComponent
 void Scene::registerEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.registerEntity(pDrawComponent);
+	_drawManager.registerEntity(pDrawComponent);
 }
 
 void Scene::deregisterEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.deregisterEntity(pDrawComponent);
+	_drawManager.deregisterEntity(pDrawComponent);
 }
 
 void Scene::register2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.register2DEntity(pDrawComponent);
+	_drawManager.register2DEntity(pDrawComponent);
 }
 
 void Scene::deregister2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.deregister2DEntity(pDrawComponent);
+	_drawManager.deregister2DEntity(pDrawComponent);
 }
 
 // ---> Alarmable

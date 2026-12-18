@@ -1,5 +1,5 @@
-#ifndef _Draw2DDeregistrationCommand
-#define _Draw2DDeregistrationCommand
+#ifndef WRAITH_DRAW_2D_DREGISTRATION_COMMAND_H
+#define WRAITH_DRAW_2D_DREGISTRATION_COMMAND_H
 
 #include "SceneRegistrationCommand.h"
 
@@ -24,7 +24,7 @@ public:
 private:
 	DrawComponent* _pDrawComponent;
 };
-#endif // !_Draw2DDeregistrationCommand
+#endif // !WRAITH_DRAW_2D_DREGISTRATION_COMMAND_H
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Draw2DDeregistrationCommand Comment Template

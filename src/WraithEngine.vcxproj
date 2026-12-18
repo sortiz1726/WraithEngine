@@ -316,9 +316,9 @@
     <ClInclude Include="Wraith Engine\src\CollisionVolumeOctree.h" />
     <ClInclude Include="Wraith Engine\src\Draw2DDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\Draw2DRegistrationCommand.h" />
-    <ClInclude Include="Wraith Engine\src\Drawable2DManager.h" />
-    <ClInclude Include="Wraith Engine\src\DrawableAttorney.h" />
-    <ClInclude Include="Wraith Engine\src\DrawableManager.h" />
+    <ClInclude Include="Wraith Engine\src\Draw2DManager.h" />
+    <ClInclude Include="Wraith Engine\src\DrawComponentAttorney.h" />
+    <ClInclude Include="Wraith Engine\src\DrawManager.h" />
     <ClInclude Include="Wraith Engine\src\DrawComponent.h" />
     <ClInclude Include="Wraith Engine\src\DrawDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\DrawRegistrationCommand.h" />
@@ -513,8 +513,8 @@
     <ClCompile Include="Wraith Engine\src\Colors.cpp" />
     <ClCompile Include="Wraith Engine\src\Draw2DDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\Draw2DRegistrationCommand.cpp" />
-    <ClCompile Include="Wraith Engine\src\Drawable2DManager.cpp" />
-    <ClCompile Include="Wraith Engine\src\DrawableManager.cpp" />
+    <ClCompile Include="Wraith Engine\src\Draw2DManager.cpp" />
+    <ClCompile Include="Wraith Engine\src\DrawManager.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\DrawRegistrationCommand.cpp" />

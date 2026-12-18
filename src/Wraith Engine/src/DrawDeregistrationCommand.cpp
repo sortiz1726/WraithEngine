@@ -1,5 +1,5 @@
 #include "DrawDeregistrationCommand.h"
-#include "DrawableAttorney.h"
+#include "DrawComponentAttorney.h"
 
 DrawDeregistrationCommand::DrawDeregistrationCommand(DrawComponent* pDrawComponent)
 	: _pDrawComponent(pDrawComponent)
@@ -9,5 +9,5 @@ DrawDeregistrationCommand::DrawDeregistrationCommand(DrawComponent* pDrawCompone
 
 void DrawDeregistrationCommand::execute()
 {
-	DrawableAttorney::RegistrationAccess::DeregisterFromScene(_pDrawComponent);
+	DrawComponentAttorney::RegistrationAccess::DeregisterFromScene(_pDrawComponent);
 }
