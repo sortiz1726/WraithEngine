@@ -1,5 +1,5 @@
 #include "KeyDeregistrationCommand.h"
-#include "InputableAttorney.h"
+#include "InputComponentAttorney.h"
 
 KeyDeregistrationCommand::KeyDeregistrationCommand(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 	: _pInputComponent(pInputComponent),
@@ -11,5 +11,5 @@ KeyDeregistrationCommand::KeyDeregistrationCommand(InputComponent* pInputCompone
 
 void KeyDeregistrationCommand::execute()
 {
-	InputableAttorney::RegistrationAccess::DeregisterKey(_pInputComponent, _key, _inputEvent);
+	InputComponentAttorney::RegistrationAccess::DeregisterKey(_pInputComponent, _key, _inputEvent);
 }

@@ -367,8 +367,8 @@
         <Point X="9.25" Y="20.369" />
         <Point X="9.999" Y="20.369" />
         <Point X="9.999" Y="16.128" />
-        <Point X="17.917" Y="16.128" Type="JumpStart" />
-        <Point X="18.083" Y="16.128" Type="JumpEnd" />
+        <Point X="20.417" Y="16.128" Type="JumpStart" />
+        <Point X="20.583" Y="16.128" Type="JumpEnd" />
         <Point X="23.25" Y="16.128" />
       </Path>
     </AssociationLine>
@@ -426,11 +426,11 @@
       <Field Name="_cameraManager" />
       <Field Name="_sceneRegistrationBroker" />
       <Field Name="_updateManager" />
+      <Field Name="_drawManager" />
+      <Field Name="_alarmManager" />
       <Field Name="_keyboardEventManager" />
       <Field Name="_collisionManager" />
       <Field Name="_terrainManager" />
-      <Field Name="_drawManager" />
-      <Field Name="_alarmManager" />
     </ShowAsAssociation>
   </Class>
   <Class Name="SceneRegistrationBroker">
@@ -526,9 +526,10 @@
     </TypeIdentifier>
   </Class>
   <Class Name="AlarmComponentAttorney">
-    <Position X="60.25" Y="17" Width="2" />
+    <Position X="60" Y="16" Width="2.5" />
     <Members>
       <Method Name="~AlarmComponentAttorney" Hidden="true" />
+      <Method Name="AlarmComponentAttorney" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
     </Members>
     <Compartments>
@@ -591,38 +592,6 @@
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAgCAAAAAA=</HashCode>
       <FileName>Wraith Engine\src\SceneRegistrationCommand.h</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="InputableAttorney">
-    <Position X="62.75" Y="16.5" Width="2.5" />
-    <Members>
-      <Method Name="~InputableAttorney" Hidden="true" />
-      <Method Name="InputableAttorney" Hidden="true" />
-      <Method Name="operator=" Hidden="true" />
-    </Members>
-    <Compartments>
-      <Compartment Name="Nested Types" Collapsed="false" />
-    </Compartments>
-    <NestedTypes>
-      <Class Name="InputableAttorney::InputAccess">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\InputableAttorney\InputableAttorney.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Class>
-      <Class Name="InputableAttorney::RegistrationAccess">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\InputableAttorney\InputableAttorney.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Class>
-      <Class Name="InputableAttorney::FieldAccess">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Entities\GameObject\Properties\Inputable\InputableAttorney\InputableAttorney.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Class>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAIAAgAAAAAAA=</HashCode>
-      <FileName>Wraith Engine\src\InputableAttorney.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TimeManager">
@@ -1248,8 +1217,8 @@
     <InheritanceLine Type="Scene" ManuallyRouted="true" FixedFromPoint="true">
       <Path>
         <Point X="23.25" Y="16.746" />
-        <Point X="18.083" Y="16.746" Type="JumpStart" />
-        <Point X="17.917" Y="16.746" Type="JumpEnd" />
+        <Point X="20.583" Y="16.746" Type="JumpStart" />
+        <Point X="20.417" Y="16.746" Type="JumpEnd" />
         <Point X="9.999" Y="16.746" />
         <Point X="9.999" Y="23.713" />
         <Point X="9" Y="23.713" />
@@ -2045,24 +2014,22 @@
   <Class Name="UpdateComponent">
     <Position X="54.5" Y="22.75" Width="2.5" />
     <Members>
+      <Field Name="_deleteReference" Hidden="true" />
+      <Field Name="_pUpdateDeregistrationCommand" Hidden="true" />
+      <Field Name="_pUpdateRegistrationCommand" Hidden="true" />
+      <Method Name="~UpdateComponent" Hidden="true" />
+      <Method Name="deregisterFromScene" Hidden="true" />
       <Method Name="getDeleteReference" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+      <Method Name="registerToScene" Hidden="true" />
       <Method Name="setDeleteReference" Hidden="true" />
+      <Method Name="UpdateComponent" Hidden="true" />
     </Members>
-    <Compartments>
-      <Compartment Name="Fields" Collapsed="true" />
-      <Compartment Name="Methods" Collapsed="true" />
-    </Compartments>
     <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
       <Path>
         <Point X="55.75" Y="22.75" />
         <Point X="55.75" Y="22.375" />
-        <Point X="60" Y="22.375" />
-        <Point X="60" Y="22.628" />
-        <Point X="64.75" Y="22.628" />
-        <Point X="64.75" Y="22.5" />
-        <Point X="66.167" Y="22.5" Type="JumpStart" />
-        <Point X="66.333" Y="22.5" Type="JumpEnd" />
-        <Point X="80" Y="22.5" />
+        <Point X="80" Y="22.375" />
         <Point X="80" Y="23.5" />
       </Path>
       <MemberNameLabel ManuallyPlaced="true">
@@ -2080,27 +2047,33 @@
   <Class Name="DrawComponent">
     <Position X="57.25" Y="22.75" Width="2.5" />
     <Members>
+      <Field Name="_currentRegistrationState2D" Hidden="true" />
+      <Field Name="_deleteReference" Hidden="true" />
+      <Field Name="_deleteReference2D" Hidden="true" />
+      <Field Name="_pDraw2DDeregistrationCommand" Hidden="true" />
+      <Field Name="_pDraw2DRegistrationCommand" Hidden="true" />
+      <Field Name="_pDrawDeregistrationCommand" Hidden="true" />
+      <Field Name="_pDrawRegistrationCommand" Hidden="true" />
+      <Method Name="~DrawComponent" Hidden="true" />
       <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
       <Method Name="DebugPrint" Hidden="true" />
+      <Method Name="deregister2DFromScene" Hidden="true" />
+      <Method Name="deregisterFromScene" Hidden="true" />
+      <Method Name="DrawComponent" Hidden="true" />
       <Method Name="getDeleteReference" Hidden="true" />
+      <Method Name="getDeleteReference2D" Hidden="true" />
       <Method Name="isRegisteredForDraw" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+      <Method Name="register2DToScene" Hidden="true" />
+      <Method Name="registerToScene" Hidden="true" />
       <Method Name="setDeleteReference" Hidden="true" />
+      <Method Name="setDeleteReference2D" Hidden="true" />
     </Members>
-    <Compartments>
-      <Compartment Name="Fields" Collapsed="true" />
-      <Compartment Name="Methods" Collapsed="true" />
-    </Compartments>
     <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
       <Path>
         <Point X="58.438" Y="22.75" />
         <Point X="58.438" Y="22.375" />
-        <Point X="60" Y="22.375" />
-        <Point X="60" Y="22.628" />
-        <Point X="64.75" Y="22.628" />
-        <Point X="64.75" Y="22.5" />
-        <Point X="66.167" Y="22.5" Type="JumpStart" />
-        <Point X="66.333" Y="22.5" Type="JumpEnd" />
-        <Point X="79.562" Y="22.5" />
+        <Point X="79.562" Y="22.375" />
         <Point X="79.562" Y="23.5" />
       </Path>
       <MemberNameLabel ManuallyPlaced="true">
@@ -2118,43 +2091,48 @@
   <Class Name="AlarmComponent">
     <Position X="60" Y="22.75" Width="2.5" />
     <Members>
+      <Field Name="_currentRegistrationState" Hidden="true" />
+      <Field Name="_deleteReference" Hidden="true" />
+      <Field Name="_pAlarmDeregistrationCommand" Hidden="true" />
+      <Field Name="_pAlarmRegistrationCommand" Hidden="true" />
+      <Method Name="~AlarmComponent" Hidden="true" />
+      <Method Name="AlarmComponent" Hidden="true" />
       <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
       <Method Name="DebugPrint" Hidden="true" />
       <Method Name="deinitializeRegistrationData" Hidden="true" />
+      <Method Name="deregisterAlarm" Hidden="true" />
       <Method Name="getDeleteReference" Hidden="true" />
       <Method Name="initializeRegistrationData" Hidden="true" />
+      <Method Name="registerAlarm" Hidden="true" />
       <Method Name="setDeleteReference" Hidden="true" />
-      <Method Name="triggerAlarm" Hidden="true" />
     </Members>
-    <Compartments>
-      <Compartment Name="Fields" Collapsed="true" />
-      <Compartment Name="Methods" Collapsed="true" />
-    </Compartments>
     <TypeIdentifier>
       <HashCode>AAAAAEAAgEAQEgUABAAAAKAACCABAAAQAAAggECBAAI=</HashCode>
       <FileName>Wraith Engine\src\AlarmComponent.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="InputComponent">
-    <Position X="62.75" Y="22.75" Width="2" />
+    <Position X="62.75" Y="22.75" Width="2.5" />
     <Members>
+      <Field Name="_registeredInputKeys" Hidden="true" />
+      <Method Name="~InputComponent" Hidden="true" />
       <Method Name="createRegistrationData" Hidden="true" />
       <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
       <Method Name="DebugPrint" Hidden="true" />
       <Method Name="deinitializeRegistrationData" Hidden="true" />
+      <Method Name="deregisterKey" Hidden="true" />
       <Method Name="getKeyboardDeleteReference" Hidden="true" />
       <Method Name="getRegistrationData" Hidden="true" />
       <Method Name="getRegistrationDataReference" Hidden="true" />
       <Method Name="getSingleKeyDeleteReference" Hidden="true" />
+      <Method Name="InputComponent" Hidden="true" />
       <Method Name="isIteratorValid" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+      <Method Name="registerKey" Hidden="true" />
       <Method Name="setKeyboardDeleteReference" Hidden="true" />
       <Method Name="setSingleKeyDeleteReference" Hidden="true" />
       <Method Name="tryToFind" Hidden="true" />
     </Members>
-    <Compartments>
-      <Compartment Name="Fields" Collapsed="true" />
-      <Compartment Name="Methods" Collapsed="true" />
-    </Compartments>
     <NestedTypes>
       <Struct Name="InputComponent::RegistrationData" Collapsed="true">
         <TypeIdentifier>
@@ -2183,14 +2161,20 @@
     </TypeIdentifier>
   </Class>
   <Class Name="CollisionComponent">
-    <Position X="65" Y="22.75" Width="2.5" />
+    <Position X="65.5" Y="22.75" Width="2.5" />
     <Members>
+      <Field Name="_deleteReference" Hidden="true" />
+      <Field Name="_myCollisionTypeID" Hidden="true" />
+      <Field Name="_pBSphere" Hidden="true" />
       <Field Name="_pCollisionDeregisterCommand" Hidden="true" />
       <Field Name="_pCollisionRegisterCommand" Hidden="true" />
+      <Field Name="_terrainCollisionCallback" Hidden="true" />
+      <Method Name="~CollisionComponent" Hidden="true" />
+      <Method Name="CollisionComponent" Hidden="true" />
+      <Method Name="deregisterFromScene" Hidden="true" />
+      <Method Name="registerToScene" Hidden="true" />
     </Members>
     <Compartments>
-      <Compartment Name="Fields" Collapsed="true" />
-      <Compartment Name="Methods" Collapsed="true" />
       <Compartment Name="Nested Types" Collapsed="false" />
     </Compartments>
     <AssociationLine Name="_pCollisionVolume" Type="CollisionVolume">
@@ -2200,8 +2184,8 @@
     </AssociationLine>
     <AssociationLine Name="_currentRegistrationState" Type="RegistrationState" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="66.25" Y="22.75" />
-        <Point X="66.25" Y="22.375" />
+        <Point X="66.75" Y="22.75" />
+        <Point X="66.75" Y="22.375" />
         <Point X="80.406" Y="22.375" />
         <Point X="80.406" Y="23.5" />
       </Path>
@@ -2220,7 +2204,7 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="CollisionComponentAttorney">
-    <Position X="65.5" Y="16.5" Width="2.75" />
+    <Position X="65.5" Y="16" Width="2.75" />
     <Members>
       <Method Name="~CollisionComponentAttorney" Hidden="true" />
       <Method Name="CollisionComponentAttorney" Hidden="true" />
@@ -2242,7 +2226,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="UpdateComponentAttorney">
-    <Position X="54.5" Y="17" Width="2.5" />
+    <Position X="54.5" Y="16" Width="2.5" />
     <Members>
       <Method Name="~UpdateComponentAttorney" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
@@ -2298,7 +2282,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="DrawComponentAttorney">
-    <Position X="57.5" Y="16" Width="2.25" />
+    <Position X="57.25" Y="16" Width="2.5" />
     <Members>
       <Method Name="~DrawComponentAttorney" Hidden="true" />
       <Method Name="DrawComponentAttorney" Hidden="true" />
@@ -2414,6 +2398,38 @@
     <TypeIdentifier>
       <HashCode>AAAAEAAAAAAAAAAAIQAAAAgAEAAAAAAQAACgQAAAABA=</HashCode>
       <FileName>Wraith Engine\src\AlarmManager.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InputComponentAttorney">
+    <Position X="62.75" Y="16" Width="2.5" />
+    <Members>
+      <Method Name="~InputComponentAttorney" Hidden="true" />
+      <Method Name="InputComponentAttorney" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="InputComponentAttorney::InputAccess">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponentAttorney.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="InputComponentAttorney::RegistrationAccess">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponentAttorney.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="InputComponentAttorney::FieldAccess">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\InputComponentAttorney.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
+      <FileName>Wraith Engine\src\InputComponentAttorney.h</FileName>
     </TypeIdentifier>
   </Class>
   <Struct Name="AABBCell">

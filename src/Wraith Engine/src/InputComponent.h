@@ -17,7 +17,7 @@ class KeyDeregistrationCommand;
 
 class InputComponent : public GameComponent
 {
-	friend class InputableAttorney;
+	friend class InputComponentAttorney;
 
 	using KeyPressedCallback = std::function<void(AZUL_KEY)>;
 	using KeyReleasedCallback = std::function<void(AZUL_KEY)>;

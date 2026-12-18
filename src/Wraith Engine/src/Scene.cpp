@@ -141,7 +141,7 @@ void Scene::deregisterEntity(AlarmComponent* pAlarmComponent)
 	_alarmManager.deregisterAlarm(pAlarmComponent);
 }
 
-// ---> Inputable
+// ---> InputComponent
 void Scene::registerEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
 	_keyboardEventManager.registerEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);

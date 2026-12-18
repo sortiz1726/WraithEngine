@@ -1,12 +1,12 @@
-#ifndef _RegistrationState
-#define _RegistrationState
+#ifndef WRAITH_REGISTRATION_STATE_H
+#define WRAITH_REGISTRATION_STATE_H
 
 /**********************************************************************************************//**
  * <summary> Values that represent registration states.</summary>
  *	\ingroup GAMEOBJECT_INTERNALS
  *	
  * <remarks> Internally used ONLY by GameObject, UpdateComponent, DrawComponent, 
- * 			 AlarmComponent, Inputable, and Colliable. </remarks>
+ * 			 AlarmComponent, InputComponent, and CollisionComponent. </remarks>
  **************************************************************************************************/
 enum class RegistrationState
 {
@@ -16,4 +16,4 @@ enum class RegistrationState
 	PENDING_DEREGISTRATION
 };
 
-#endif // !_RegistrationState
+#endif // !WRAITH_REGISTRATION_STATE_H

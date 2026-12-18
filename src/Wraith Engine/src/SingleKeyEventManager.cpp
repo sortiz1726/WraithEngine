@@ -1,5 +1,5 @@
 #include "SingleKeyEventManager.h"
-#include "InputableAttorney.h"
+#include "InputComponentAttorney.h"
 
 SingleKeyEventManager::SingleKeyEventManager(AZUL_KEY key)
 	: _key(key),
@@ -27,12 +27,12 @@ void SingleKeyEventManager::registerEntity(InputComponent* pInputComponent, Inpu
 		deleteReference = _registeredKeyReleaseEntites.insert(_registeredKeyReleaseEntites.end(), pInputComponent);
 		break;
 	}
-	InputableAttorney::FieldAccess::SetSingleKeyDeleteRerefence(pInputComponent, deleteReference, _key, inputEvent);
+	InputComponentAttorney::FieldAccess::SetSingleKeyDeleteRerefence(pInputComponent, deleteReference, _key, inputEvent);
 }
 
 void SingleKeyEventManager::deregisterEntity(InputComponent* pInputComponent, InputEvent inputEvent)
 {
-	StorageListReference deleteRefereence = InputableAttorney::FieldAccess::GetSingleKeyDeleteRerefence(pInputComponent, _key, inputEvent);
+	StorageListReference deleteRefereence = InputComponentAttorney::FieldAccess::GetSingleKeyDeleteRerefence(pInputComponent, _key, inputEvent);
 	switch (inputEvent)
 	{
 	case InputEvent::KEY_PRESS:
@@ -76,7 +76,7 @@ void SingleKeyEventManager::processKeyPressedEntities()
 {
 	for (InputComponent* pInputComponent : _registeredKeyPressEntites)
 	{
-		InputableAttorney::InputAccess::KeyPressed(pInputComponent, _key);
+		InputComponentAttorney::InputAccess::KeyPressed(pInputComponent, _key);
 	}
 }
 
@@ -89,6 +89,6 @@ void SingleKeyEventManager::processKeyReleasedEntities()
 {
 	for (InputComponent* pInputComponent : _registeredKeyReleaseEntites)
 	{
-		InputableAttorney::InputAccess::KeyReleased(pInputComponent, _key);
+		InputComponentAttorney::InputAccess::KeyReleased(pInputComponent, _key);
 	}
 }

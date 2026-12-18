@@ -270,7 +270,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\SpriteFontManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\TerrainObjectManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\TextureManager.h" />
-    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\GameObject.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\Scenes\Scene.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\Scenes\SceneManager.h" />
@@ -330,7 +329,7 @@
     <ClInclude Include="Wraith Engine\src\GameObjectExitCommand.h" />
     <ClInclude Include="Wraith Engine\src\TypeID.h" />
     <ClInclude Include="Wraith Engine\src\ImageManagerAttorney.h" />
-    <ClInclude Include="Wraith Engine\src\InputableAttorney.h" />
+    <ClInclude Include="Wraith Engine\src\InputComponentAttorney.h" />
     <ClInclude Include="Wraith Engine\src\InputComponent.h" />
     <ClInclude Include="Wraith Engine\src\KeyboardEventManager.h" />
     <ClInclude Include="Wraith Engine\src\KeyDeregistrationCommand.h" />

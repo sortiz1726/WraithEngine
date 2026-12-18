@@ -1,6 +1,6 @@
 #include "KeyboardEventManager.h"
 #include "SingleKeyEventManager.h"
-#include "InputableAttorney.h"
+#include "InputComponentAttorney.h"
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Manager Deletion
@@ -28,13 +28,13 @@ void KeyboardEventManager::registerEntityWithKeyAndKeyEvent(InputComponent* pInp
 {
 	StorageMapReference mapReference = tryToFind(key);
 	SingleKeyEventManager* pSingleKey = mapReference->second;
-	InputableAttorney::FieldAccess::SetKeyboardDeleteRerefence(pInputComponent, mapReference, key, inputEvent);
+	InputComponentAttorney::FieldAccess::SetKeyboardDeleteReference(pInputComponent, mapReference, key, inputEvent);
 	pSingleKey->registerEntity(pInputComponent, inputEvent);
 }
 
 void KeyboardEventManager::deregisterEntityWithKeyAndKeyEvent(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
-	StorageMapReference mapReference = InputableAttorney::FieldAccess::GetKeyboardDeleteRerefence(pInputComponent, key, inputEvent);
+	StorageMapReference mapReference = InputComponentAttorney::FieldAccess::GetKeyboardDeleteReference(pInputComponent, key, inputEvent);
 	SingleKeyEventManager* pSingleKey = mapReference->second;
 	pSingleKey->deregisterEntity(pInputComponent, inputEvent);
 }
