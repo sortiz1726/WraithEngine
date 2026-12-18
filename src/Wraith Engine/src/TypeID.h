@@ -1,9 +1,9 @@
-#ifndef _TypeID
-#define _TypeID
+#ifndef WRAITH_TYPE_ID_H
+#define WRAITH_TYPE_ID_H
 
 namespace WraithTypes
 { 
 	using TypeID = int;
 }
 
-#endif // !_TypeID
+#endif // !WRAITH_TYPE_ID_H

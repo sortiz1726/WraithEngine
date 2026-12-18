@@ -1200,12 +1200,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\GameObject.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Includes</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\RegistrationStates.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\TypeID.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\include\WraithEngine\Scenes\Scene.h">
       <Filter>Application\Wraith Engine\Entities\Scene\Includes</Filter>
     </ClInclude>
@@ -1253,6 +1247,12 @@
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\KeyRegistrationCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\TypeID.h">
+      <Filter>Application\Wraith Engine\Wraith</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\RegistrationStates.h">
+      <Filter>Application\Wraith Engine\Wraith</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
