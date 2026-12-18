@@ -115,12 +115,6 @@
     <Filter Include="Application\Wraith Engine\Managers\Assets">
       <UniqueIdentifier>{69b0e285-cb4f-447a-bf0d-b1d8b6b09ad0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object">
-      <UniqueIdentifier>{580ed7fb-46aa-4e44-b8e0-a4f456fa219b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Input">
-      <UniqueIdentifier>{768ab567-fa6d-4247-9013-08eb34c40eac}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Managers\Game">
       <UniqueIdentifier>{fe3a7cd4-7827-4afb-9bda-1df1fb549308}</UniqueIdentifier>
     </Filter>
@@ -148,18 +142,6 @@
     <Filter Include="Application\Wraith Engine\Managers\Assets\Texture Manager">
       <UniqueIdentifier>{d2d8c7db-f172-4b03-8a35-dafa30c9ff62}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Update">
-      <UniqueIdentifier>{d06fb1a9-a774-45f5-afc3-1fc46be98bde}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Draw">
-      <UniqueIdentifier>{55f1467c-e923-48d1-928a-5dc8995d11fa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Alarm">
-      <UniqueIdentifier>{53efcc06-4bf6-4aec-8b26-f6da4adc36c9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Collision">
-      <UniqueIdentifier>{b8f248fc-5094-41b1-9347-1320819bd064}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Managers\Assets\Image Manager\Attorney">
       <UniqueIdentifier>{a2e2eb9c-687f-41a9-9448-d7aa463e1240}</UniqueIdentifier>
     </Filter>
@@ -174,12 +156,6 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Managers\Assets\Texture Manager\Attorney">
       <UniqueIdentifier>{b1751fb8-3eaa-4fa0-82f7-0c5bc85892fd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Input\Keyboard">
-      <UniqueIdentifier>{b47cbf61-a24f-4e55-8763-cae0358477c7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Input\Keyboard\Single Key">
-      <UniqueIdentifier>{5eae5c77-5c1d-42de-b37a-ae9a0f0de9d8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Application\Wraith Engine\Managers\Game\Camera Manager\Attorney">
       <UniqueIdentifier>{e68fe158-1476-4b97-85e9-97138c1e42bc}</UniqueIdentifier>
@@ -213,9 +189,6 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Wraith\Attorney">
       <UniqueIdentifier>{eb6091ab-6d05-470d-9bec-87852d07f709}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Managers\Game Object\Collision\Commands">
-      <UniqueIdentifier>{e5a3dcb0-0400-48e4-8e7d-90340a7d2c00}</UniqueIdentifier>
     </Filter>
     <Filter Include="Application\Wraith Engine\Tools\Triangle">
       <UniqueIdentifier>{e29e4f02-6534-4cae-a707-4fa8b3077c3b}</UniqueIdentifier>
@@ -388,9 +361,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable">
       <UniqueIdentifier>{d28756fc-9953-493d-9f64-bdc448bc397b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Attorney">
-      <UniqueIdentifier>{d5810760-59e5-41b5-a392-b7365fc1d57a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands">
       <UniqueIdentifier>{ab1b1de1-1ba7-4a93-8483-527dd4a72f9e}</UniqueIdentifier>
     </Filter>
@@ -474,6 +444,30 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Commands">
       <UniqueIdentifier>{a51afd57-4b9b-4aa9-ac73-64829ff4e0c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Alarm">
+      <UniqueIdentifier>{53efcc06-4bf6-4aec-8b26-f6da4adc36c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Collision">
+      <UniqueIdentifier>{b8f248fc-5094-41b1-9347-1320819bd064}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Collision\Commands">
+      <UniqueIdentifier>{e5a3dcb0-0400-48e4-8e7d-90340a7d2c00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Draw">
+      <UniqueIdentifier>{55f1467c-e923-48d1-928a-5dc8995d11fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Input">
+      <UniqueIdentifier>{768ab567-fa6d-4247-9013-08eb34c40eac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Input\Keyboard">
+      <UniqueIdentifier>{b47cbf61-a24f-4e55-8763-cae0358477c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Input\Keyboard\Single Key">
+      <UniqueIdentifier>{5eae5c77-5c1d-42de-b37a-ae9a0f0de9d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Managers\Game\Update">
+      <UniqueIdentifier>{d06fb1a9-a774-45f5-afc3-1fc46be98bde}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -688,28 +682,28 @@
       <Filter>Application\Wraith Engine\Managers\Assets\Sprite Font Manager</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\UpdateManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Update</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Update</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\Draw2DManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Draw</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Draw</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\DrawManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Draw</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Draw</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\AlarmableManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Alarm</Filter>
+    <ClInclude Include="Wraith Engine\src\AlarmManager.h">
+      <Filter>Application\Wraith Engine\Managers\Game\Alarm</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionDispatch.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollidableGroup.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionDispatchBase.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\GameObjectExitCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Commands</Filter>
@@ -725,15 +719,6 @@
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\UpdateRegistrationCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\AlarmDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\AlarmRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\AlarmableAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Attorney</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\InputableAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Inputable\Attorney</Filter>
@@ -784,10 +769,10 @@
       <Filter>Application\Wraith Engine\Managers\Assets\Texture Manager\Attorney</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\SingleKeyEventManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Input\Keyboard\Single Key</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Input\Keyboard\Single Key</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\KeyboardEventManager.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Input\Keyboard</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Input\Keyboard</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CameraManagerAttorney.h">
       <Filter>Application\Wraith Engine\Managers\Game\Camera Manager\Attorney</Filter>
@@ -1036,13 +1021,13 @@
       <Filter>Application\User Code\Tank Game\Interfaces</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionTestCommand.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionTestPairCommand.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionTestSelfCommand.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base\Attorney</Filter>
@@ -1150,7 +1135,7 @@
       <Filter>Application\Wraith Engine\Managers\Terrain Manager\Null Terrain</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionTestTerrainCommand.h">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\TerrainRectangleArea.h">
       <Filter>Application\Wraith Engine\Entities\Terrain Object\Terrain Rectangle Area</Filter>
@@ -1278,6 +1263,15 @@
     <ClInclude Include="Wraith Engine\src\DrawRegistrationCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\AlarmComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\AlarmDeregistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\AlarmRegistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1349,7 +1343,7 @@
       <Filter>Application\Wraith Engine\Tools\Time Manager</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\UpdateManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Update</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Update</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\Visualizer.cpp">
       <Filter>Application\Wraith Engine\Tools\Visualizer</Filter>
@@ -1358,25 +1352,25 @@
       <Filter>Application\Wraith Engine\Wraith</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\Draw2DManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Draw</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Draw</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\DrawManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Draw</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Draw</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\AlarmableManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Alarm</Filter>
+    <ClCompile Include="Wraith Engine\src\AlarmManager.cpp">
+      <Filter>Application\Wraith Engine\Managers\Game\Alarm</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionDispatch.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollidableGroup.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionDispatchBase.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\GameObjectEntryCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Commands</Filter>
@@ -1389,12 +1383,6 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\UpdateRegistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\KeyDeregistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Inputable\Commands</Filter>
@@ -1427,10 +1415,10 @@
       <Filter>Application\Wraith Engine\Managers\Assets\Sprite Font Manager\Attorney</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\SingleKeyEventManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Input\Keyboard\Single Key</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Input\Keyboard\Single Key</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\KeyboardEventManager.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Input\Keyboard</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Input\Keyboard</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\SceneChangeNullCommand.cpp">
       <Filter>Application\Wraith Engine\Managers\Game\Scene Manager\Commands</Filter>
@@ -1661,13 +1649,13 @@
       <Filter>Application\User Code\Tank Game\Controllers\Game Controller\Strategies</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionTestCommand.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionTestPairCommand.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionTestSelfCommand.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeAttorney.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base\Attorney</Filter>
@@ -1772,7 +1760,7 @@
       <Filter>Application\Wraith Engine\Managers\Terrain Manager\Null Terrain</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionTestTerrainCommand.cpp">
-      <Filter>Application\Wraith Engine\Managers\Game Object\Collision\Commands</Filter>
+      <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\TerrainRectangleArea.cpp">
       <Filter>Application\Wraith Engine\Entities\Terrain Object\Terrain Rectangle Area</Filter>
@@ -1877,6 +1865,12 @@
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\DrawRegistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClCompile>
   </ItemGroup>

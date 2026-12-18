@@ -2,7 +2,7 @@
 #define _AlarmDeregistrationCommand
 
 #include "SceneRegistrationCommand.h"
-#include "AlarmableManager.h"
+#include "AlarmManager.h"
 
 class AlarmComponent;
 

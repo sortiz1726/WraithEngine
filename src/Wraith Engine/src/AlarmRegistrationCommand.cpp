@@ -1,5 +1,5 @@
 #include "AlarmRegistrationCommand.h"
-#include "AlarmableAttorney.h"
+#include "AlarmComponentAttorney.h"
 
 AlarmRegistrationCommand::AlarmRegistrationCommand(AlarmComponent* pAlarmComponent)
 	: _pAlarmComponent(pAlarmComponent),
@@ -16,5 +16,5 @@ void AlarmRegistrationCommand::setTimeDelay(const float timeDelay)
 
 void AlarmRegistrationCommand::execute()
 {
-	AlarmableAttorney::RegistrationAccess::RegisterAlarm(_pAlarmComponent, _timeDelay);
+	AlarmComponentAttorney::RegistrationAccess::RegisterAlarm(_pAlarmComponent, _timeDelay);
 }

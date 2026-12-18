@@ -288,8 +288,8 @@
     <ClInclude Include="Wraith Engine\MemTracker\ProjectSettings.h" />
     <ClInclude Include="Wraith Engine\src\AABBCell.h" />
     <ClInclude Include="Wraith Engine\src\AABBCellIndex.h" />
-    <ClInclude Include="Wraith Engine\src\AlarmableAttorney.h" />
-    <ClInclude Include="Wraith Engine\src\AlarmableManager.h" />
+    <ClInclude Include="Wraith Engine\src\AlarmComponentAttorney.h" />
+    <ClInclude Include="Wraith Engine\src\AlarmManager.h" />
     <ClInclude Include="Wraith Engine\src\AlarmComponent.h" />
     <ClInclude Include="Wraith Engine\src\AlarmDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\AlarmRegistrationCommand.h" />
@@ -487,7 +487,7 @@
     <ClCompile Include="User Code\Tank Game\UI\Reticle.cpp" />
     <ClCompile Include="Wraith Engine\src\AABBCell.cpp" />
     <ClCompile Include="Wraith Engine\src\AABBCellIndex.cpp" />
-    <ClCompile Include="Wraith Engine\src\AlarmableManager.cpp" />
+    <ClCompile Include="Wraith Engine\src\AlarmManager.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp" />

@@ -1,5 +1,5 @@
-#ifndef _Scene
-#define _Scene
+#ifndef WRAITH_SCENE_H
+#define WRAITH_SCENE_H
 
 #include <string>
 
@@ -8,7 +8,7 @@
 #include "SceneRegistrationBroker.h"
 #include "UpdateManager.h"
 #include "DrawManager.h"
-#include "AlarmableManager.h"
+#include "AlarmManager.h"
 #include "KeyboardEventManager.h"
 #include "CollisionManager.h"
 #include "TerrainManager.h"
@@ -245,13 +245,13 @@ private:
 	SceneRegistrationBroker _sceneRegistrationBroker;
 	UpdateManager _updateManager;
 	DrawManager _drawManager;
-	AlarmableManager _alarmableManager;
+	AlarmManager _alarmManager;
 	KeyboardEventManager _keyboardEventManager;
 	CollisionManager _collisionManager;
 	TerrainManager _terrainManager;
 };
 
-#endif // !_Scene
+#endif // !WRAITH_SCENE_H
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Scene Comment Template

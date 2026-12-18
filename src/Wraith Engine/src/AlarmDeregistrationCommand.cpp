@@ -1,5 +1,5 @@
 #include "AlarmDeregistrationCommand.h"
-#include "AlarmableAttorney.h"
+#include "AlarmComponentAttorney.h"
 
 AlarmDeregistrationCommand::AlarmDeregistrationCommand(AlarmComponent* pAlarmComponent)
 	: _pAlarmComponent(pAlarmComponent)
@@ -9,5 +9,5 @@ AlarmDeregistrationCommand::AlarmDeregistrationCommand(AlarmComponent* pAlarmCom
 
 void AlarmDeregistrationCommand::execute()
 {
-	AlarmableAttorney::RegistrationAccess::DeregisterAlarm(_pAlarmComponent);
+	AlarmComponentAttorney::RegistrationAccess::DeregisterAlarm(_pAlarmComponent);
 }

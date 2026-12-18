@@ -88,12 +88,12 @@ float AlarmComponent::getTimeLeftForAlarm() const
 //-----------------------------------------------------------------------------------------------------------------------------
 // Setter/Getter Terminate Reference
 //-----------------------------------------------------------------------------------------------------------------------------
-void AlarmComponent::setDeleteReference(const AlarmableManager::TimeLineReference& deleteReference)
+void AlarmComponent::setDeleteReference(const AlarmManager::TimeLineReference& deleteReference)
 {
 	_deleteReference = deleteReference;
 }
 
-AlarmableManager::TimeLineReference AlarmComponent::getDeleteReference() const
+AlarmManager::TimeLineReference AlarmComponent::getDeleteReference() const
 {
 	return _deleteReference;
 }

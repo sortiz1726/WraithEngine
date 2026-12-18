@@ -5,7 +5,7 @@
 
 #include <functional>
 
-#include "AlarmableManager.h"
+#include "AlarmManager.h"
 #include "RegistrationStates.h"
 
 class AlarmRegistrationCommand;
@@ -13,7 +13,7 @@ class AlarmDeregistrationCommand;
 
 class AlarmComponent : public GameComponent
 {
-	friend class AlarmableAttorney;
+	friend class AlarmComponentAttorney;
 
 	using AlarmCallback = std::function<void()>;
 
@@ -87,15 +87,15 @@ private:
 	void deregisterAlarm();
 
 	/**********************************************************************************************//**
-	 * <summary> Trigger a alarm. Used only by the AlarmableManager</summary>
+	 * <summary> Trigger a alarm. Used only by the AlarmManager</summary>
 	 *
 	 * <remarks> </remarks>
 	 **************************************************************************************************/
 	void triggerAlarm();
 
 	// Setters/Getters
-	void setDeleteReference(const AlarmableManager::TimeLineReference&);
-	AlarmableManager::TimeLineReference getDeleteReference() const;
+	void setDeleteReference(const AlarmManager::TimeLineReference&);
+	AlarmManager::TimeLineReference getDeleteReference() const;
 
 	// ---> Initialize/Deinitialize helpers
 	void initializeRegistrationData();
@@ -104,7 +104,7 @@ private:
 private:
 	AlarmCallback _callback;
 
-	AlarmableManager::TimeLineReference _deleteReference;
+	AlarmManager::TimeLineReference _deleteReference;
 
 	AlarmRegistrationCommand* _pAlarmRegistrationCommand;
 	AlarmDeregistrationCommand* _pAlarmDeregistrationCommand;

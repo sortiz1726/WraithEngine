@@ -20,7 +20,7 @@ void Scene::update()
 
 	_keyboardEventManager.processKeyEvents();
 
-	_alarmableManager.processAlarms();
+	_alarmManager.processAlarms();
 
 	_collisionManager.processCollisions();
 
@@ -130,15 +130,15 @@ void Scene::deregister2DEntity(DrawComponent* pDrawComponent)
 	_drawManager.deregister2DEntity(pDrawComponent);
 }
 
-// ---> Alarmable
+// ---> AlarmComponent
 void Scene::registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay)
 {
-	_alarmableManager.registerAlarmWithDelayTime(pAlarmComponent, timeDelay);
+	_alarmManager.registerAlarmWithDelayTime(pAlarmComponent, timeDelay);
 }
 
 void Scene::deregisterEntity(AlarmComponent* pAlarmComponent)
 {
-	_alarmableManager.deregisterAlarm(pAlarmComponent);
+	_alarmManager.deregisterAlarm(pAlarmComponent);
 }
 
 // ---> Inputable
