@@ -12,9 +12,9 @@ CollisionManager::CollisionManager()
 {
 	_collisionGroups.resize(CollisionManager::MAX_GROUP_SIZE, nullptr);
 
-	for (CollisionGroup*& pCollidableGroups : _collisionGroups)
+	for (CollisionGroup*& pCollisionGroups : _collisionGroups)
 	{
-		pCollidableGroups = new CollisionGroup();
+		pCollisionGroups = new CollisionGroup();
 	}
 }
 
@@ -29,9 +29,9 @@ CollisionManager::~CollisionManager()
 
 void CollisionManager::deinitializeCollisionGroups()
 {
-	for (CollisionGroup* pCollidableGroup : _collisionGroups)
+	for (CollisionGroup* pCollisionGroup : _collisionGroups)
 	{
-		delete pCollidableGroup;
+		delete pCollisionGroup;
 	}
 	_collisionGroups.clear();
 }
@@ -51,9 +51,9 @@ void CollisionManager::deinitializeCollisionTestCommands()
 void CollisionManager::processCollisions()
 {
 	// First update all group AABBs before...
-	for (CollisionGroup* pCollidableGroup : _collisionGroups)
+	for (CollisionGroup* pCollisionGroup : _collisionGroups)
 	{
-		pCollidableGroup->updateGroupAABB();
+		pCollisionGroup->updateGroupAABB();
 	}
 
 	// Executing the commands to test the collision

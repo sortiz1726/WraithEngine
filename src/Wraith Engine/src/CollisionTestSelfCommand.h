@@ -1,5 +1,5 @@
-#ifndef _CollisionTestSelfCommand
-#define _CollisionTestSelfCommand
+#ifndef WRAITH_COLLISION_TEST_SELF_COMMAND_H
+#define WRAITH_COLLISION_TEST_SELF_COMMAND_H
 
 #include "CollisionTestCommand.h"
 
@@ -27,15 +27,15 @@ private:
 	// Execute helpers
 	void testCollisionGroup(CollisionGroup*) const;
 
-	void testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
-	void testCollidablesCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollisionBSpheres(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
-	CollisionGroup* _pCollidableGroup;
+	CollisionGroup* _pCollisionGroup;
 	CollisionDispatchBase* _pCollisionDispatch;
 
 };
-#endif // !_CollisionTestSelfCommand
+#endif // !WRAITH_COLLISION_TEST_SELF_COMMAND_H
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // CollisionTestSelfCommand Comment Template

@@ -41,12 +41,12 @@ public:
 	{
 		setGroupForTypeID(classTypeIDLeft);
 		setGroupForTypeID(classTypeIDRight);
-		CollisionGroup* collidablegroup1 = _collisionGroups.at(classTypeIDLeft);
-		CollisionGroup* collidablegroup2 = _collisionGroups.at(classTypeIDRight);
+		CollisionGroup* pCollisionGroupLeft = _collisionGroups.at(classTypeIDLeft);
+		CollisionGroup* pCollisionGroupRight = _collisionGroups.at(classTypeIDRight);
 	
 		CollisionDispatch<UserClass1, UserClass2>* pDispatch = new CollisionDispatch<UserClass1, UserClass2>();
 	
-		_collisionTestCommands.push_back(new CollisionTestPairCommand(collidablegroup1, collidablegroup2, pDispatch));
+		_collisionTestCommands.push_back(new CollisionTestPairCommand(pCollisionGroupLeft, pCollisionGroupRight, pDispatch));
 	}
 
 	/**********************************************************************************************//**
@@ -58,11 +58,11 @@ public:
 	void setCollisionSelf(WraithTypes::TypeID classTypeID)
 	{
 		setGroupForTypeID(classTypeID);
-		CollisionGroup* collidablegroup = _collisionGroups.at(classTypeID);
+		CollisionGroup* pCollisionGroup = _collisionGroups.at(classTypeID);
 	
 		CollisionDispatch<UserClass, UserClass>* pDispatch = new CollisionDispatch<UserClass, UserClass>();
 	
-		_collisionTestCommands.push_back(new CollisionTestSelfCommand(collidablegroup, pDispatch));
+		_collisionTestCommands.push_back(new CollisionTestSelfCommand(pCollisionGroup, pDispatch));
 	}
 
 	/**********************************************************************************************//**
@@ -73,9 +73,9 @@ public:
 	template<class UserClass>
 	void setCollisionTerrain()
 	{
-		CollisionGroup* collidablegroup = _collisionGroups.at(getCollisionTypeID<UserClass>());
+		CollisionGroup* pCollisiongroup = _collisionGroups.at(getCollisionTypeID<UserClass>());
 
-		_collisionTestCommands.push_back(new CollisionTestTerrainCommand(collidablegroup));
+		_collisionTestCommands.push_back(new CollisionTestTerrainCommand(pCollisiongroup));
 	}
 
 	/**********************************************************************************************//**

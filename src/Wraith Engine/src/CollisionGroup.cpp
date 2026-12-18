@@ -46,26 +46,26 @@ void CollisionGroup::updateGroupAABB()
 	if (!_registeredEntities.empty())
 	{
 		CollisionVolumeAABB aabb;
-		StorageReference itCollidable = _registeredEntities.begin();
+		StorageReference itCollisionComponent = _registeredEntities.begin();
 
-		CollisionComponent* pCollisionComponent = *itCollidable;
+		CollisionComponent* pCollisionComponent = *itCollisionComponent;
 
 		aabb.computeData(pCollisionComponent->getBSphere());
 
 		minVertex = aabb.getMinWorldVertex();
 		maxVertex = aabb.getMaxWorldVertex();
 
-		++itCollidable;
+		++itCollisionComponent;
 
-		while (itCollidable != _registeredEntities.end())
+		while (itCollisionComponent != _registeredEntities.end())
 		{
-			pCollisionComponent = *itCollidable;
+			pCollisionComponent = *itCollisionComponent;
 			aabb.computeData(pCollisionComponent->getBSphere());
 
 			minVertex.set(MathTools::Min(aabb.getMinWorldVertex(), minVertex));
 			maxVertex.set(MathTools::Max(aabb.getMaxWorldVertex(), maxVertex));
 
-			++itCollidable;
+			++itCollisionComponent;
 		}
 	}
 

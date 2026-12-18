@@ -19,8 +19,8 @@
 #define CollisionTestTerrainCommand_DEBUG 1
 #endif // !CollisionTestTerrainCommand_DEBUG
 
-CollisionTestTerrainCommand::CollisionTestTerrainCommand(CollisionGroup* pCollidableGroup)
-	: _pCollidableGroup(pCollidableGroup)
+CollisionTestTerrainCommand::CollisionTestTerrainCommand(CollisionGroup* pCollisionGroup)
+	: _pCollisionGroup(pCollisionGroup)
 {}
 
 CollisionTestTerrainCommand::~CollisionTestTerrainCommand()
@@ -31,9 +31,9 @@ CollisionTestTerrainCommand::~CollisionTestTerrainCommand()
 void CollisionTestTerrainCommand::execute()
 {
 #if CollisionTestTerrainCommand_DEBUG
-	debugTestCollisionGroup(_pCollidableGroup);
+	debugTestCollisionGroup(_pCollisionGroup);
 #else
-	testCollisionGroup(_pCollidableGroup);
+	testCollisionGroup(_pCollisionGroup);
 #endif // CollisionTestTerrainCommand_DEBUG
 
 }
@@ -41,10 +41,10 @@ void CollisionTestTerrainCommand::execute()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollisionTestTerrainCommand::testCollisionGroup(CollisionGroup* pCollidableGroup) const
+void CollisionTestTerrainCommand::testCollisionGroup(CollisionGroup* pCollisionGroup) const
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
-	const CollisionGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollisionGroup->getColliderCollection();
 	for (CollisionComponent* pCollisionComponent : collection)
 	{
 		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollisionComponent);
@@ -67,10 +67,10 @@ void CollisionTestTerrainCommand::testCollisionGroup(CollisionGroup* pCollidable
 	}
 }
 
-void CollisionTestTerrainCommand::debugTestCollisionGroup(CollisionGroup* pCollidableGroup) const
+void CollisionTestTerrainCommand::debugTestCollisionGroup(CollisionGroup* pCollisionGroup) const
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
-	const CollisionGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollisionGroup->getColliderCollection();
 
 	for (CollisionComponent* pCollisionComponent : collection)
 	{

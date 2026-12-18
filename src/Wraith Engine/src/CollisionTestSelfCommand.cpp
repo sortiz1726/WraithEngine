@@ -13,8 +13,8 @@
 #define CollisionTestSelfCommand_DEBUG 0
 #endif // !CollisionTestSelfCommand_DEBUG
 
-CollisionTestSelfCommand::CollisionTestSelfCommand(CollisionGroup* pCollidableGroup, CollisionDispatchBase* pCollisionDispatch)
-	: _pCollidableGroup(pCollidableGroup),
+CollisionTestSelfCommand::CollisionTestSelfCommand(CollisionGroup* pCollisionGroup, CollisionDispatchBase* pCollisionDispatch)
+	: _pCollisionGroup(pCollisionGroup),
 	_pCollisionDispatch(pCollisionDispatch)
 {}
 
@@ -25,28 +25,28 @@ CollisionTestSelfCommand::~CollisionTestSelfCommand()
 
 void CollisionTestSelfCommand::execute()
 {
-	testCollisionGroup(_pCollidableGroup);
+	testCollisionGroup(_pCollisionGroup);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollisionTestSelfCommand::testCollisionGroup(CollisionGroup* pCollidableGroup) const
+void CollisionTestSelfCommand::testCollisionGroup(CollisionGroup* pCollisionGroup) const
 {
-	const CollisionGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollisionGroup->getColliderCollection();
 
 	for (auto current = collection.begin(); current != collection.end(); current++)
 	{
 		for (auto afterCurrent = std::next(current); afterCurrent != collection.end(); afterCurrent++)
 		{
-			CollisionComponent* pCollisionComponent_1 = *current;
-			CollisionComponent* pCollisionComponent_2 = *afterCurrent;
-			testCollidablesBSphere(pCollisionComponent_1, pCollisionComponent_2);
+			CollisionComponent* pCollisionComponentLeft = *current;
+			CollisionComponent* pCollisionComponentRight = *afterCurrent;
+			testCollisionBSpheres(pCollisionComponentLeft, pCollisionComponentRight);
 		}
 	}
 }
 
-void CollisionTestSelfCommand::testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const
+void CollisionTestSelfCommand::testCollisionBSpheres(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const
 {
 	const CollisionVolumeBSphere& BSphereLeft = pCollisionComponentLeft->getBSphere();
 	const CollisionVolumeBSphere& BSphereRight = pCollisionComponentRight->getBSphere();
@@ -59,7 +59,7 @@ void CollisionTestSelfCommand::testCollidablesBSphere(CollisionComponent* pColli
 		Visualizer::ShowCollisionVolume(BSphere_2, Colors::Red);
 #endif // CollisionTestSelfCommand_DEBUG
 
-		testCollidablesCollisionVolume(pCollisionComponentLeft, pCollisionComponentRight);
+		testCollisionVolume(pCollisionComponentLeft, pCollisionComponentRight);
 	}
 	else
 	{
@@ -70,17 +70,17 @@ void CollisionTestSelfCommand::testCollidablesBSphere(CollisionComponent* pColli
 	}
 }
 
-void CollisionTestSelfCommand::testCollidablesCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const
+void CollisionTestSelfCommand::testCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const
 {
 	const CollisionVolume& collisionVolumeLeft = pCollsionComponentLeft->getCollisionVolume();
 	const CollisionVolume& collisionVolumeRight = pCollisionComponentRight->getCollisionVolume();
 
-	// If collidables's collision volume 1 collides with collidables's collision volume 2 then..
+	// If collisionVolumeLeft collides with collisionVolumeRight then..
 	if (MathTools::Intersect(collisionVolumeLeft, collisionVolumeRight))
 	{
 #if CollisionTestSelfCommand_DEBUG
-		Visualizer::ShowCollisionVolume(collisionVolume_1, Colors::Red);
-		Visualizer::ShowCollisionVolume(collisionVolume_2, Colors::Red);
+		Visualizer::ShowCollisionVolume(collisionVolumeLeft, Colors::Red);
+		Visualizer::ShowCollisionVolume(collisionVolumeRight, Colors::Red);
 #endif // CollisionTestSelfCommand_DEBUG
 
 		_pCollisionDispatch->processCallBacks(pCollsionComponentLeft, pCollisionComponentRight);
@@ -88,8 +88,8 @@ void CollisionTestSelfCommand::testCollidablesCollisionVolume(CollisionComponent
 	else
 	{
 #if CollisionTestSelfCommand_DEBUG
-		Visualizer::ShowCollisionVolume(collisionVolume_1);
-		Visualizer::ShowCollisionVolume(collisionVolume_2);
+		Visualizer::ShowCollisionVolume(collisionVolumeLeft);
+		Visualizer::ShowCollisionVolume(collisionVolumeRight);
 #endif // CollisionTestSelfCommand_DEBUG
 	}
 }

@@ -201,43 +201,36 @@
   <Class Name="CollisionTestPairCommand">
     <Position X="6.5" Y="13.5" Width="2.5" />
     <Members>
-      <Field Name="_pCollidableGroup_1" Hidden="true" />
-      <Field Name="_pCollidableGroup_2" Hidden="true" />
       <Field Name="_pCollisionDispatch" Hidden="true" />
       <Method Name="~CollisionTestPairCommand" Hidden="true" />
       <Method Name="CollisionTestPairCommand" Hidden="true" />
       <Method Name="execute" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
-      <Method Name="testCollidableAgainstCollisionGroup" Hidden="true" />
-      <Method Name="testCollidablesBSphere" Hidden="true" />
       <Method Name="testCollisionGroups" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAQMAAAQAAEAAAAEAAEAAAQAAAAAACAAAAgAEAAAAA=</HashCode>
+      <HashCode>AAhQAAAAAAAMAAAAAAAEgAAQAAAAAAAAAAggAEAAAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestPairCommand.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CollisionTestSelfCommand">
     <Position X="4.25" Y="13.5" Width="2" />
     <Members>
-      <Field Name="_pCollidableGroup" Hidden="true" />
       <Field Name="_pCollisionDispatch" Hidden="true" />
       <Method Name="~CollisionTestSelfCommand" Hidden="true" />
       <Method Name="CollisionTestSelfCommand" Hidden="true" />
       <Method Name="execute" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
-      <Method Name="testCollidablesBSphere" Hidden="true" />
       <Method Name="testCollisionGroup" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>EAAAAAAAAAAEAAAAEAAEACIAAAAACACAAAAgAAAAAAA=</HashCode>
+      <HashCode>EAAAAAAAAAAMAAAAAAAEACIAAAAAAAAAAAAgAAAEAAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestSelfCommand.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CollisionTestTerrainCommand">
     <Position X="9.25" Y="13.5" Width="2.25" />
     <Members>
-      <Field Name="_pCollidableGroup" Hidden="true" />
       <Method Name="~CollisionTestTerrainCommand" Hidden="true" />
       <Method Name="CollisionTestTerrainCommand" Hidden="true" />
       <Method Name="debugTestCollisionGroup" Hidden="true" />
@@ -246,7 +239,7 @@
       <Method Name="processCallback" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAABAAAAAQAECAIAAAAACABAAAAgAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAABAAAAAQAECAIAAAAAAABAAAAgAAAAAAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestTerrainCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -342,7 +335,6 @@
       <Method Name="isRegisteredForCollisions" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
       <Method Name="registerToScene" Hidden="true" />
-      <Method Name="setCollidableGroup" Hidden="true" />
       <Method Name="submitCollisionDeregistration" Hidden="true" />
       <Method Name="submitCollisionRegistration" Hidden="true" />
     </Members>
@@ -350,7 +342,7 @@
       <Compartment Name="Nested Types" Collapsed="false" />
     </Compartments>
     <TypeIdentifier>
-      <HashCode>ggAICEAAgMAIgAgBIQAAACAgAgAIQACAAAAgAEQAIIA=</HashCode>
+      <HashCode>ggAICEAAgMAIgAgBIAAAACAgAgCIQACAAAAgAEQAIIA=</HashCode>
       <FileName>Wraith Engine\src\CollisionComponent.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>

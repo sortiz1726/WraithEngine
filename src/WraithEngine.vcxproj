@@ -271,6 +271,7 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\TerrainObjectManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\TextureManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\GameObject.h" />
+    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\Scenes\Scene.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\Scenes\SceneManager.h" />
     <ClInclude Include="Wraith Engine\include\WraithEngine\Sprites\Sprite.h" />

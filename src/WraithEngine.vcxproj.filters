@@ -403,9 +403,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Sprites\Sprite String\Private">
       <UniqueIdentifier>{96745bed-cd3c-4c77-ac28-d7de3859ccbd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Commands">
-      <UniqueIdentifier>{a51afd57-4b9b-4aa9-ac73-64829ff4e0c2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Managers\Game\Alarm">
       <UniqueIdentifier>{53efcc06-4bf6-4aec-8b26-f6da4adc36c9}</UniqueIdentifier>
     </Filter>
@@ -448,9 +445,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision\Commands">
       <UniqueIdentifier>{c45bb455-0352-48b1-8b3f-a93dc0f3c570}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Attorney">
-      <UniqueIdentifier>{8099ae99-64c9-4422-98ee-fa5f13536b6b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Update">
       <UniqueIdentifier>{6332ec19-17ef-4222-9985-b52bc93f8de2}</UniqueIdentifier>
     </Filter>
@@ -462,6 +456,18 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands">
       <UniqueIdentifier>{e6f83164-9cae-4780-9329-0e37378c36ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Input">
+      <UniqueIdentifier>{6630717c-7bf0-44dc-a9ea-bc8a988ccaa7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Input\Commands">
+      <UniqueIdentifier>{0e2d2f72-50a1-4682-bbcf-e66fb83a43ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Alarm">
+      <UniqueIdentifier>{30b90d3c-e737-4bf0-bad6-cc63bbe7b633}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Alarm\Commands">
+      <UniqueIdentifier>{a51afd57-4b9b-4aa9-ac73-64829ff4e0c2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -1203,23 +1209,11 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\Sprites\SpriteString.h">
       <Filter>Application\Wraith Engine\Entities\Sprites\Sprite String\Includes</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\AlarmComponentAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\src\AlarmDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Alarm\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\AlarmRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\InputComponentAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\KeyDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\KeyRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Alarm\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\TypeID.h">
       <Filter>Application\Wraith Engine\Wraith</Filter>
@@ -1262,6 +1256,21 @@
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\DrawComponentAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\InputComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\KeyRegistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Input\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\KeyDeregistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Input\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\AlarmComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Alarm</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\include\WraithEngine\GameObject\InputTypes.h">
+      <Filter>Application\Wraith Engine\Wraith</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1795,13 +1804,7 @@
     <ClCompile Include="User Code\Tank Game\Entities\FlatArch.cpp">
       <Filter>Application\User Code\Tank Game\Entities\Environment</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\AlarmComponent.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
-    </ClCompile>
     <ClCompile Include="Wraith Engine\src\GameComponent.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\InputComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\GameObject.cpp">
@@ -1820,16 +1823,10 @@
       <Filter>Application\Wraith Engine\Entities\Sprites\Sprite String\Private</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Alarm\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\AlarmRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\KeyDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\KeyRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Alarm\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision</Filter>
@@ -1863,6 +1860,18 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\DrawRegistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\InputComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\KeyDeregistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Input\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\KeyRegistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Input\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\AlarmComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Alarm</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

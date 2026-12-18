@@ -29,7 +29,7 @@ private:
 	void processCallback(CollisionComponent* pCollisionComponent) const;
 
 private:
-	CollisionGroup* _pCollidableGroup;
+	CollisionGroup* _pCollisionGroup;
 
 };
 #endif // !_CollisionTestTerrainCommand

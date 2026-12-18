@@ -40,7 +40,7 @@
     <Position X="78.906" Y="14.301" Height="1.158" Width="2.623" />
   </Comment>
   <Class Name="ModelManagerAttorney">
-    <Position X="3" Y="4.5" Width="2" />
+    <Position X="2.5" Y="4.5" Width="3" />
     <Members>
       <Method Name="~ModelManagerAttorney" Hidden="true" />
       <Method Name="ModelManagerAttorney" Hidden="true" />
@@ -113,7 +113,7 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="ShaderManagerAttorney">
-    <Position X="6.25" Y="4.5" Width="2" />
+    <Position X="5.75" Y="4.5" Width="3" />
     <Members>
       <Method Name="~ShaderManagerAttorney" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
@@ -188,7 +188,7 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="TextureManagerAttorney">
-    <Position X="9.5" Y="4.5" Width="2" />
+    <Position X="9" Y="4.5" Width="3" />
     <Members>
       <Method Name="~TextureManagerAttorney" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
@@ -881,12 +881,10 @@
       <Method Name="~CollisionTestSelfCommand" Hidden="true" />
       <Method Name="CollisionTestSelfCommand" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
-      <Method Name="testCollidablesBSphere" Hidden="true" />
-      <Method Name="testCollidablesCollisionVolume" Hidden="true" />
       <Method Name="testCollisionGroup" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>EAAAAAAAAAAEAAAAEAAEACIAAAAACACAAAAgAAAAAAA=</HashCode>
+      <HashCode>EAAAAAAAAAAMAAAAAAAEACIAAAAAAAAAAAAgAAAEAAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestSelfCommand.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
@@ -899,9 +897,6 @@
       <Method Name="~CollisionTestPairCommand" Hidden="true" />
       <Method Name="CollisionTestPairCommand" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
-      <Method Name="testCollidableAgainstCollisionGroup" Hidden="true" />
-      <Method Name="testCollidablesBSphere" Hidden="true" />
-      <Method Name="testCollidablesCollisionVolume" Hidden="true" />
       <Method Name="testCollisionGroups" Hidden="true" />
     </Members>
     <AssociationLine Name="_pCollisionDispatch" Type="CollisionDispatchBase">
@@ -910,7 +905,7 @@
       </MemberNameLabel>
     </AssociationLine>
     <TypeIdentifier>
-      <HashCode>AAAQMAAAQAAEAAAAEAAEAAAQAAAAAACAAAAgAEAAAAA=</HashCode>
+      <HashCode>AAhQAAAAAAAMAAAAAAAEgAAQAAAAAAAAAAggAEAAAAA=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestPairCommand.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
@@ -918,7 +913,7 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="CollisionDispatch&lt;UserClass1, UserClass2&gt;">
-    <Position X="33" Y="36.75" Width="3" />
+    <Position X="32.5" Y="36.75" Width="3" />
     <Members>
       <Method Name="~CollisionDispatch" Hidden="true" />
       <Method Name="CollisionDispatch" Hidden="true" />
@@ -926,8 +921,8 @@
     </Members>
     <InheritanceLine Type="CollisionDispatchBase" FixedToPoint="true">
       <Path>
-        <Point X="34.375" Y="35.853" />
-        <Point X="34.375" Y="36.75" />
+        <Point X="33.875" Y="35.853" />
+        <Point X="33.875" Y="36.75" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -936,7 +931,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="CollisionDispatchBase">
-    <Position X="33.5" Y="34.75" Width="1.75" />
+    <Position X="33" Y="34.75" Width="1.75" />
     <Members>
       <Method Name="~CollisionDispatchBase" Hidden="true" />
       <Method Name="CollisionDispatchBase" Hidden="true" />
@@ -1327,7 +1322,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="ImageManagerAttorney">
-    <Position X="12.75" Y="4.5" Width="2" />
+    <Position X="12.25" Y="4.5" Width="3" />
     <Members>
       <Method Name="~ImageManagerAttorney" Hidden="true" />
       <Method Name="ImageManagerAttorney" Hidden="true" />
@@ -1498,7 +1493,7 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="TerrainObjectManager">
-    <Position X="18.5" Y="6.75" Width="1.75" />
+    <Position X="18.25" Y="6.75" Width="2.5" />
     <Members>
       <Method Name="~TerrainObjectManager" Hidden="true" />
       <Field Name="DEBUG_TITLE_MESSAGE" Hidden="true" />
@@ -1589,7 +1584,7 @@
       <Method Name="testCollisionGroup" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAABAAAAAQAECAIAAAAACABAAAAgAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAABAAAAAQAECAIAAAAAAABAAAAgAAAAAAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionTestTerrainCommand.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -1988,29 +1983,6 @@
       <FileName>Wraith Engine\src\RenderPointCommand.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="CollisionGroup">
-    <Position X="33.5" Y="31.25" Width="1.75" />
-    <Compartments>
-      <Compartment Name="Fields" Collapsed="true" />
-      <Compartment Name="Methods" Collapsed="true" />
-    </Compartments>
-    <NestedTypes>
-      <Typedef Name="CollisionGroup::Collection" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-      <Typedef Name="CollisionGroup::StorageReference" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
-    </NestedTypes>
-    <TypeIdentifier>
-      <HashCode>iAIAAAACAAAIAAIAAAAAAACAAAAAAAAAAAAgAECAQAA=</HashCode>
-      <FileName>Wraith Engine\src\CollidableGroup.h</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="UpdateComponent">
     <Position X="54.5" Y="22.75" Width="2.5" />
     <Members>
@@ -2194,7 +2166,7 @@
       </MemberNameLabel>
     </AssociationLine>
     <TypeIdentifier>
-      <HashCode>ggAICEAAgMAIgAgBIQAAACAgAgAIQACAAAAgAEQAIIA=</HashCode>
+      <HashCode>ggAICEAAgMAIgAgBIAAAACAgAgCIQACAAAAgAEQAIIA=</HashCode>
       <FileName>Wraith Engine\src\CollisionComponent.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
@@ -2432,6 +2404,30 @@
       <FileName>Wraith Engine\src\InputComponentAttorney.h</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="CollisionGroup">
+    <Position X="32.75" Y="31" Width="2.5" />
+    <Members>
+      <Method Name="~CollisionGroup" Hidden="true" />
+      <Method Name="CollisionGroup" Hidden="true" />
+      <Method Name="operator=" Hidden="true" />
+    </Members>
+    <NestedTypes>
+      <Typedef Name="CollisionGroup::Collection" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+      <Typedef Name="CollisionGroup::StorageReference" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Wraith Engine\src\CollidableGroup.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>iAIAAAACAAAIAAIAAAAAAACAAAAAAAAAAAAgAECAQAA=</HashCode>
+      <FileName>Wraith Engine\src\CollisionGroup.h</FileName>
+    </TypeIdentifier>
+  </Class>
   <Struct Name="AABBCell">
     <Position X="71.25" Y="16" Width="1.5" />
     <TypeIdentifier>
@@ -2454,7 +2450,7 @@
     </TypeIdentifier>
   </Enum>
   <Enum Name="InputEvent">
-    <Position X="56.5" Y="30.5" Width="1.5" />
+    <Position X="62.75" Y="26.5" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAgAAAA=</HashCode>
       <FileName>Wraith Engine\include\WraithEngine\GameObject\InputTypes.h</FileName>

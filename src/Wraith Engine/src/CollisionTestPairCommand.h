@@ -24,15 +24,15 @@ public:
 
 private:
 	// Execute helpers
-	void testCollisionGroups(CollisionGroup*, CollisionGroup*) const;
+	void testCollisionGroups(CollisionGroup* pCollisionGroupLeft, CollisionGroup* pCollisionGroupRight) const;
 
-	void testCollidableAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollisionGroup* pCollisionGroup) const;
-	void testCollidablesBSphere(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
-	void testCollidablesCollisionVolume(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollisionAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollisionGroup* pCollisionGroup) const;
+	void testCollisionBSpheres(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollisionVolumes(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
-	CollisionGroup* _pCollidableGroup_1;
-	CollisionGroup* _pCollidableGroup_2;
+	CollisionGroup* _pCollisionGroupLeft;
+	CollisionGroup* _pCollisionGroupRight;
 	CollisionDispatchBase* _pCollisionDispatch;
 
 };
