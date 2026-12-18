@@ -98,7 +98,7 @@ void Marker::sceneEntry()
 {
 	_pDrawComponent->submitDrawRegistration();
 
-	_pCollisionComponent->setCollidableGroup<Marker>();
+	_pCollisionComponent->setCollisionGroup<Marker>();
 	_pCollisionComponent->submitCollisionRegistration();
 }
 

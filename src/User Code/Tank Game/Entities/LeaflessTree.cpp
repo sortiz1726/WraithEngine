@@ -57,7 +57,7 @@ void LeaflessTree::initialize(const Vect& position, const Vect& rotation, const 
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pLeaflessTreeGraphicsObject->SetWorld(world);
-	_pCollisionComponent->setCollidableGroup<LeaflessTree>();
+	_pCollisionComponent->setCollisionGroup<LeaflessTree>();
 	_pCollisionComponent->updateCollisionData(_pLeaflessTreeGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();

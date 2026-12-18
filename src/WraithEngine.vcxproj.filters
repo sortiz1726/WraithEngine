@@ -343,9 +343,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Game Component\Includes">
       <UniqueIdentifier>{a7566099-327d-4ca9-aa61-4d2f2b4b1a7a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Attorney">
-      <UniqueIdentifier>{8099ae99-64c9-4422-98ee-fa5f13536b6b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private">
       <UniqueIdentifier>{521b158c-6f99-45f2-ada2-f3cd61becad5}</UniqueIdentifier>
     </Filter>
@@ -354,27 +351,6 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Commands">
       <UniqueIdentifier>{f076a509-987c-46d3-a0f2-3b5d27a69f63}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties">
-      <UniqueIdentifier>{0845869a-4fa0-4026-94e9-85b9c00cf028}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable">
-      <UniqueIdentifier>{ca56a6cf-141c-4a5b-8a65-e40459c6eac3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Commands">
-      <UniqueIdentifier>{75c662e9-972b-4653-8ae3-083517017720}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes">
-      <UniqueIdentifier>{a3659777-bf63-42c6-9d01-29df99ab7fe7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base">
-      <UniqueIdentifier>{6eddab36-60bc-48ae-a51b-f657cf5b860b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base\Attorney">
-      <UniqueIdentifier>{0fd7f3a0-cd51-49f5-87cc-a10f9d9d375b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Collision Volume Octree">
-      <UniqueIdentifier>{28659b8c-962a-45b5-a265-72a10f8ef04c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Includes">
       <UniqueIdentifier>{bd2377f7-d1bc-494e-bd70-b81bbcb45902}</UniqueIdentifier>
@@ -453,6 +429,39 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Managers\Game\Update">
       <UniqueIdentifier>{d06fb1a9-a774-45f5-afc3-1fc46be98bde}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision">
+      <UniqueIdentifier>{2f71ad7f-d7a4-44c3-ab62-d2b33b4c1147}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes">
+      <UniqueIdentifier>{a3659777-bf63-42c6-9d01-29df99ab7fe7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base">
+      <UniqueIdentifier>{6eddab36-60bc-48ae-a51b-f657cf5b860b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base\Attorney">
+      <UniqueIdentifier>{0fd7f3a0-cd51-49f5-87cc-a10f9d9d375b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Collision Volume Octree">
+      <UniqueIdentifier>{28659b8c-962a-45b5-a265-72a10f8ef04c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Collision\Commands">
+      <UniqueIdentifier>{c45bb455-0352-48b1-8b3f-a93dc0f3c570}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Attorney">
+      <UniqueIdentifier>{8099ae99-64c9-4422-98ee-fa5f13536b6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Update">
+      <UniqueIdentifier>{6332ec19-17ef-4222-9985-b52bc93f8de2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Update\Commands">
+      <UniqueIdentifier>{b206109e-85c6-4809-a4ee-c5aa5db46eb9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Draw">
+      <UniqueIdentifier>{4c8ff75e-6e0d-436b-bdc7-7f01bb3b677a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands">
+      <UniqueIdentifier>{e6f83164-9cae-4780-9329-0e37378c36ea}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -681,7 +690,7 @@
     <ClInclude Include="Wraith Engine\src\CollisionDispatch.h">
       <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\CollidableGroup.h">
+    <ClInclude Include="Wraith Engine\src\CollisionGroup.h">
       <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionDispatchBase.h">
@@ -696,23 +705,11 @@
     <ClInclude Include="Wraith Engine\src\GameObjectAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Attorney</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\UpdateDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\UpdateRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\CollisionDeregisterCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\CollisionRegisterCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Commands</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeBSphere.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolume.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\SceneAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Scene\Private\Attorney</Filter>
@@ -1003,10 +1000,10 @@
       <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base\Attorney</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base\Attorney</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeAABB.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\RenderAABBCommandPool.h">
       <Filter>Application\Wraith Engine\Tools\Visualizer\Commands\Pools</Filter>
@@ -1024,7 +1021,7 @@
       <Filter>Application\User Code\Engine Demo</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeOBB.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\RenderOBBCommand.h">
       <Filter>Application\Wraith Engine\Tools\Visualizer\Commands</Filter>
@@ -1039,7 +1036,7 @@
       <Filter>Application\Wraith Engine\Tools\Visualizer\Commands\Pools</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeBoundingBox.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base</Filter>
     </ClInclude>
     <ClInclude Include="User Code\Tank Game\Scenes\MissionFailed.h">
       <Filter>Application\User Code\Tank Game\Scenes\Game Scenes</Filter>
@@ -1081,10 +1078,10 @@
       <Filter>Application\Wraith Engine\Managers\Octree Model Manager</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\CollisionVolumeOctree.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Collision Volume Octree</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Collision Volume Octree</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\OctreeNode.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Collision Volume Octree</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Collision Volume Octree</Filter>
     </ClInclude>
     <ClInclude Include="User Code\Tank Game\Other\DestroyMonitor.h">
       <Filter>Application\User Code\Tank Game\Other\Objectives</Filter>
@@ -1173,12 +1170,6 @@
     <ClInclude Include="Wraith Engine\src\OctreeModelManagerAttorney.h">
       <Filter>Application\Wraith Engine\Managers\Octree Model Manager\Attorney</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\GameComponentAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\CollisionComponentAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\src\AlarmComponent.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Includes</Filter>
     </ClInclude>
@@ -1212,24 +1203,6 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\Sprites\SpriteString.h">
       <Filter>Application\Wraith Engine\Entities\Sprites\Sprite String\Includes</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\UpdateComponentAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\DrawComponentAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\Draw2DDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\Draw2DRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\DrawDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\DrawRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClInclude>
     <ClInclude Include="Wraith Engine\src\AlarmComponentAttorney.h">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
     </ClInclude>
@@ -1253,6 +1226,42 @@
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\RegistrationStates.h">
       <Filter>Application\Wraith Engine\Wraith</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\CollisionDeregisterCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\CollisionRegisterCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\CollisionComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\UpdateRegistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Update\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\UpdateDeregistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Update\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\UpdateComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Update</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\GameComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\Draw2DDeregistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\Draw2DRegistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\DrawDeregistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\DrawRegistrationCommand.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Wraith Engine\src\DrawComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1348,7 +1357,7 @@
     <ClCompile Include="Wraith Engine\src\CollisionDispatch.cpp">
       <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\CollidableGroup.cpp">
+    <ClCompile Include="Wraith Engine\src\CollisionGroup.cpp">
       <Filter>Application\Wraith Engine\Managers\Game\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionDispatchBase.cpp">
@@ -1360,23 +1369,11 @@
     <ClCompile Include="Wraith Engine\src\GameObjectExitCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Commands</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\UpdateDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\UpdateRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\CollisionDeregisterCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\CollisionRegisterCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Commands</Filter>
-    </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeBSphere.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolume.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\SceneRegistrationBroker.cpp">
       <Filter>Application\Wraith Engine\Entities\Scene\Private\Broker</Filter>
@@ -1634,10 +1631,10 @@
       <Filter>Application\Wraith Engine\Managers\Game\Collision\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeAttorney.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base\Attorney</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base\Attorney</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeAABB.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\RenderAABBCommandPool.cpp">
       <Filter>Application\Wraith Engine\Tools\Visualizer\Commands\Pools</Filter>
@@ -1655,7 +1652,7 @@
       <Filter>Application\User Code\Engine Demo</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeOBB.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\RenderOBBCommand.cpp">
       <Filter>Application\Wraith Engine\Tools\Visualizer\Commands</Filter>
@@ -1670,7 +1667,7 @@
       <Filter>Application\Wraith Engine\Tools\Visualizer\Commands\Pools</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeBoundingBox.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Base</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Base</Filter>
     </ClCompile>
     <ClCompile Include="User Code\Tank Game\Scenes\MissionFailed.cpp">
       <Filter>Application\User Code\Tank Game\Scenes\Game Scenes</Filter>
@@ -1712,10 +1709,10 @@
       <Filter>Application\Wraith Engine\Managers\Octree Model Manager</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\CollisionVolumeOctree.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Collision Volume Octree</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Collision Volume Octree</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\OctreeNode.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Collision Volume Octree</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Collision Volumes\Collision Volume Octree</Filter>
     </ClCompile>
     <ClCompile Include="User Code\Tank Game\Other\DestroyMonitor.cpp">
       <Filter>Application\User Code\Tank Game\Other\Objectives</Filter>
@@ -1801,19 +1798,10 @@
     <ClCompile Include="Wraith Engine\src\AlarmComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\DrawComponent.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
-    </ClCompile>
     <ClCompile Include="Wraith Engine\src\GameComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\InputComponent.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\UpdateComponent.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\GameObject.cpp">
@@ -1831,18 +1819,6 @@
     <ClCompile Include="Wraith Engine\src\SpriteString.cpp">
       <Filter>Application\Wraith Engine\Entities\Sprites\Sprite String\Private</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\Draw2DDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\Draw2DRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\DrawDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
-    <ClCompile Include="Wraith Engine\src\DrawRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
-    </ClCompile>
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClCompile>
@@ -1854,6 +1830,39 @@
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\KeyRegistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\CollisionComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\CollisionDeregisterCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\CollisionRegisterCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Collision\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\UpdateComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Update</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\UpdateDeregistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Update\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\UpdateRegistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Update\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\DrawComponent.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\Draw2DDeregistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\Draw2DRegistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\DrawDeregistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="Wraith Engine\src\DrawRegistrationCommand.cpp">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Draw\Commands</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

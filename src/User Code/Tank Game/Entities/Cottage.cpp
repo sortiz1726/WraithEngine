@@ -65,7 +65,7 @@ void Cottage::initialize(const Vect& position, const Vect& rotation, const Vect&
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pCottageGraphicsObject->SetWorld(world);
-	_pCollisionComponent->setCollidableGroup<Cottage>();
+	_pCollisionComponent->setCollisionGroup<Cottage>();
 	_pCollisionComponent->updateCollisionData(_pCottageGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();

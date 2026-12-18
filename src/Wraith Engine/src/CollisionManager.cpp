@@ -1,5 +1,5 @@
 #include "CollisionManager.h"
-#include "CollidableGroup.h"
+#include "CollisionGroup.h"
 #include "CollisionTestCommand.h"
 #include "CollisionVolumeAABB.h"
 #include "Visualizer.h"

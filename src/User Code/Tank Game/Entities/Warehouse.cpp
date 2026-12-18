@@ -32,7 +32,7 @@ Warehouse::Warehouse()
 	_pWarehouseGraphicsObject->SetWorld(world);
 
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setCollidableGroup<Warehouse>();
+	_pCollisionComponent->setCollisionGroup<Warehouse>();
 	_pCollisionComponent->setColliderModel(_pWarehouseGraphicsObject->getModel(), VolumeType::OBB);
 
 	_pDrawComponent = AddNewComponent<DrawComponent>();

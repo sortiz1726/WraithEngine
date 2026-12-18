@@ -287,7 +287,7 @@ That must be done within a user derived Scene entity in the Scene::initialize().
 		// IMPORTANT: Set collision group here using the class type of the object.
 		// As well as setting the collider model 
 		// and Volume Type (refer to VolumeType)
-		_pCollisionComponent->setCollidableGroup<Tank>();
+		_pCollisionComponent->setCollisionGroup<Tank>();
 		_pCollisionComponent->setColliderModel(_pTankModel, VolumeType::OBB);
 
 		// Submit Registration
@@ -1060,7 +1060,7 @@ Here is an example of how this can be used for debugging collisions.
 
 		// IMPORTANT: Set collision group here using the class type of the object.
 		// Also set collider model
-		_pCollisionComponent->setCollidableGroup<Tank>();
+		_pCollisionComponent->setCollisionGroup<Tank>();
 		_pCollisionComponent->setColliderModel(_pTankModel, VolumeType::OBB);
 
 		// Submit Registration
@@ -1132,7 +1132,7 @@ Here is an example of how this can be used for debugging collisions with </B>Oct
 
 		// IMPORTANT: Set collision group here using the class type of the object.
 		// Also set collider model
-		_pCollisionComponent->setCollidableGroup<WindMill>();
+		_pCollisionComponent->setCollisionGroup<WindMill>();
 		_pCollisionComponent->setColliderModel(_pWindMillModel, VolumeHierarchyType::OCTREE, 4);
 
 		// Submit Registration
@@ -1206,7 +1206,7 @@ Here is another example of how the visualizing the point, line segment, and ray 
 		
 		// IMPORTANT: Set collision group here using the class type of the object.
 		// Also set collider model
-		_pCollisionComponent->setCollidableGroup<Tank>();
+		_pCollisionComponent->setCollisionGroup<Tank>();
 		_pCollisionComponent->setColliderModel(_pTankModel);
 
 		// Submit Registration

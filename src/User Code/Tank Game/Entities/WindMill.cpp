@@ -62,7 +62,7 @@ void WindMill::initialize(const Vect& position, const Vect& rotation, const Vect
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pWindMillGraphicsObject->SetWorld(world);
-	_pCollisionComponent->setCollidableGroup<WindMill>();
+	_pCollisionComponent->setCollisionGroup<WindMill>();
 	_pCollisionComponent->updateCollisionData(_pWindMillGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();

@@ -52,7 +52,7 @@ DebugRegistrationCube::DebugRegistrationCube()
 
 	Trace::out("DebugRegistrationCube: "); 
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setCollidableGroup<DebugRegistrationCube>();
+	_pCollisionComponent->setCollisionGroup<DebugRegistrationCube>();
 
 	_pInputComponent = AddNewComponent<InputComponent>();
 	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
@@ -83,7 +83,7 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setCollidableGroup<DebugRegistrationCube>();
+	_pCollisionComponent->setCollisionGroup<DebugRegistrationCube>();
 	setCanUpdate(true);
 	setCanDraw(true);
 	setCanCollide(true);

@@ -49,7 +49,7 @@ CollisionCar::CollisionCar()
 
 	// Register for collisions
 	_pCollisionComponent = AddNewComponent<CollisionComponent>();
-	_pCollisionComponent->setCollidableGroup<CollisionCar>();
+	_pCollisionComponent->setCollisionGroup<CollisionCar>();
 	// IMPORTANT: set the model for the collider
 	_pCollisionComponent->setColliderModel(_pCarGraphicsObject->getModel(), VolumeType::BSPHERE);
 	_pCollisionComponent->submitCollisionRegistration();

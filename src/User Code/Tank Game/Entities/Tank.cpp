@@ -241,7 +241,7 @@ void Tank::sceneEntry()
 	_pUpdateComponent->submitRegistration();
 	_pDrawComponent->submitDrawRegistration();
 
-	_pCollisionComponent->setCollidableGroup<Tank>();
+	_pCollisionComponent->setCollisionGroup<Tank>();
 	_pCollisionComponent->submitCollisionRegistration();
 }
 

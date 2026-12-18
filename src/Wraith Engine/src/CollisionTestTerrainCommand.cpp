@@ -1,5 +1,5 @@
 #include "CollisionTestTerrainCommand.h"
-#include "CollidableGroup.h"
+#include "CollisionGroup.h"
 #include "CollisionComponent.h"
 #include "Terrain.h"
 #include "TerrainRectangleArea.h"

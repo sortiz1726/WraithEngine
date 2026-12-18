@@ -137,7 +137,7 @@ void Turret::sceneEntry()
 	_pUpdateComponent->submitRegistration();
 	_pDrawComponent->submitDrawRegistration();
 
-	_pCollisionComponent->setCollidableGroup<Turret>();
+	_pCollisionComponent->setCollisionGroup<Turret>();
 	_pCollisionComponent->submitCollisionRegistration();
 
 	_pAlarmComponent->submitRegistration(1.0f);

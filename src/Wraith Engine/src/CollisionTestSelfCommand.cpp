@@ -1,6 +1,6 @@
 #include "CollisionTestSelfCommand.h"
 
-#include "CollidableGroup.h"
+#include "CollisionGroup.h"
 #include "CollisionDispatch.h"
 #include "CollisionComponent.h"
 #include "CollisionVolumeAABB.h"

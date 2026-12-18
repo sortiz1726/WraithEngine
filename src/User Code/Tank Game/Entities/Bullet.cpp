@@ -231,7 +231,7 @@ void Bullet::sceneEntry()
 	_pDrawComponent->submitDrawRegistration();
 	_pAlarmComponent->submitRegistration(Bullet::MAX_LIFESPAN);
 
-	_pCollisionComponent->setCollidableGroup<Bullet>();
+	_pCollisionComponent->setCollisionGroup<Bullet>();
 	_pCollisionComponent->submitCollisionRegistration();
 }
 

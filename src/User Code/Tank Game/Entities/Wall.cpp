@@ -70,7 +70,7 @@ void Wall::initialize(const Vect& position, const Vect& rotation, const Vect& sc
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pWallGraphicsObject->SetWorld(world);
-	_pCollisionComponent->setCollidableGroup<Wall>();
+	_pCollisionComponent->setCollisionGroup<Wall>();
 	_pCollisionComponent->updateCollisionData(_pWallGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();

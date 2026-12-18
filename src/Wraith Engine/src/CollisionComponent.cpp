@@ -1,6 +1,6 @@
 #include "CollisionComponent.h"
 
-#include "CollidableGroup.h"
+#include "CollisionGroup.h"
 #include "CollisionDeregisterCommand.h"
 #include "CollisionManager.h"
 #include "CollisionRegisterCommand.h"

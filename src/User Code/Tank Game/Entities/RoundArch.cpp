@@ -64,7 +64,7 @@ void RoundArch::initialize(const Vect& position, const Vect& rotation, const Vec
 
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pRoundArchGraphicsObject->SetWorld(world);
-	_pCollisionComponent->setCollidableGroup<RoundArch>();
+	_pCollisionComponent->setCollisionGroup<RoundArch>();
 	_pCollisionComponent->updateCollisionData(_pRoundArchGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();

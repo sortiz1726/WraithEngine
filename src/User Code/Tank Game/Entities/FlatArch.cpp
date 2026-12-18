@@ -55,7 +55,7 @@ void FlatArch::initialize(const Vect& position, const Vect& rotation, const Vect
 
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pFlatArchGraphicsObject->SetWorld(world);
-	_pCollisionComponent->setCollidableGroup<FlatArch>();
+	_pCollisionComponent->setCollisionGroup<FlatArch>();
 	_pCollisionComponent->updateCollisionData(_pFlatArchGraphicsObject->getWorld());
 
 	_pDrawComponent->submitDrawRegistration();

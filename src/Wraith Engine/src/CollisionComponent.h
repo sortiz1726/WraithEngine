@@ -5,7 +5,7 @@
 
 #include <functional>
 
-#include "CollidableGroup.h"
+#include "CollisionGroup.h"
 #include "RegistrationStates.h"
 #include "TypeID.h"
 
@@ -135,7 +135,7 @@ public:
 	 * <typeparam name="UserClass"> Type of the user class.</typeparam>
 	 **************************************************************************************************/
 	template<class UserClass>
-	void setCollidableGroup()
+	void setCollisionGroup()
 	{
 		_myCollisionTypeID = UserClass::getClassTypeID<UserClass>();
 	}
