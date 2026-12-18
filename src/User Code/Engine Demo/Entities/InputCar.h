@@ -14,12 +14,15 @@ public:
 	~InputCar();
 
 private:
-	virtual void draw() override;
+	void draw();
 
-	virtual void keyPressed(AZUL_KEY) override;
-	virtual void keyReleased(AZUL_KEY) override;
+	void keyPressed(AZUL_KEY key);
+	void keyReleased(AZUL_KEY key);
 
 private:
+	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
+
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 };
 #endif // !_InputCar

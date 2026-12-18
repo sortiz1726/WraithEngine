@@ -23,6 +23,11 @@
 
 #include "CollisionVolumeBSphere.h"
 
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
+#include "CollisionComponent.h"
+
 const float Tank::MAX_HEALTH = 100.0f;
 const float Tank::MAX_SPEED = 12.0f;
 const int Tank::MAX_BULLET_COUNT = 3;
@@ -38,11 +43,22 @@ Tank::Tank()
 {
 	initializeTankParts();
 	Model* pColliderModel = ModelManager::GetModel("TankBodyHitBox");
-	setColliderModel(pColliderModel, VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setTerrainCollisionCallback([this]() { terrainCollision(); });
+	_pCollisionComponent->setColliderModel(pColliderModel, VolumeType::OBB);
 
 	_cameraPositionOffset.set(Vect(0.0f, 4.0f, -20.0f));
 	_cameraLookAtOffset.set(Vect(0.0f, 1.0f, 1.0f));
 	_pThirdPersonCamera = CameraManager::CreateCamera(_cameraPositionOffset, _cameraLookAtOffset);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update();});
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm1(); });
 }
 
 void Tank::initializeTankParts()
@@ -143,7 +159,7 @@ void Tank::updateTankWorldMatrix()
 	_pTankHull->updateWorldMatrix();
 	_pTankTurret->updateWorldMatrix();
 	_pTankBarrel->updateWorldMatrix();
-	updateCollisionData(getWorldMatrix());
+	_pCollisionComponent->updateCollisionData(getWorldMatrix());
 }
 
 void Tank::updateTankCamera()
@@ -222,26 +238,26 @@ void Tank::sceneEntry()
 {
 	_pController->initialize();
 
-	submitUpdateRegistration();
-	submitDrawRegistration();
+	_pUpdateComponent->submitRegistration();
+	_pDrawComponent->submitDrawRegistration();
 
-	setCollidableGroup<Tank>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollisionGroup<Tank>();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 void Tank::sceneExit()
 {
 	_pController->deinitialize();
 
-	submitUpdateDeregistration();
-	submitDrawDeregistration();
+	_pUpdateComponent->submitDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 
-	if (isRegisteredForAlarm(AlarmID::ALARM_1))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_1);
+		_pAlarmComponent->submitDeregistration();
 	}
 
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 
 	_pRecycleStrategy->recycle(this);
 	//TankFactory::RecycleTank(this);
@@ -326,9 +342,9 @@ void Tank::fireBullet()
 
 void Tank::reloadBullets()
 {
-	if (!isRegisteredForAlarm(AlarmID::ALARM_1))
+	if (!_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmRegistration(3.0f, AlarmID::ALARM_1);
+		_pAlarmComponent->submitRegistration(3.0f);
 		_bulletCount = 0;
 	}
 }

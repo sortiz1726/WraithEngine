@@ -19,14 +19,18 @@ public:
 	void setTimer(float timer);
 
 private:
-	virtual void update() override;
-	virtual void draw() override;
-	virtual void alarm0();
+	void update();
+	void draw();
+	void alarm0();
 
 	void aquirePosition(const Vect& position);
 	void fire();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
+
 	Tank* _pTarget;
 	Vect _targetPosition;
 	GraphicsObject_TextureFlat* _pTargetGraphicsObject;

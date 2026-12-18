@@ -1,6 +1,6 @@
 #include "CollisionTestTerrainCommand.h"
-#include "CollidableGroup.h"
-#include "Collidable.h"
+#include "CollisionGroup.h"
+#include "CollisionComponent.h"
 #include "Terrain.h"
 #include "TerrainRectangleArea.h"
 #include "AABBCell.h"
@@ -19,8 +19,8 @@
 #define CollisionTestTerrainCommand_DEBUG 1
 #endif // !CollisionTestTerrainCommand_DEBUG
 
-CollisionTestTerrainCommand::CollisionTestTerrainCommand(CollidableGroup* pCollidableGroup)
-	: _pCollidableGroup(pCollidableGroup)
+CollisionTestTerrainCommand::CollisionTestTerrainCommand(CollisionGroup* pCollisionGroup)
+	: _pCollisionGroup(pCollisionGroup)
 {}
 
 CollisionTestTerrainCommand::~CollisionTestTerrainCommand()
@@ -31,9 +31,9 @@ CollisionTestTerrainCommand::~CollisionTestTerrainCommand()
 void CollisionTestTerrainCommand::execute()
 {
 #if CollisionTestTerrainCommand_DEBUG
-	debugTestCollisionGroup(_pCollidableGroup);
+	debugTestCollisionGroup(_pCollisionGroup);
 #else
-	testCollisionGroup(_pCollidableGroup);
+	testCollisionGroup(_pCollisionGroup);
 #endif // CollisionTestTerrainCommand_DEBUG
 
 }
@@ -41,14 +41,13 @@ void CollisionTestTerrainCommand::execute()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Execute helpers
 //-----------------------------------------------------------------------------------------------------------------------------
-void CollisionTestTerrainCommand::testCollisionGroup(CollidableGroup* pCollidableGroup) const
+void CollisionTestTerrainCommand::testCollisionGroup(CollisionGroup* pCollisionGroup) const
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
-	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
-
-	for (Collidable* pCollidable : collection)
+	const CollisionGroup::Collection& collection = pCollisionGroup->getColliderCollection();
+	for (CollisionComponent* pCollisionComponent : collection)
 	{
-		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollidable);
+		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollisionComponent);
 
 		for (auto& aabbCell : candidateCells)
 		{
@@ -56,31 +55,31 @@ void CollisionTestTerrainCommand::testCollisionGroup(CollidableGroup* pCollidabl
 			AABB.setMinMaxWorldVertex(aabbCell._minVertex, aabbCell._maxVertex);
 
 			// If BSphere intersects  AABB cell then...
-			if (MathTools::Intersect(pCollidable->getBSphere(), AABB))
+			if (MathTools::Intersect(pCollisionComponent->getBSphere(), AABB))
 			{
 				// If Collision Volume intersects  AABB cell then...
-				if (MathTools::Intersect(pCollidable->getCollisionVolume(), AABB))
+				if (MathTools::Intersect(pCollisionComponent->getCollisionVolume(), AABB))
 				{
-					processCallback(pCollidable);
+					processCallback(pCollisionComponent);
 				}
 			}
 		}
 	}
 }
 
-void CollisionTestTerrainCommand::debugTestCollisionGroup(CollidableGroup* pCollidableGroup) const
+void CollisionTestTerrainCommand::debugTestCollisionGroup(CollisionGroup* pCollisionGroup) const
 {
 	const Terrain* pTerrain = SceneManager::GetCurrentScene()->getTerrain();
-	const CollidableGroup::Collection& collection = pCollidableGroup->getColliderCollection();
+	const CollisionGroup::Collection& collection = pCollisionGroup->getColliderCollection();
 
-	for (Collidable* pCollidable : collection)
+	for (CollisionComponent* pCollisionComponent : collection)
 	{
-		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollidable);
+		TerrainRectangleArea candidateCells = pTerrain->getTerrainRectangleArea(pCollisionComponent);
 		
 		CollisionVolumeAABB DebugAABB;
-		DebugAABB.computeData(pCollidable->getBSphere());
+		DebugAABB.computeData(pCollisionComponent->getBSphere());
 		Visualizer::ShowCollisionVolume(DebugAABB, Colors::Black);
-		Visualizer::ShowCollisionVolume(pCollidable->getBSphere(), Colors::Green);
+		Visualizer::ShowCollisionVolume(pCollisionComponent->getBSphere(), Colors::Green);
 
 		for (auto& aabbCell : candidateCells)
 		{
@@ -89,10 +88,10 @@ void CollisionTestTerrainCommand::debugTestCollisionGroup(CollidableGroup* pColl
 
 			bool doesIntersect = false;
 			// If BSphere intersects  AABB cell then...
-			if (MathTools::Intersect(pCollidable->getBSphere(), AABB))
+			if (MathTools::Intersect(pCollisionComponent->getBSphere(), AABB))
 			{
 				// If Collision Volume intersects  AABB cell then...
-				if (MathTools::Intersect(pCollidable->getCollisionVolume(), AABB))
+				if (MathTools::Intersect(pCollisionComponent->getCollisionVolume(), AABB))
 				{
 					Visualizer::ShowCollisionVolume(AABB, Colors::Green);
 					doesIntersect = true;
@@ -109,13 +108,13 @@ void CollisionTestTerrainCommand::debugTestCollisionGroup(CollidableGroup* pColl
 
 			if (doesIntersect)
 			{
-				processCallback(pCollidable);
+				processCallback(pCollisionComponent);
 			}
 		}
 	}
 }
 
-void CollisionTestTerrainCommand::processCallback(Collidable* pCollidable) const
+void CollisionTestTerrainCommand::processCallback(CollisionComponent* pCollisionComponent) const
 {
-	pCollidable->terrainCollision();
+	pCollisionComponent->terrainCollision();
 }

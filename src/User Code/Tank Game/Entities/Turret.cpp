@@ -14,6 +14,13 @@
 #include "Colors.h"
 #include "MathTools.h"
 
+#include "SceneManager.h"
+#include "Scene.h"
+
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
+
 const float Turret::MAX_HEALTH = 20.0f;
 
 #pragma region De/Initialization
@@ -26,7 +33,17 @@ Turret::Turret()
 {
 	initializeTurretParts();
 	Model* pColliderModel = ModelManager::GetModel("TurretHead");
-	setColliderModel(pColliderModel, VolumeType::BSPHERE);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(pColliderModel, VolumeType::BSPHERE);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent = AddNewComponent <AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm1(); });
 }
 
 void Turret::initializeTurretParts()
@@ -90,7 +107,7 @@ void Turret::updateTurretWorldMatrix()
 {
 	_pTurretBase->updateWorldMatrix();
 	_pTurretHead->updateWorldMatrix();
-	updateCollisionData(getWorldMatrix());
+	_pCollisionComponent->updateCollisionData(getWorldMatrix());
 	//_pOctree->update(getWorldMatrix());
 }
 
@@ -110,33 +127,33 @@ void Turret::collision(Bullet*)
 // ---> Alarms
 void Turret::alarm1()
 {
-	submitAlarmRegistration(0.5f, AlarmID::ALARM_1);
+	_pAlarmComponent->submitRegistration(0.5f);
 	_canFire = true;
 }
 
 // ---> Scene Entry and Exit
 void Turret::sceneEntry()
 {
-	submitUpdateRegistration();
-	submitDrawRegistration();
+	_pUpdateComponent->submitRegistration();
+	_pDrawComponent->submitDrawRegistration();
 
-	setCollidableGroup<Turret>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollisionGroup<Turret>();
+	_pCollisionComponent->submitCollisionRegistration();
 
-	submitAlarmRegistration(1.0f, AlarmID::ALARM_1);
+	_pAlarmComponent->submitRegistration(1.0f);
 }
 
 void Turret::sceneExit()
 {
-	submitUpdateDeregistration();
-	submitDrawDeregistration();
+	_pUpdateComponent->submitDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 
-	if (isRegisteredForAlarm(AlarmID::ALARM_1))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_1);
+		_pAlarmComponent->submitDeregistration();
 	}
 
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 }
 
 #pragma endregion

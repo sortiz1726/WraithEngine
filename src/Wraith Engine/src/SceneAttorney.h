@@ -37,26 +37,26 @@ public:
 
 	class RegistrationAccess
 	{
-		friend class Updatable;
-		friend class Drawable;
-		friend class Alarmable;
-		friend class Inputable;
-		friend class Collidable;
+		friend class UpdateComponent;
+		friend class DrawComponent;
+		friend class AlarmComponent;
+		friend class InputComponent;
+		friend class CollisionComponent;
 		friend class GameObject;
 
 		static void SubmitCommand(Scene* pScene, SceneRegistrationCommand* pCommand) { pScene->submitCommand(pCommand); }
 
-		static void RegisterEntity(Scene* pScene, Updatable* pUpdatable) { pScene->registerEntity(pUpdatable); }
-		static void RegisterEntity(Scene* pScene, Drawable* pDrawable) { pScene->registerEntity(pDrawable); }
-		static void Register2DEntity(Scene* pScene, Drawable* pDrawable) { pScene->register2DEntity(pDrawable); }
-		static void RegisterEntity(Scene* pScene, Alarmable* pAlarmable, float timeDelay, AlarmID alarmID) { pScene->registerEntity(pAlarmable, timeDelay, alarmID); }
-		static void RegisterEntity(Scene* pScene, Inputable* pInputable, AZUL_KEY key, InputEvent eventType) { pScene->registerEntity(pInputable, key, eventType); }
+		static void RegisterEntity(Scene* pScene, UpdateComponent* pUpdateComponent) { pScene->registerEntity(pUpdateComponent); }
+		static void RegisterEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->registerEntity(pDrawComponent); }
+		static void Register2DEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->register2DEntity(pDrawComponent); }
+		static void RegisterEntity(Scene* pScene, AlarmComponent* pAlarmComponent, float timeDelay) { pScene->registerEntity(pAlarmComponent, timeDelay); }
+		static void RegisterEntity(Scene* pScene, InputComponent* pInputComponent, AZUL_KEY key, InputEvent eventType) { pScene->registerEntity(pInputComponent, key, eventType); }
 
-		static void DeregisterEntity(Scene* pScene, Updatable* pUpdatable) { pScene->deregisterEntity(pUpdatable); }
-		static void DeregisterEntity(Scene* pScene, Drawable* pDrawable) { pScene->deregisterEntity(pDrawable); }
-		static void Deregister2DEntity(Scene* pScene, Drawable* pDrawable) { pScene->deregister2DEntity(pDrawable); }
-		static void DeregisterEntity(Scene* pScene, Alarmable* pAlarmable, AlarmID alarmID) { pScene->deregisterEntity(pAlarmable, alarmID); }
-		static void DeregisterEntity(Scene* pScene, Inputable* pInputable, AZUL_KEY key, InputEvent eventType) { pScene->deregisterEntity(pInputable, key, eventType); }
+		static void DeregisterEntity(Scene* pScene, UpdateComponent* pUpdateComponent) { pScene->deregisterEntity(pUpdateComponent); }
+		static void DeregisterEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->deregisterEntity(pDrawComponent); }
+		static void Deregister2DEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->deregister2DEntity(pDrawComponent); }
+		static void DeregisterEntity(Scene* pScene, AlarmComponent* pAlarmComponent) { pScene->deregisterEntity(pAlarmComponent); }
+		static void DeregisterEntity(Scene* pScene, InputComponent* pInputComponent, AZUL_KEY key, InputEvent eventType) { pScene->deregisterEntity(pInputComponent, key, eventType); }
 
 		static CollisionManager& GetCollisionManager(Scene* pScene) { return pScene->getCollisionManager(); }
 		static CollisionManager& GetCollisionManager() { return SceneManager::GetCurrentScene()->getCollisionManager(); }

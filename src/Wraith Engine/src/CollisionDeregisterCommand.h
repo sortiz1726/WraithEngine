@@ -3,7 +3,7 @@
 
 #include "SceneRegistrationCommand.h"
 
-class Collidable;
+class CollisionComponent;
 
 class CollisionDeregisterCommand : public SceneRegistrationCommand
 {
@@ -13,15 +13,14 @@ public:
 	CollisionDeregisterCommand& operator=(const CollisionDeregisterCommand&) = default;
 	CollisionDeregisterCommand(CollisionDeregisterCommand&&) = default;
 	CollisionDeregisterCommand& operator=(CollisionDeregisterCommand&&) = default;
-	// Is it a base class? Should it be virtual?
-	~CollisionDeregisterCommand() = default;
+	virtual ~CollisionDeregisterCommand() = default;
 
-	CollisionDeregisterCommand(Collidable*);
+	CollisionDeregisterCommand(CollisionComponent* pCollisionComponent);
 
 	void execute();
 
 private:
-	Collidable* _pCollidable;
+	CollisionComponent* _pCollisionComponent;
 };
 #endif // !_CollisionDeregisterCommand
 

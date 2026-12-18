@@ -8,7 +8,7 @@
 class TankControllerAISniper : public TankController, public GameObject
 {
 public:
-	TankControllerAISniper() = default;
+	TankControllerAISniper();
 	TankControllerAISniper(const TankControllerAISniper&) = default;
 	TankControllerAISniper& operator=(const TankControllerAISniper&) = default;
 	TankControllerAISniper(TankControllerAISniper&&) = default;
@@ -23,8 +23,8 @@ public:
 	void setFireDelay(float fireDelay);
 
 private:
-	virtual void update() override;
-	virtual void alarm0() override;
+	void update();
+	void alarm0();
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
 
@@ -37,6 +37,9 @@ private:
 
 private:
 	static const TankControlType CONTROL_TYPE;
+	
+	UpdateComponent* _pUpdateComponent;
+	AlarmComponent* _pAlarmComponent;
 
 	Tank* _pTank;
 	float _fireDelay;

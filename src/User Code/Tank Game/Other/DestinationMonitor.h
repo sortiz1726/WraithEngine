@@ -25,12 +25,14 @@ public:
 	void markerHit(Marker*, Tank*);
 
 private:
-	virtual void draw2D() override;
+	void draw2D();
 
 	void setMarkersLeft(int numberOfMarkersLeft);
 	void offsetMarkersLeft(int offset);
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	Tank* _pTarget;
 
 	int _numberOfMarkersLeft;

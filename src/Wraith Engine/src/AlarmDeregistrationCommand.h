@@ -2,9 +2,9 @@
 #define _AlarmDeregistrationCommand
 
 #include "SceneRegistrationCommand.h"
-#include "AlarmableManager.h"
+#include "AlarmManager.h"
 
-class Alarmable;
+class AlarmComponent;
 
 class AlarmDeregistrationCommand : public SceneRegistrationCommand
 {
@@ -17,14 +17,13 @@ public:
 	AlarmDeregistrationCommand& operator=(AlarmDeregistrationCommand&&) = default;
 	~AlarmDeregistrationCommand() = default;
 
-	AlarmDeregistrationCommand(Alarmable*, AlarmID);
+	AlarmDeregistrationCommand(AlarmComponent* pAlarmComponent);
 
 	// Inherited via SceneRegistrationCommand
 	virtual void execute() override;
 
 private:
-	Alarmable* _pAlarmable;
-	AlarmID _alarmID;
+	AlarmComponent* _pAlarmComponent;
 };
 #endif // !_AlarmDeregistrationCommand
 

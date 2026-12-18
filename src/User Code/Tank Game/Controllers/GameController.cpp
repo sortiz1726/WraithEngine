@@ -5,11 +5,19 @@
 #include "Wraith.h"
 #include "MissionFailed.h"
 
+#include "UpdateComponent.h"
+#include "AlarmComponent.h"
+
 GameController::GameController()
 	: _pTarget(nullptr),
 	_pCurrentScene(nullptr), _pNextScene(new SceneSwitcher())
 {
-	submitUpdateRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
 }
 
 GameController::~GameController()
@@ -33,14 +41,9 @@ void GameController::update()
 	}
 }
 
-void GameController::draw2D()
-{
-	
-}
-
 void GameController::alarm0()
 {
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent->submitRegistration(3.0f);
 }
 
 #pragma endregion

@@ -19,10 +19,10 @@ public:
 	~TesterObject();
 
 private:
-	virtual void update() override;
-	virtual void draw() override;
-	virtual void draw2D() override;
-	virtual void keyPressed(AZUL_KEY) override;
+	void update();
+	void draw();
+	void draw2D();
+	void keyPressed(AZUL_KEY key);
 
 	void initializeTestModels();
 	void initializeTestSprites();
@@ -32,6 +32,11 @@ private:
 	void drawSprites();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
+	CollisionComponent* _pCollisionComponent;
+
 	std::vector<GraphicsObject*> _graphicsObjects;
 	std::vector<Sprite*> _sprites;
 

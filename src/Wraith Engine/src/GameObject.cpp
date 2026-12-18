@@ -4,6 +4,11 @@
 #include "SceneAttorney.h"
 #include "SceneManager.h"
 
+namespace GameObjectType
+{
+	WraithTypes::TypeID _nextClassTypeID = 0;
+}
+
 GameObject::GameObject()
 	: _pGameObjectEntryCommand(new GameObjectEntryCommand(this)),
 	_pGameObjectExitCommand(new GameObjectExitCommand(this)),
@@ -14,6 +19,11 @@ GameObject::~GameObject()
 {
 	delete _pGameObjectEntryCommand;
 	delete _pGameObjectExitCommand;
+
+	for (GameComponent* gameComponent : _gameComponents)
+	{
+		delete gameComponent;
+	}
 }
 
 void GameObject::submitSceneEntry()

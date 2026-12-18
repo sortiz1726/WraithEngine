@@ -1,11 +1,11 @@
-#ifndef _CollisionTestSelfCommand
-#define _CollisionTestSelfCommand
+#ifndef WRAITH_COLLISION_TEST_SELF_COMMAND_H
+#define WRAITH_COLLISION_TEST_SELF_COMMAND_H
 
 #include "CollisionTestCommand.h"
 
-class CollidableGroup;
+class CollisionGroup;
 class CollisionDispatchBase;
-class Collidable;
+class CollisionComponent;
 
 class CollisionTestSelfCommand : public CollisionTestCommand
 {
@@ -18,23 +18,24 @@ public:
 	// Is it a base class? Should it be virtual?
 	~CollisionTestSelfCommand();
 
-	CollisionTestSelfCommand(CollidableGroup*, CollisionDispatchBase*);
+	CollisionTestSelfCommand(CollisionGroup*, CollisionDispatchBase*);
 
 	// Inherited via CollisionTestCommand
 	virtual void execute() override;
 
 private:
 	// Execute helpers
-	void testCollisionGroup(CollidableGroup*) const;
-	void testCollidablesBSphere(Collidable*, Collidable*) const;
-	void testCollidablesCollisionVolume(Collidable*, Collidable*) const;
+	void testCollisionGroup(CollisionGroup*) const;
+
+	void testCollisionBSpheres(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollisionVolume(CollisionComponent* pCollsionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
-	CollidableGroup* _pCollidableGroup;
+	CollisionGroup* _pCollisionGroup;
 	CollisionDispatchBase* _pCollisionDispatch;
 
 };
-#endif // !_CollisionTestSelfCommand
+#endif // !WRAITH_COLLISION_TEST_SELF_COMMAND_H
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // CollisionTestSelfCommand Comment Template

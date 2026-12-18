@@ -41,7 +41,7 @@ public:
 	void collision(RoundArch*);
 	void collision(FlatArch*);
 
-	virtual void terrainCollision() override;
+	void terrainCollision();
 	
 	// Setter/Getters
 
@@ -61,9 +61,9 @@ public:
 	void setBulletRotation(const Matrix& rotation);
 	
 private:
-	virtual void update() override;
-	virtual void draw() override;
-	virtual void alarm0() override;
+	void update();
+	void draw();
+	void alarm0();
 	
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
@@ -75,6 +75,11 @@ private:
 	static const float MAX_LIFESPAN;
 	static const float ADJUSTED_SCALE;
 	
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
+	CollisionComponent* _pCollisionComponent;
+
 	// Bullet Properties
 	float _speed;
 	float _damage;

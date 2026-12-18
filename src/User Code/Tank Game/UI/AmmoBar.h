@@ -21,11 +21,13 @@ public:
 	void setTank(Tank*);
 
 private:
-	virtual void draw2D() override;
+	void draw2D();
 
 	void displayAmmoCount();
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	Tank* _pTank;
 	Sprite* _pBulletSprite;
 	SpriteString* _pAmmoStatus;

@@ -2,9 +2,9 @@
 #define _AlarmRegistrationCommand
 
 #include "SceneRegistrationCommand.h"
-#include "AlarmableManager.h"
+#include "AlarmManager.h"
 
-class Alarmable;
+class AlarmComponent;
 
 class AlarmRegistrationCommand : public SceneRegistrationCommand
 {
@@ -17,7 +17,7 @@ public:
 	AlarmRegistrationCommand& operator=(AlarmRegistrationCommand&&) = default;
 	~AlarmRegistrationCommand() = default;
 
-	AlarmRegistrationCommand(Alarmable*, AlarmID);
+	AlarmRegistrationCommand(AlarmComponent* pAlarmComponent);
 
 	void setTimeDelay(const float timeDelay);
 
@@ -25,8 +25,7 @@ public:
 	virtual void execute() override;
 
 private:
-	Alarmable* _pAlarmable;
-	AlarmID _alarmID;
+	AlarmComponent* _pAlarmComponent;
 	float _timeDelay;
 };
 #endif // !_AlarmRegistrationCommand

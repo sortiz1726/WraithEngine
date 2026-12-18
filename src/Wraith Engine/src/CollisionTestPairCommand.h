@@ -3,9 +3,9 @@
 
 #include "CollisionTestCommand.h"
 
-class CollidableGroup;
+class CollisionGroup;
 class CollisionDispatchBase;
-class Collidable;
+class CollisionComponent;
 
 class CollisionTestPairCommand : public CollisionTestCommand
 {
@@ -17,21 +17,22 @@ public:
 	CollisionTestPairCommand& operator=(CollisionTestPairCommand&&) = default;
 	~CollisionTestPairCommand();
 
-	CollisionTestPairCommand(CollidableGroup*, CollidableGroup*, CollisionDispatchBase*);
+	CollisionTestPairCommand(CollisionGroup*, CollisionGroup*, CollisionDispatchBase*);
 
 	// Inherited via CollisionTestCommand
 	virtual void execute() override;
 
 private:
 	// Execute helpers
-	void testCollisionGroups(CollidableGroup*, CollidableGroup*) const;
-	void testCollidableAgainstCollisionGroup(Collidable*, CollidableGroup*) const;
-	void testCollidablesBSphere(Collidable*, Collidable*) const;
-	void testCollidablesCollisionVolume(Collidable*, Collidable*) const;
+	void testCollisionGroups(CollisionGroup* pCollisionGroupLeft, CollisionGroup* pCollisionGroupRight) const;
+
+	void testCollisionAgainstCollisionGroup(CollisionComponent* pCollisionComponent, CollisionGroup* pCollisionGroup) const;
+	void testCollisionBSpheres(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
+	void testCollisionVolumes(CollisionComponent* pCollisionComponentLeft, CollisionComponent* pCollisionComponentRight) const;
 
 private:
-	CollidableGroup* _pCollidableGroup_1;
-	CollidableGroup* _pCollidableGroup_2;
+	CollisionGroup* _pCollisionGroupLeft;
+	CollisionGroup* _pCollisionGroupRight;
 	CollisionDispatchBase* _pCollisionDispatch;
 
 };

@@ -1,6 +1,6 @@
 #include "KeyboardEventManager.h"
 #include "SingleKeyEventManager.h"
-#include "InputableAttorney.h"
+#include "InputComponentAttorney.h"
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Manager Deletion
@@ -24,19 +24,19 @@ void KeyboardEventManager::deleteAllSingleKeyEventManagers()
 //-----------------------------------------------------------------------------------------------------------------------------
 // Registration/Deregistration functions
 //-----------------------------------------------------------------------------------------------------------------------------
-void KeyboardEventManager::registerEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
+void KeyboardEventManager::registerEntityWithKeyAndKeyEvent(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
 	StorageMapReference mapReference = tryToFind(key);
 	SingleKeyEventManager* pSingleKey = mapReference->second;
-	InputableAttorney::FieldAccess::SetKeyboardDeleteRerefence(pInputable, mapReference, key, eventType);
-	pSingleKey->registerEntity(pInputable, eventType);
+	InputComponentAttorney::FieldAccess::SetKeyboardDeleteReference(pInputComponent, mapReference, key, inputEvent);
+	pSingleKey->registerEntity(pInputComponent, inputEvent);
 }
 
-void KeyboardEventManager::deregisterEntityWithKeyAndKeyEvent(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
+void KeyboardEventManager::deregisterEntityWithKeyAndKeyEvent(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
-	StorageMapReference mapReference = InputableAttorney::FieldAccess::GetKeyboardDeleteRerefence(pInputable, key, eventType);
+	StorageMapReference mapReference = InputComponentAttorney::FieldAccess::GetKeyboardDeleteReference(pInputComponent, key, inputEvent);
 	SingleKeyEventManager* pSingleKey = mapReference->second;
-	pSingleKey->deregisterEntity(pInputable, eventType);
+	pSingleKey->deregisterEntity(pInputComponent, inputEvent);
 }
 
 // ---> Registration/Deregistration helper functions

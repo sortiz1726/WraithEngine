@@ -3,11 +3,14 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "TimeManager.h"
 #include "Visualizer.h"
 #include "Colors.h"
 #include "Tank.h"
 #include "vmath.h"
+#include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 #include <string>
 #include <vector>
@@ -20,6 +23,9 @@ Wall::Wall()
 	_localRotation(Matrix(IDENTITY)),
 	_localPosition(Vect(0.0f, 0.0f, 0.0f))
 {
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
 	InitiailizeWallGraphicsObject();
 }
 
@@ -42,7 +48,8 @@ void Wall::InitiailizeWallGraphicsObject()
 
 	//_pWallGraphicsObject = new GraphicsObject_TextureLight(pWallModel, pWallShader, pStackedBrickTexture, pStackedBrickTexture, pStackedBrickTexture, pStackedBrickTexture, lightColor, lightPosition);
 	
-	setColliderModel(_pWallGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pWallGraphicsObject->getModel(), VolumeType::OBB);
 }
 
 Wall::~Wall()
@@ -63,11 +70,11 @@ void Wall::initialize(const Vect& position, const Vect& rotation, const Vect& sc
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pWallGraphicsObject->SetWorld(world);
-	setCollidableGroup<Wall>();
-	updateCollisionData(_pWallGraphicsObject->getWorld());
+	_pCollisionComponent->setCollisionGroup<Wall>();
+	_pCollisionComponent->updateCollisionData(_pWallGraphicsObject->getWorld());
 
-	submitDrawRegistration();
-	submitCollisionRegistration();
+	_pDrawComponent->submitDrawRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties

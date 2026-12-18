@@ -17,7 +17,7 @@ public:
 	void initialize(const Vect& position, const Vect& rotation, const Vect& scale);
 
 private:
-	virtual void draw() override;
+	void draw();
 
 	// Setters/Getters
 	void setLocalScale(const Vect& localScale);
@@ -35,6 +35,8 @@ private:
 	
 private:
 	// Internals
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureLight* _pCampfireGraphicsObject;
 
 	Vect _localScale;

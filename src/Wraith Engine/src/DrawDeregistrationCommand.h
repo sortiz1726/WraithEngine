@@ -3,7 +3,7 @@
 
 #include "SceneRegistrationCommand.h"
 
-class Drawable;
+class DrawComponent;
 
 class DrawDeregistrationCommand : public SceneRegistrationCommand
 {
@@ -16,13 +16,13 @@ public:
 	DrawDeregistrationCommand& operator=(DrawDeregistrationCommand&&) = default;
 	~DrawDeregistrationCommand() = default;
 
-	DrawDeregistrationCommand(Drawable*);
+	DrawDeregistrationCommand(DrawComponent*);
 
 	// Inherited via SceneRegistrationCommand
 	virtual void execute() override;
 
 private:
-	Drawable* _pDrawable;
+	DrawComponent* _pDrawComponent;
 };
 #endif // !_DrawDeregistrationCommand
 

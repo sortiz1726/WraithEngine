@@ -16,9 +16,10 @@ public:
 	~Reticle();
 
 private:
-	virtual void draw2D() override;
+	void draw2D();
 
 private:
+	DrawComponent* _pDrawComponent;
 	Sprite* _pReticleSprite;
 
 };

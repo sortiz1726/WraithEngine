@@ -4,8 +4,8 @@
 /**********************************************************************************************//**
  * <summary> Values that represent event types.</summary>
  *	\ingroup INPUTS
- * <remarks> To be used in GameObject::submitKeyRegistration(), GameObject::submitKeyDeregistration(), 
- * 			 GameObject::registerKey(), and GameObject::deregisterKey(). </remarks>
+ * <remarks> To be used in InputComponent::submitKeyRegistration(), InputComponent::submitKeyDeregistration(), 
+ * 			 InputComponent::registerKey(), and InputComponent::deregisterKey(). </remarks>
  **************************************************************************************************/
 
 enum class InputEvent

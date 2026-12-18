@@ -1,16 +1,22 @@
 #ifndef _GameObject
 #define _GameObject
 
+#include <vector>
+
 #include "AzulCore.h"
-#include "Updatable.h"
-#include "Drawable.h"
-#include "Alarmable.h"
-#include "Inputable.h"
-#include "Collidable.h"
+#include "GameComponent.h"
+#include "GameComponentAttorney.h"
 #include "RegistrationStates.h"
+#include "TypeID.h"
 
 class GameObjectEntryCommand;
 class GameObjectExitCommand;
+
+class UpdateComponent;
+class DrawComponent;
+class AlarmComponent;
+class InputComponent;
+class CollisionComponent;
 
 /**********************************************************************************************//**
  * <summary> A game object.
@@ -25,7 +31,12 @@ class GameObjectExitCommand;
  * <remarks> remarks>
  **************************************************************************************************/
 
-class GameObject : public Updatable, public Drawable, public Alarmable, public Inputable, public Collidable
+namespace GameObjectType
+{
+	extern WraithTypes::TypeID _nextClassTypeID;
+}
+
+class GameObject
 {
 	friend class GameObjectAttorney;
 public:
@@ -49,6 +60,28 @@ public:
 	 * <remarks> Deinitializes its GameObjectEntryCommand and GameObjectExitCommand. </remarks>
 	 **************************************************************************************************/
 	virtual ~GameObject();
+
+	/**********************************************************************************************//**
+	 * <summary> Add new component to GameObject.</summary>
+	 * \ingroup GAMEOBJECT_INTERNALS
+	 * 
+	 * <remarks> Any GameObjects must be created by calling this function and should not manually be deleted. </remarks>
+	 **************************************************************************************************/
+	template<class UserClass, typename... Args>
+	UserClass* AddNewComponent(Args&&... args)
+	{
+		UserClass* component = new UserClass(std::forward<Args>(args)...);
+		GameComponentAttorney::PropertyAccess::SetGameObject(component, this);
+		_gameComponents.push_back(component);
+		return component;
+	}
+
+	template<class UserClass>
+	static WraithTypes::TypeID getClassTypeID()
+	{
+		static WraithTypes::TypeID classTypeID = GameObjectType::_nextClassTypeID++;
+		return classTypeID;
+	}
 
 	/**********************************************************************************************//**
 	 * <summary> Submit scene entry to current scene.</summary>
@@ -100,6 +133,8 @@ private:
 	virtual void sceneExit();
 
 private:
+	std::vector<GameComponent*> _gameComponents;
+
 	GameObjectEntryCommand* _pGameObjectEntryCommand;
 	GameObjectExitCommand* _pGameObjectExitCommand;
 

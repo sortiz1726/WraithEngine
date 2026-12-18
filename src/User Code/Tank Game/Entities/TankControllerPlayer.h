@@ -9,7 +9,7 @@
 class TankControllerPlayer : public TankController, public GameObject
 {
 public:
-	TankControllerPlayer() = default;
+	TankControllerPlayer();
 	TankControllerPlayer(const TankControllerPlayer&) = default;
 	TankControllerPlayer& operator=(const TankControllerPlayer&) = default;
 	TankControllerPlayer(TankControllerPlayer&&) = default;
@@ -22,8 +22,8 @@ public:
 	virtual void setTankToControl(Tank*) override;
 
 private:
-	virtual void update() override;
-	virtual void keyPressed(AZUL_KEY) override;
+	void update();
+	void keyPressed(AZUL_KEY key);
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
 
@@ -44,19 +44,10 @@ private:
 	void deregisterKeyInputs();
 
 private:
-	static const TankControlType CONTROL_TYPE;
-
-	static const AZUL_KEY	KEY_HULL_MOVE_FOWARD,
-							KEY_HULL_MOVE_BACKWARD, 
-							KEY_HULL_TURN_LEFT,
-							KEY_HULL_TURN_RIGHT,
-							KEY_TURRET_TURN_LEFT,
-							KEY_TURRET_TURN_RIGHT,
-							KEY_BULLET_FIRE,
-							KEY_BULLET_RELOAD;
+	UpdateComponent* _pUpdateComponent;
+	InputComponent* _pInputComponent;
 
 	Tank* _pTank;
-
 };
 #endif // !_TankControllerPlayer
 

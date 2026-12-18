@@ -1,12 +1,11 @@
 #include "AlarmRegistrationCommand.h"
-#include "AlarmableAttorney.h"
+#include "AlarmComponentAttorney.h"
 
-AlarmRegistrationCommand::AlarmRegistrationCommand(Alarmable* pAlarmable, AlarmID alarmID)
-	: _pAlarmable(pAlarmable),
-	_alarmID(alarmID),
+AlarmRegistrationCommand::AlarmRegistrationCommand(AlarmComponent* pAlarmComponent)
+	: _pAlarmComponent(pAlarmComponent),
 	_timeDelay(0.0f)
 {
-	assert(pAlarmable != nullptr);
+	assert(_pAlarmComponent != nullptr);
 }
 
 void AlarmRegistrationCommand::setTimeDelay(const float timeDelay)
@@ -17,5 +16,5 @@ void AlarmRegistrationCommand::setTimeDelay(const float timeDelay)
 
 void AlarmRegistrationCommand::execute()
 {
-	AlarmableAttorney::RegistrationAccess::RegisterAlarm(_pAlarmable, _alarmID, _timeDelay);
+	AlarmComponentAttorney::RegistrationAccess::RegisterAlarm(_pAlarmComponent, _timeDelay);
 }

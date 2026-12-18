@@ -9,7 +9,7 @@ class Model;
 
 /**********************************************************************************************//**
  * <summary> Manager for Octree Models.
- * 			 For loading Octree Models and accessing them within Collidable when requesting the use
+ * 			 For loading Octree Models and accessing them within CollisionComponent when requesting the use
  *			 of Octree for collision volume.
  * 			 </summary>
  *

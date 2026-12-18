@@ -3,9 +3,9 @@
 
 #include "CollisionTestCommand.h"
 
-class CollidableGroup;
+class CollisionGroup;
 class CollisionDispatchBase;
-class Collidable;
+class CollisionComponent;
 class Terrain;
 
 class CollisionTestTerrainCommand : public CollisionTestCommand
@@ -18,18 +18,18 @@ public:
 	CollisionTestTerrainCommand& operator=(CollisionTestTerrainCommand&&) = default;
 	~CollisionTestTerrainCommand();
 
-	CollisionTestTerrainCommand(CollidableGroup*);
+	CollisionTestTerrainCommand(CollisionGroup*);
 
 	// Inherited via CollisionTestCommand
 	virtual void execute() override;
 
 private:
-	void testCollisionGroup(CollidableGroup*) const;
-	void debugTestCollisionGroup(CollidableGroup*) const;
-	void processCallback(Collidable* pCollidable) const;
+	void testCollisionGroup(CollisionGroup*) const;
+	void debugTestCollisionGroup(CollisionGroup*) const;
+	void processCallback(CollisionComponent* pCollisionComponent) const;
 
 private:
-	CollidableGroup* _pCollidableGroup;
+	CollisionGroup* _pCollisionGroup;
 
 };
 #endif // !_CollisionTestTerrainCommand

@@ -3,6 +3,8 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
+#include "DrawComponent.h"
 
 const int GroundPlane::UV_LENGTH = 5;
 const int GroundPlane::SQUARE_LENGTH = 1000;
@@ -30,7 +32,9 @@ GroundPlane::GroundPlane(const std::string& textureName, int size, int Urepeat, 
 	Matrix world = Matrix(IDENTITY);
 	_pGroundPlaneGraphicsObject->SetWorld(world);
 
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 }
 
 GroundPlane::~GroundPlane()

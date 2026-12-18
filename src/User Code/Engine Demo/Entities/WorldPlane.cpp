@@ -1,8 +1,19 @@
 #include "WorldPlane.h"
+
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
+
+// include CameraManager header files
 #include "CameraManager.h"
+
+// include Scene header files
+#include "SceneManager.h"
+#include "Scene.h"
+
+// include Component header files
+#include "DrawComponent.h"
 
 WorldPlane::WorldPlane()
 	: _pGraphicsObject_Plane(nullptr)
@@ -27,7 +38,9 @@ WorldPlane::WorldPlane()
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 }
 
 WorldPlane::~WorldPlane()

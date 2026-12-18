@@ -4,22 +4,34 @@
 
 #include "ScreenLog.h"
 
-const TankControlType TankControllerPlayer::CONTROL_TYPE = TankControlType::PLAYER_CONTROL;
+#include "UpdateComponent.h"
+#include "InputComponent.h"
+
+constexpr TankControlType CONTROL_TYPE = TankControlType::PLAYER_CONTROL;
 
 #pragma region Key Inputs Settings
 
-const AZUL_KEY TankControllerPlayer::KEY_HULL_MOVE_FOWARD = AZUL_KEY::KEY_W;
-const AZUL_KEY TankControllerPlayer::KEY_HULL_MOVE_BACKWARD = AZUL_KEY::KEY_S;
-const AZUL_KEY TankControllerPlayer::KEY_HULL_TURN_LEFT = AZUL_KEY::KEY_A;
-const AZUL_KEY TankControllerPlayer::KEY_HULL_TURN_RIGHT = AZUL_KEY::KEY_D;
-									 
-const AZUL_KEY TankControllerPlayer::KEY_TURRET_TURN_LEFT = AZUL_KEY::KEY_L;
-const AZUL_KEY TankControllerPlayer::KEY_TURRET_TURN_RIGHT = AZUL_KEY::KEY_J;
-									 
-const AZUL_KEY TankControllerPlayer::KEY_BULLET_FIRE = AZUL_KEY::KEY_SPACE;
-const AZUL_KEY TankControllerPlayer::KEY_BULLET_RELOAD = AZUL_KEY::KEY_R;
+constexpr AZUL_KEY KEY_HULL_MOVE_FOWARD = AZUL_KEY::KEY_W;
+constexpr AZUL_KEY KEY_HULL_MOVE_BACKWARD = AZUL_KEY::KEY_S;
+constexpr AZUL_KEY KEY_HULL_TURN_LEFT = AZUL_KEY::KEY_A;
+constexpr AZUL_KEY KEY_HULL_TURN_RIGHT = AZUL_KEY::KEY_D;
+					
+constexpr AZUL_KEY KEY_TURRET_TURN_LEFT = AZUL_KEY::KEY_L;
+constexpr AZUL_KEY KEY_TURRET_TURN_RIGHT = AZUL_KEY::KEY_J;
+					
+constexpr AZUL_KEY KEY_BULLET_FIRE = AZUL_KEY::KEY_SPACE;
+constexpr AZUL_KEY KEY_BULLET_RELOAD = AZUL_KEY::KEY_R;
 
 #pragma endregion
+
+TankControllerPlayer::TankControllerPlayer()
+{
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+}
 
 void TankControllerPlayer::initialize()
 {
@@ -34,7 +46,7 @@ void TankControllerPlayer::deinitialize()
 void TankControllerPlayer::setTankToControl(Tank* pTank)
 {
 	_pTank = pTank;
-	_pTank->setControlType(TankControllerPlayer::CONTROL_TYPE);
+	_pTank->setControlType(CONTROL_TYPE);
 }
 
 #pragma region Update
@@ -61,8 +73,8 @@ void TankControllerPlayer::processHullInputs()
 
 float TankControllerPlayer::computeHullMoveOffset() const
 {
-	float foward = static_cast<float>(Keyboard::GetKeyState(TankControllerPlayer::KEY_HULL_MOVE_FOWARD));
-	float backward = static_cast<float>(Keyboard::GetKeyState(TankControllerPlayer::KEY_HULL_MOVE_BACKWARD));
+	float foward = static_cast<float>(Keyboard::GetKeyState(KEY_HULL_MOVE_FOWARD));
+	float backward = static_cast<float>(Keyboard::GetKeyState(KEY_HULL_MOVE_BACKWARD));
 
 	float moveOffset = foward - backward;
 
@@ -71,8 +83,8 @@ float TankControllerPlayer::computeHullMoveOffset() const
 
 float TankControllerPlayer::computeHullTurnOffset() const
 {
-	float turnLeft = static_cast<float>(Keyboard::GetKeyState(TankControllerPlayer::KEY_HULL_TURN_LEFT));
-	float turnRight = static_cast<float>(Keyboard::GetKeyState(TankControllerPlayer::KEY_HULL_TURN_RIGHT));
+	float turnLeft = static_cast<float>(Keyboard::GetKeyState(KEY_HULL_TURN_LEFT));
+	float turnRight = static_cast<float>(Keyboard::GetKeyState(KEY_HULL_TURN_RIGHT));
 
 	float turnOffset = turnLeft - turnRight;
 
@@ -86,8 +98,8 @@ void TankControllerPlayer::processTurretInputs()
 
 float TankControllerPlayer::computeTurretTurnOffset() const
 {
-	float turnLeft = static_cast<float>(Keyboard::GetKeyState(TankControllerPlayer::KEY_TURRET_TURN_LEFT));
-	float turnRight = static_cast<float>(Keyboard::GetKeyState(TankControllerPlayer::KEY_TURRET_TURN_RIGHT));
+	float turnLeft = static_cast<float>(Keyboard::GetKeyState(KEY_TURRET_TURN_LEFT));
+	float turnRight = static_cast<float>(Keyboard::GetKeyState(KEY_TURRET_TURN_RIGHT));
 
 	float turnOffset = turnRight - turnLeft;
 
@@ -108,10 +120,10 @@ void TankControllerPlayer::processBulletInputs(AZUL_KEY key)
 {
 	switch (key)
 	{
-	case TankControllerPlayer::KEY_BULLET_FIRE:
+	case KEY_BULLET_FIRE:
 		_pTank->fireBullet();
 		break;
-	case TankControllerPlayer::KEY_BULLET_RELOAD:
+	case KEY_BULLET_RELOAD:
 		_pTank->reloadBullets();
 		break;
 	}
@@ -123,19 +135,19 @@ void TankControllerPlayer::processBulletInputs(AZUL_KEY key)
 
 void TankControllerPlayer::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	registerKeyInputs();
 }
 
 void TankControllerPlayer::registerKeyInputs()
 {
-	submitKeyRegistration(TankControllerPlayer::KEY_BULLET_FIRE, InputEvent::KEY_PRESS);
-	submitKeyRegistration(TankControllerPlayer::KEY_BULLET_RELOAD, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(KEY_BULLET_FIRE, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(KEY_BULLET_RELOAD, InputEvent::KEY_PRESS);
 }
 
 void TankControllerPlayer::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	deregisterKeyInputs();
 
 	_pTank = nullptr;
@@ -145,8 +157,8 @@ void TankControllerPlayer::sceneExit()
 
 void TankControllerPlayer::deregisterKeyInputs()
 {
-	submitKeyDeregistration(TankControllerPlayer::KEY_BULLET_FIRE, InputEvent::KEY_PRESS);
-	submitKeyDeregistration(TankControllerPlayer::KEY_BULLET_RELOAD, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyDeregistration(KEY_BULLET_FIRE, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyDeregistration(KEY_BULLET_RELOAD, InputEvent::KEY_PRESS);
 }
 
 #pragma endregion

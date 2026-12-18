@@ -28,12 +28,14 @@ public:
 	void setUniformScale(float uniformScale);
 
 private:
-	virtual void update() override;
-	virtual void draw2D() override;
+	void draw2D();
 
 	void updateHealthSprite();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+
 	Sprite* _pBackgroundBarSprite;
 	Sprite* _pHealthBarSprite;
 	Sprite* _pHealthHeartSprite;

@@ -4,6 +4,8 @@
 #include "vmath.h"
 #include "ScreenLog.h"
 
+#include "UpdateComponent.h"
+
 Vect CameraController::CameraUp = Vect(0.0f, 1.0f, 0.0f);
 Vect CameraController::mousePosition = Vect(0.0f, 0.0f, 0.0f);
 Vect CameraController::mousePositionDelta = Vect(0.0f, 0.0f, 0.0f);
@@ -16,6 +18,9 @@ CameraController::CameraController()
 	_operationStatus(Status::OPERATIONAL)
 {
 	Mouse::SetWheel(25);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
 }
 
 CameraController::~CameraController()
@@ -217,7 +222,7 @@ void CameraController::activate()
 {
 	if (_operationStatus == Status::OPERATIONAL)
 	{
-		submitUpdateRegistration();
+		_pUpdateComponent->submitRegistration();
 	}
 }
 
@@ -225,6 +230,6 @@ void CameraController::deactivate()
 {
 	if (_operationStatus == Status::OPERATIONAL)
 	{
-		submitUpdateDeregistration();
+		_pUpdateComponent->submitDeregistration();
 	}
 }

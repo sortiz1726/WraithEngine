@@ -4,12 +4,16 @@
 #include "TextureManager.h"
 
 #include "SceneManager.h"
+#include "Scene.h"
 #include "Visualizer.h"
 #include "Colors.h"
 
 #include "DestroyMonitor.h"
 
 #include "vmath.h"
+
+#include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 const float Warehouse::adjustedScale = 1.0f / 5.0f;
 
@@ -27,8 +31,12 @@ Warehouse::Warehouse()
 	Matrix world = Matrix(IDENTITY);
 	_pWarehouseGraphicsObject->SetWorld(world);
 
-	setCollidableGroup<Warehouse>();
-	setColliderModel(_pWarehouseGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollisionGroup<Warehouse>();
+	_pCollisionComponent->setColliderModel(_pWarehouseGraphicsObject->getModel(), VolumeType::OBB);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 Warehouse::~Warehouse()
@@ -44,8 +52,8 @@ void Warehouse::initialize(const Vect& position, float rotationY, float uniformS
 
 	updateWorldMatrix();
 
-	submitDrawRegistration();
-	submitCollisionRegistration();
+	_pDrawComponent->submitDrawRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties
@@ -98,8 +106,8 @@ void Warehouse::draw()
 
 void Warehouse::sceneExit()
 {
-	submitCollisionDeregistration();
-	submitDrawDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 }
 
 #pragma endregion
@@ -108,7 +116,7 @@ void Warehouse::updateWorldMatrix()
 {
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pWarehouseGraphicsObject->SetWorld(world);
-	updateCollisionData(world);
+	_pCollisionComponent->updateCollisionData(world);
 }
 
 float Warehouse::getHealthPercentage() const
@@ -126,8 +134,8 @@ void Warehouse::applyDamage(float damage)
 		{
 			_pDestroyMonitor->removeBuildingToDestroy(this);
 		}
-		submitCollisionDeregistration();
-		submitDrawDeregistration();
+		_pCollisionComponent->submitCollisionDeregistration();
+		_pDrawComponent->submitDrawDeregistration();
 	}
 }
 

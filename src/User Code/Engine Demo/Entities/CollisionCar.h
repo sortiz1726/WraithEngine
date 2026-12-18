@@ -18,10 +18,14 @@ public:
 	void collision(OtherCollisionCar*);
 
 private:
-	virtual void update() override;
-	virtual void draw() override;
+	void update();
+	void draw();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
+
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 
 	bool _hasCollidedDebug;

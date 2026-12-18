@@ -3,7 +3,7 @@
 
 #include "SceneRegistrationCommand.h"
 
-class Collidable;
+class CollisionComponent;
 
 class CollisionRegisterCommand : public SceneRegistrationCommand
 {
@@ -16,12 +16,12 @@ public:
 	// Is it a base class? Should it be virtual?
 	~CollisionRegisterCommand() = default;
 
-	CollisionRegisterCommand(Collidable*);
+	CollisionRegisterCommand(CollisionComponent* pCollisionComponent);
 
 	void execute();
 
 private:
-	Collidable* _pCollidable;
+	CollisionComponent* _pCollisionComponent;
 };
 #endif // !_CollisionRegisterCommand
 

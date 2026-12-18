@@ -6,6 +6,7 @@ x86/
 Debug/
 Release/
 Build/
+Logs/
 
 # Visual Studio & C++ generated files
 .vs/

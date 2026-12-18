@@ -6,6 +6,7 @@
 #include "SpriteFontManager.h"
 
 #include "SceneManager.h"
+#include "Scene.h"
 #include "TimeManager.h"
 #include "Wraith.h"
 
@@ -16,6 +17,11 @@
 
 #include "Visualizer.h"
 #include "Colors.h"
+
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "InputComponent.h"
+#include "CollisionComponent.h"
 
 Matrix gworld;
 
@@ -36,14 +42,24 @@ TesterObject::TesterObject()
 	gworld = Matrix(SCALE, Vect(1.0f, 1.0f, 1.0f) * 2.0f) * Matrix(ROT_X, vmath::radians(90.0f)) * Matrix(TRANS, Vect(0.0f, 10.0f, 0.0f));
 
 	pGraphicsObject->SetWorld(gworld);
-	Collidable::setColliderModel(pModel, VolumeHierarchyType::OCTREE, 1);
-	Collidable::updateCollisionData(gworld);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(pModel, VolumeHierarchyType::OCTREE, 1);
+	_pCollisionComponent->updateCollisionData(gworld);
 
-	submitUpdateRegistration();
-	submitDrawRegistration();
-	submitDraw2DRegistration();
-	submitKeyRegistration(AZUL_KEY::KEY_0, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_9, InputEvent::KEY_PRESS);
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+	_pUpdateComponent->submitRegistration();
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDrawRegistration();
+	_pDrawComponent->submitDraw2DRegistration();
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_0, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_9, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_7, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_8, InputEvent::KEY_PRESS);
 }
@@ -155,7 +171,7 @@ TesterObject::~TesterObject()
 
 void TesterObject::update()
 {
-	Visualizer::ShowCollisionVolume(getCollisionVolume());
+	Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume());
 }
 
 #pragma region Draw

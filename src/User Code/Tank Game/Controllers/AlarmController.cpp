@@ -7,6 +7,10 @@
 #include <cmath>
 #include <string>
 
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
+
 AlarmController::AlarmController()
 	: _pTimerSprite(nullptr),
 	_pMessage(nullptr)
@@ -20,10 +24,17 @@ AlarmController::AlarmController()
 	int yPosition = Wraith::GetWindowHeight() - 80 + _pMessage->getHeight();
 	_pMessage->setPosition(xPosition, yPosition);
 
-	setTriggerTime(0.0f);
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this]() { update(); });
+	_pUpdateComponent->submitRegistration();
 
-	submitUpdateRegistration();
-	submitDraw2DRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
+	setTriggerTime(0.0f);
 }
 
 AlarmController::~AlarmController()
@@ -35,7 +46,7 @@ AlarmController::~AlarmController()
 void AlarmController::setTriggerTime(float triggerTime)
 {
 	_triggerTime = triggerTime;
-	if (!isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (!_pAlarmComponent->isRegisteredForAlarm())
 	{
 		_time = _triggerTime;
 	}
@@ -43,10 +54,10 @@ void AlarmController::setTriggerTime(float triggerTime)
 
 void AlarmController::startTimer()
 {
-	if (!isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (!_pAlarmComponent->isRegisteredForAlarm())
 	{
 		_time = _triggerTime;
-		submitAlarmRegistration(_time, AlarmID::ALARM_0);
+		_pAlarmComponent->submitRegistration(_time);
 	}
 }
 
@@ -57,9 +68,9 @@ void AlarmController::setGameControllerToNotify(GameController* pGameController)
 
 void AlarmController::update()
 {
-	if (isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		_time = getTimeLeftForAlarm(AlarmID::ALARM_0);
+		_time = _pAlarmComponent->getTimeLeftForAlarm();
 	}
 	updateTimer();
 }

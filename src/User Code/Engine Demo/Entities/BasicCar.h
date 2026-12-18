@@ -14,10 +14,13 @@ public:
 	~BasicCar();
 
 private:
-	virtual void update() override;
-	virtual void draw() override;
+	void update();
+	void draw();
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureFlat* _pCarGraphicsObject;
 };
 #endif // !_BasicCar

@@ -16,12 +16,11 @@ public:
 
 	SpaceFrigate(const std::string& name);
 
-	// Inherited via GameObject Properties
-	virtual void update() override;
-	virtual void draw() override;
-	virtual void alarm0() override;
-	virtual void keyPressed(AZUL_KEY) override;
-	virtual void keyReleased(AZUL_KEY) override;
+	void update();
+	void draw();
+	void alarm0();
+	void keyPressed(AZUL_KEY key);
+	void keyReleased(AZUL_KEY key);
 
 	void toggleUpdate();
 	void toggleDraw();
@@ -32,6 +31,12 @@ private:
 
 	void printCurrentTime() const;
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
+	InputComponent* _pInputComponent;
+	CollisionComponent* _pCollisionComponent;
+
 	GraphicsObject_TextureLight* _pGraphicsObject_SpaceFrigate;
 	GraphicsObject_WireframeConstantColor* _pGraphicsObject_BoundingSphere;
 	GraphicsObject_WireframeConstantColor* _pGraphicsObject_BoundingSphere2;

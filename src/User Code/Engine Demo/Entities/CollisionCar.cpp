@@ -9,8 +9,14 @@
 #include "SceneManager.h"
 #include "Scene.h"
 
+// include Tool header files
 #include "Visualizer.h"
 #include "Colors.h"
+
+// include Component header files
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "CollisionComponent.h"
 
 CollisionCar::CollisionCar()
 {
@@ -33,14 +39,20 @@ CollisionCar::CollisionCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitUpdateRegistration();
-	submitDrawRegistration();
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+	
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
 	// Register for collisions
-	setCollidableGroup<CollisionCar>();
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollisionGroup<CollisionCar>();
 	// IMPORTANT: set the model for the collider
-	setColliderModel(_pCarGraphicsObject->getModel(), VolumeType::BSPHERE);
-	submitCollisionRegistration();
+	_pCollisionComponent->setColliderModel(_pCarGraphicsObject->getModel(), VolumeType::BSPHERE);
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 CollisionCar::~CollisionCar()
@@ -90,7 +102,7 @@ void CollisionCar::update()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// NOW update collision data
-	updateCollisionData(_pCarGraphicsObject->getWorld());
+	_pCollisionComponent->updateCollisionData(_pCarGraphicsObject->getWorld());
 }
 
 void CollisionCar::draw()
@@ -106,11 +118,11 @@ void CollisionCar::draw()
 	
 	if (_hasCollidedDebug)
 	{
-		Visualizer::ShowCollisionVolume(getCollisionVolume(), Colors::Red);
+		Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Red);
 	}
 	else
 	{
-		Visualizer::ShowCollisionVolume(getCollisionVolume(), Colors::Blue);
+		Visualizer::ShowCollisionVolume(_pCollisionComponent->getCollisionVolume(), Colors::Blue);
 	}
 
 	_hasCollidedDebug = false;

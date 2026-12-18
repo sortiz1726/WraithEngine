@@ -1,8 +1,22 @@
 #include "DebugRegistrationCube.h"
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
+
+// include Tools header files
 #include "TimeManager.h"
+
+// include Scene header files
+#include "SceneManager.h"
+#include "Scene.h"
+
+// include Component header files
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
+#include "InputComponent.h"
+#include "CollisionComponent.h"
 
 DebugRegistrationCube::DebugRegistrationCube()
 	: _pGraphicsObject_Cube(nullptr),
@@ -21,9 +35,28 @@ DebugRegistrationCube::DebugRegistrationCube()
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent0 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent0->setCallback([this]() { alarm0(); });
+	_pAlarmComponent0->submitRegistration(3.0f);
+
+	_pAlarmComponent1 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent1->setCallback([this]() { alarm1(); });
+
+	_pAlarmComponent2 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent2->setCallback([this]() { alarm2(); });
+
 	setCanDraw(true);
 
-	Trace::out("DebugRegistrationCube: "); setCollidableGroup<DebugRegistrationCube>();
+	Trace::out("DebugRegistrationCube: "); 
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollisionGroup<DebugRegistrationCube>();
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->setkeyReleasedCallback([this](AZUL_KEY key) { keyReleased(key); });
 }
 
 DebugRegistrationCube::DebugRegistrationCube(const Vect& startPosition)
@@ -49,20 +82,38 @@ DebugRegistrationCube::DebugRegistrationCube(const std::string& name, const std:
 	//-----------------------------------------------------------------------------------------------------------------------------
 	// Register to Current Scene
 	//-----------------------------------------------------------------------------------------------------------------------------
-	setCollidableGroup<DebugRegistrationCube>();
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setCollisionGroup<DebugRegistrationCube>();
 	setCanUpdate(true);
 	setCanDraw(true);
 	setCanCollide(true);
 
-	submitAlarmRegistration(_updateToggleAlarmTime, AlarmID::ALARM_0);
-	submitAlarmRegistration(_drawToggleAlarmTime, AlarmID::ALARM_1);
-	submitAlarmRegistration(_resetPositionAlarmTime, AlarmID::ALARM_2);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->setkeyReleasedCallback([this](AZUL_KEY key) { keyReleased(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_A, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_D, InputEvent::KEY_RELEASE);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
 
-	submitKeyRegistration(AZUL_KEY::KEY_A, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_D, InputEvent::KEY_RELEASE);
-	submitKeyRegistration(AZUL_KEY::KEY_RIGHT_SHIFT, InputEvent::KEY_PRESS);
+	_pCollisionComponent->setColliderModel(_pGraphicsObject_Cube->getModel(), VolumeType::BSPHERE);
 
-	setColliderModel(_pGraphicsObject_Cube->getModel(), VolumeType::BSPHERE);
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent0 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent0->setCallback([this]() { alarm0(); });
+	_pAlarmComponent0->submitRegistration(_updateToggleAlarmTime);
+
+	_pAlarmComponent1 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent1->setCallback([this]() { alarm1(); });
+	_pAlarmComponent1->submitRegistration(_drawToggleAlarmTime);
+
+	_pAlarmComponent2 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent2->setCallback([this]() { alarm2(); });
+	_pAlarmComponent1->submitRegistration(_resetPositionAlarmTime);
 }
 
 DebugRegistrationCube::~DebugRegistrationCube()
@@ -99,7 +150,7 @@ void DebugRegistrationCube::setPosition(const Vect& position)
 void DebugRegistrationCube::update()
 {
 	updateDebugRegistrationCube();
-	updateCollisionData(_pGraphicsObject_Cube->getWorld());
+	_pCollisionComponent->updateCollisionData(_pGraphicsObject_Cube->getWorld());
 }
 
 void DebugRegistrationCube::updateDebugRegistrationCube()
@@ -142,7 +193,7 @@ void DebugRegistrationCube::alarm0()
 	float timeDelay = _updateToggleAlarmTime;
 	//Trace::out("DebugRegistrationCube: (%s) Alarm0 triggered, will trigger again in %f\n", _name.c_str(), timeDelay);
 	toggleUpdate();
-	submitAlarmRegistration(timeDelay, AlarmID::ALARM_0);
+	_pAlarmComponent0->submitRegistration(timeDelay);
 }
 
 void DebugRegistrationCube::toggleUpdate()
@@ -156,12 +207,13 @@ void DebugRegistrationCube::setCanUpdate(bool canUpdate)
 	if (_canUpdate)
 	{
 		//Trace::out("DebugRegistrationCube: (%s) Register Update\n", _name.c_str());
-		submitUpdateRegistration();
+
+		_pUpdateComponent->submitRegistration();
 	}
 	else
 	{
 		//Trace::out("DebugRegistrationCube: (%s) Deregister Update\n", _name.c_str());
-		submitUpdateDeregistration();
+		_pUpdateComponent->submitDeregistration();
 	}
 }
 
@@ -170,7 +222,7 @@ void DebugRegistrationCube::alarm1()
 	float timeDelay = _drawToggleAlarmTime;
 	//Trace::out("DebugRegistrationCube: (%s) Alarm1 triggered, will trigger again in %f\n", _name.c_str(), timeDelay);
 	toggleDraw();
-	submitAlarmRegistration(timeDelay, AlarmID::ALARM_1);
+	_pAlarmComponent1->submitRegistration(timeDelay);
 }
 
 void DebugRegistrationCube::toggleDraw()
@@ -184,12 +236,12 @@ void DebugRegistrationCube::setCanDraw(bool canDraw)
 	if (_canDraw)
 	{
 		//Trace::out("DebugRegistrationCube: (%s) deregister Update\n", _name.c_str());
-		submitDrawRegistration();
+		_pDrawComponent->submitDrawRegistration();
 	}
 	else
 	{
 		//Trace::out("DebugRegistrationCube: (%s) register Update\n", _name.c_str());
-		submitDrawDeregistration();
+		_pDrawComponent->submitDrawDeregistration();
 	}
 }
 
@@ -198,7 +250,7 @@ void DebugRegistrationCube::alarm2()
 	float timeDelay = _resetPositionAlarmTime;
 	//Trace::out("DebugRegistrationCube: (%s) Alarm2 triggered, will trigger again in %f\n", _name.c_str(), timeDelay);
 	setPosition(_startPosition);
-	submitAlarmRegistration(timeDelay, AlarmID::ALARM_2);
+	_pAlarmComponent2->submitRegistration(timeDelay);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
@@ -237,12 +289,12 @@ void DebugRegistrationCube::setCanCollide(bool canCollide)
 	if (_canCollide)
 	{
 		Trace::out("DebugRegistrationCube: (%s) register collision\n", _name.c_str());
-		submitCollisionRegistration();
+		_pCollisionComponent->submitCollisionRegistration();
 	}
 	else
 	{
 		Trace::out("DebugRegistrationCube: (%s) deregister collision\n", _name.c_str());
-		submitCollisionDeregistration();
+		_pCollisionComponent->submitCollisionDeregistration();
 	}
 }
 

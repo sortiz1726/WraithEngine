@@ -1,24 +1,25 @@
-#ifndef _Scene
-#define _Scene
+#ifndef WRAITH_SCENE_H
+#define WRAITH_SCENE_H
 
 #include <string>
 
 #include "AzulCore.h"
 #include "CameraManager.h"
 #include "SceneRegistrationBroker.h"
-#include "UpdatableManager.h"
-#include "DrawableManager.h"
-#include "AlarmableManager.h"
+#include "UpdateManager.h"
+#include "DrawManager.h"
+#include "AlarmManager.h"
 #include "KeyboardEventManager.h"
 #include "CollisionManager.h"
 #include "TerrainManager.h"
+#include "TypeID.h"
 
 class SceneRegistrationCommand;
-class Updatable;
-class Drawable;
-class Alarmable;
-class Inputable;
-class Collidable;
+class UpdateComponent;
+class DrawComponent;
+class AlarmComponent;
+class InputComponent;
+class CollisionComponent;
 
 /**********************************************************************************************//**
  * <summary> A scene.
@@ -138,7 +139,9 @@ protected:
 	template<class UserClass1, class UserClass2>
 	void setCollisionPair()
 	{
-		_collisionManager.setCollisionPair<UserClass1, UserClass2>();
+		const WraithTypes::TypeID classTypeIDLeft = UserClass1::getClassTypeID<UserClass1>();
+		const WraithTypes::TypeID classTypeIDRight = UserClass2::getClassTypeID<UserClass2>();
+		_collisionManager.setCollisionPair<UserClass1, UserClass2>(classTypeIDLeft, classTypeIDRight);
 	}
 
 	/**********************************************************************************************//**
@@ -149,7 +152,8 @@ protected:
 	template<class UserClass>
 	void setCollisionSelf()
 	{
-		_collisionManager.setCollisionSelf<UserClass>();
+		const WraithTypes::TypeID classTypeID = UserClass::getClassTypeID<UserClass>();
+		_collisionManager.setCollisionSelf<UserClass>(classTypeID);
 	}
 
 	/**********************************************************************************************//**
@@ -184,7 +188,7 @@ private:
 	virtual void initialize() = 0;
 
 	/**********************************************************************************************//**
-	 * <summary> Calls on all managers (except DrawableManager)to perform their specified GameObject callbacks
+	 * <summary> Calls on all managers (except DrawManager)to perform their specified GameObject callbacks
 	 * 			 registered to this scene</summary>
 	 *
 	 * <remarks> This is called only by the SceneManager in SceneManager::Update()</remarks>
@@ -192,7 +196,7 @@ private:
 	void update();
 
 	/**********************************************************************************************//**
-	 * <summary> Calls on DrawableManager to call Drawable::draw() and Drawable::draw2D()
+	 * <summary> Calls on DrawManager to call DrawComponent::draw() and DrawComponent::draw2D()
 	 * 			 on registered entities.</summary>
 	 *
 	 * <remarks> This is called only by the SceneManager in SceneManager::Draw()</remarks>
@@ -217,20 +221,20 @@ private:
 	void submitCommand(SceneRegistrationCommand* pCommand);
 
 	// Entity Registration/Deregistration
-	void registerEntity(Updatable*);
-	void deregisterEntity(Updatable*);
+	void registerEntity(UpdateComponent*);
+	void deregisterEntity(UpdateComponent*);
 	
-	void registerEntity(Drawable*);
-	void deregisterEntity(Drawable*);
+	void registerEntity(DrawComponent*);
+	void deregisterEntity(DrawComponent*);
 
-	void register2DEntity(Drawable*);
-	void deregister2DEntity(Drawable*);
+	void register2DEntity(DrawComponent*);
+	void deregister2DEntity(DrawComponent*);
 
-	void registerEntity(Alarmable*, const float time, AlarmID);
-	void deregisterEntity(Alarmable*, AlarmID);
+	void registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay);
+	void deregisterEntity(AlarmComponent* pAlarmComponent);
 
-	void registerEntity(Inputable*, AZUL_KEY, InputEvent);
-	void deregisterEntity(Inputable*, AZUL_KEY, InputEvent);
+	void registerEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent);
+	void deregisterEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent);
 
 	void executeCommands();
 
@@ -239,15 +243,15 @@ private:
 private:
 	CameraManager _cameraManager;
 	SceneRegistrationBroker _sceneRegistrationBroker;
-	UpdatableManager _updatableManager;
-	DrawableManager _drawableManager;
-	AlarmableManager _alarmableManager;
+	UpdateManager _updateManager;
+	DrawManager _drawManager;
+	AlarmManager _alarmManager;
 	KeyboardEventManager _keyboardEventManager;
 	CollisionManager _collisionManager;
 	TerrainManager _terrainManager;
 };
 
-#endif // !_Scene
+#endif // !WRAITH_SCENE_H
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // Scene Comment Template

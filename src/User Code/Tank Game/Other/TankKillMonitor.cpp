@@ -8,6 +8,8 @@
 #include "SceneSwitcher.h"
 #include "Wraith.h"
 #include "GameController.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 #include <cstdlib>
 
@@ -25,9 +27,13 @@ TankKillMonitor::TankKillMonitor()
 
 	_recycleTankStategy.setTankKillMonitor(this);
 
-	submitUpdateRegistration();
-	submitDraw2DRegistration();
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
+	_pAlarmComponent->submitRegistration(3.0f);
 }
 
 TankKillMonitor::~TankKillMonitor()
@@ -42,10 +48,6 @@ TankKillMonitor::~TankKillMonitor()
 
 #pragma region GameObject Properties
 
-void TankKillMonitor::update()
-{
-}
-
 void TankKillMonitor::draw2D()
 {
 	if(_drawText) _pLeftToKillCounter->render();
@@ -57,7 +59,7 @@ void TankKillMonitor::alarm0()
 	{
 		spawnTanks();
 	}
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent->submitRegistration(3.0f);
 }
 
 #pragma endregion

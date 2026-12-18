@@ -1,13 +1,13 @@
 #include "UpdateDeregistrationCommand.h"
-#include "UpdatableAttorney.h"
+#include "UpdateComponentAttorney.h"
 
-UpdateDeregistrationCommand::UpdateDeregistrationCommand(Updatable* pUpdatable)
-	: _pUpdatable(pUpdatable)
+UpdateDeregistrationCommand::UpdateDeregistrationCommand(UpdateComponent* pUpdateComponent)
+	: _pUpdateComponent(pUpdateComponent)
 {
-	assert(_pUpdatable != nullptr);
+	assert(_pUpdateComponent != nullptr);
 }
 
 void UpdateDeregistrationCommand::execute()
 {
-	UpdatableAttorney::RegistrationAccess::DeregisterFromScene(_pUpdatable);
+	UpdateComponentAttorney::RegistrationAccess::DeregisterFromScene(_pUpdateComponent);
 }

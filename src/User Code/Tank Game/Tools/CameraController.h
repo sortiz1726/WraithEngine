@@ -27,12 +27,15 @@ public:
 	void deactivate();
 
 private:
-	virtual void update() override;
+	void update();
 	void updateCamera();
 	void updateCameraV2();
 
 private:
 	static Vect CameraUp;
+
+	UpdateComponent* _pUpdateComponent;
+
 	Camera* _pCamera;
 
 	float _moveSpeed;

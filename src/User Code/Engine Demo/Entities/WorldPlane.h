@@ -15,9 +15,11 @@ public:
 	~WorldPlane();
 
 	// Inherited via GameObject
-	virtual void draw() override;
+	void draw();
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_TextureFlat* _pGraphicsObject_Plane = nullptr;
 };
 

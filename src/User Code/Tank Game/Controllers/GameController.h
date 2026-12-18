@@ -30,15 +30,17 @@ public:
 	void switchToMissionFailed();
 
 private:
-	virtual void update() override;
-	virtual void draw2D() override;
-	virtual void alarm0() override;
+	void update();
+	void alarm0();
 
 	void goToNextScene();
 	void clearScenePointers();
 
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	AlarmComponent* _pAlarmComponent;
+
 	Tank* _pTarget;
 	Scene* _pCurrentScene;
 	SceneSwitcher* _pNextScene;

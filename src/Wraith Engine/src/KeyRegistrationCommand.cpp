@@ -1,15 +1,15 @@
 #include "KeyRegistrationCommand.h"
-#include "InputableAttorney.h"
+#include "InputComponentAttorney.h"
 
-KeyRegistrationCommand::KeyRegistrationCommand(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
-	: _pInputable(pInputable),
+KeyRegistrationCommand::KeyRegistrationCommand(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
+	: _pInputComponent(pInputComponent),
 	_key(key),
-	_eventType(eventType)
+	_inputEvent(inputEvent)
 {
-	assert(pInputable != nullptr);
+	assert(_pInputComponent != nullptr);
 }
 
 void KeyRegistrationCommand::execute()
 {
-	InputableAttorney::RegistrationAccess::RegisterKey(_pInputable, _key, _eventType);
+	InputComponentAttorney::RegistrationAccess::RegisterKey(_pInputComponent, _key, _inputEvent);
 }

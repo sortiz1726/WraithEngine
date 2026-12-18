@@ -99,12 +99,12 @@ public:
 	void collision(LeaflessTree*);
 	void collision(Marker*) {};
 	void collision(Wall*) {};
-	virtual void terrainCollision() override;
+	void terrainCollision();
 
 private:
-	virtual void update() override;
-	virtual void draw() override;
-	virtual void alarm1() override;
+	void update();
+	void draw();
+	void alarm1();
 
 	void updateTankWorldMatrix();
 	void updateTankCamera();
@@ -122,6 +122,11 @@ private:
 	static const float MAX_HEALTH;
 	static const float MAX_SPEED;
 	static const int MAX_BULLET_COUNT;
+
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
+	CollisionComponent* _pCollisionComponent;
 
 	TankController* _pController;
 	Tank* _pTarget;

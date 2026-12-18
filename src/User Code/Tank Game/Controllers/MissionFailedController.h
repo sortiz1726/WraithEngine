@@ -22,12 +22,15 @@ public:
 	void setLevelToChangeTo(Scene* pScene);
 
 private:
-	virtual void draw2D() override;
-	virtual void keyPressed(AZUL_KEY) override;
+	void draw2D();
+	void keyPressed(AZUL_KEY key);
 
 	void goToLevel();
 
 private:
+	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
+
 	Sprite* _pMissionFailedSprite;
 	std::vector<SpriteString*> _messages;
 	SceneSwitcher* _pSceneSwitcher;

@@ -1,14 +1,13 @@
 #include "AlarmDeregistrationCommand.h"
-#include "AlarmableAttorney.h"
+#include "AlarmComponentAttorney.h"
 
-AlarmDeregistrationCommand::AlarmDeregistrationCommand(Alarmable* pAlarmable, AlarmID alarmID)
-	: _pAlarmable(pAlarmable),
-	_alarmID(alarmID)
+AlarmDeregistrationCommand::AlarmDeregistrationCommand(AlarmComponent* pAlarmComponent)
+	: _pAlarmComponent(pAlarmComponent)
 {
-	assert(_pAlarmable != nullptr);
+	assert(_pAlarmComponent);
 }
 
 void AlarmDeregistrationCommand::execute()
 {
-	AlarmableAttorney::RegistrationAccess::DeregisterAlarm(_pAlarmable, _alarmID);
+	AlarmComponentAttorney::RegistrationAccess::DeregisterAlarm(_pAlarmComponent);
 }

@@ -9,6 +9,10 @@
 #include "SceneManager.h"
 #include "Scene.h"
 
+// include Component header files
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
+
 AlarmCar::AlarmCar()
 {
 	// Get Resources from Managers using user defined keys.
@@ -30,10 +34,19 @@ AlarmCar::AlarmCar()
 	_pCarGraphicsObject->SetWorld(world);
 
 	// Submit Registrations
-	submitDrawRegistration();
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
 
-	// set the alarm0 to trigger in 3 seconds
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent0 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent0->setCallback([this]() { alarm0(); });
+	_pAlarmComponent0->submitRegistration(3.0f);
+	
+	_pAlarmComponent1 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent1->setCallback([this]() { alarm1(); });
+
+	_pAlarmComponent2 = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent2->setCallback([this]() { alarm2(); });
 }
 
 AlarmCar::~AlarmCar()
@@ -58,7 +71,7 @@ void AlarmCar::alarm0()
 	_pCarGraphicsObject->SetWorld(translation);
 
 	// set alarm 1 to trigger in 1 second
-	submitAlarmRegistration(1.0f, AlarmID::ALARM_1);
+	_pAlarmComponent1->submitRegistration(1.0f);
 }
 
 void AlarmCar::alarm1()
@@ -69,7 +82,7 @@ void AlarmCar::alarm1()
 	_pCarGraphicsObject->SetWorld(translation);
 
 	// set alarm 2 to trigger in 2 second
-	submitAlarmRegistration(2.0f, AlarmID::ALARM_2);
+	_pAlarmComponent2->submitRegistration(2.0f);
 }
 
 void AlarmCar::alarm2()
@@ -80,5 +93,5 @@ void AlarmCar::alarm2()
 	_pCarGraphicsObject->SetWorld(translation);
 
 	// set alarm 0 to trigger in 3 second
-	submitAlarmRegistration(3.0f, AlarmID::ALARM_0);
+	_pAlarmComponent0->submitRegistration(3.0f);
 }

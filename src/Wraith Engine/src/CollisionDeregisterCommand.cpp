@@ -1,11 +1,14 @@
 #include "CollisionDeregisterCommand.h"
-#include "CollidableAttorney.h"
 
-CollisionDeregisterCommand::CollisionDeregisterCommand(Collidable* pCollidable)
-	: _pCollidable(pCollidable)
-{}
+#include "CollisionComponentAttorney.h"
+
+CollisionDeregisterCommand::CollisionDeregisterCommand(CollisionComponent* pCollisionComponent)
+	: _pCollisionComponent(pCollisionComponent)
+{
+	assert(_pCollisionComponent);
+}
 
 void CollisionDeregisterCommand::execute()
 {
-	CollidableAttorney::RegistrationAccess::DeregisterFromScene(_pCollidable);
+	CollisionComponentAttorney::RegistrationAccess::DeregisterFromScene(_pCollisionComponent);
 }

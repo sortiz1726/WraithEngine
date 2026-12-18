@@ -20,17 +20,17 @@ void Scene::update()
 
 	_keyboardEventManager.processKeyEvents();
 
-	_alarmableManager.processAlarms();
+	_alarmManager.processAlarms();
 
 	_collisionManager.processCollisions();
 
 	// Start next frame
-	_updatableManager.processEntities();
+	_updateManager.processEntities();
 }
 
 void Scene::draw()
 {
-	_drawableManager.processEntities();
+	_drawManager.processEntities();
 }
 
 
@@ -98,58 +98,58 @@ void Scene::submitCommand(SceneRegistrationCommand* pCommand)
 // Entity Registration/Deregistration
 //-----------------------------------------------------------------------------------------------------------------------------
 
-// ---> Updatable
-void Scene::registerEntity(Updatable* pUpdatable)
+// ---> UpdateComponent
+void Scene::registerEntity(UpdateComponent* pUpdateComponent)
 {
-	_updatableManager.registerEntity(pUpdatable);
+	_updateManager.registerEntity(pUpdateComponent);
 }
 
-void Scene::deregisterEntity(Updatable* pUpdatable)
+void Scene::deregisterEntity(UpdateComponent* pUpdateComponent)
 {
-	_updatableManager.deregisterEntity(pUpdatable);
+	_updateManager.deregisterEntity(pUpdateComponent);
 }
 
-// ---> Drawable
-void Scene::registerEntity(Drawable* pDrawable)
+// ---> DrawComponent
+void Scene::registerEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.registerEntity(pDrawable);
+	_drawManager.registerEntity(pDrawComponent);
 }
 
-void Scene::deregisterEntity(Drawable* pDrawable)
+void Scene::deregisterEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.deregisterEntity(pDrawable);
+	_drawManager.deregisterEntity(pDrawComponent);
 }
 
-void Scene::register2DEntity(Drawable* pDrawable)
+void Scene::register2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.register2DEntity(pDrawable);
+	_drawManager.register2DEntity(pDrawComponent);
 }
 
-void Scene::deregister2DEntity(Drawable* pDrawable)
+void Scene::deregister2DEntity(DrawComponent* pDrawComponent)
 {
-	_drawableManager.deregister2DEntity(pDrawable);
+	_drawManager.deregister2DEntity(pDrawComponent);
 }
 
-// ---> Alarmable
-void Scene::registerEntity(Alarmable* pAlarmable, const float timeDelay, AlarmID alarmID)
+// ---> AlarmComponent
+void Scene::registerEntity(AlarmComponent* pAlarmComponent, const float timeDelay)
 {
-	_alarmableManager.registerAlarmWithDelayTime(pAlarmable, timeDelay, alarmID);
+	_alarmManager.registerAlarmWithDelayTime(pAlarmComponent, timeDelay);
 }
 
-void Scene::deregisterEntity(Alarmable* pAlarmable, AlarmID alarmID)
+void Scene::deregisterEntity(AlarmComponent* pAlarmComponent)
 {
-	_alarmableManager.deregisterAlarm(pAlarmable, alarmID);
+	_alarmManager.deregisterAlarm(pAlarmComponent);
 }
 
-// ---> Inputable
-void Scene::registerEntity(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
+// ---> InputComponent
+void Scene::registerEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
-	_keyboardEventManager.registerEntityWithKeyAndKeyEvent(pInputable, key, eventType);
+	_keyboardEventManager.registerEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);
 }
 
-void Scene::deregisterEntity(Inputable* pInputable, AZUL_KEY key, InputEvent eventType)
+void Scene::deregisterEntity(InputComponent* pInputComponent, AZUL_KEY key, InputEvent inputEvent)
 {
-	_keyboardEventManager.deregisterEntityWithKeyAndKeyEvent(pInputable, key, eventType);
+	_keyboardEventManager.deregisterEntityWithKeyAndKeyEvent(pInputComponent, key, inputEvent);
 }
 
 void Scene::executeCommands()

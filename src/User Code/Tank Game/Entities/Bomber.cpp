@@ -9,6 +9,9 @@
 #include "Bullet.h"
 #include "vmath.h"
 #include "ScreenLog.h"
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
 
 Bullet* pSOMEBULLET = nullptr;
 
@@ -26,9 +29,17 @@ Bomber::Bomber()
 	Matrix world = Matrix(IDENTITY);
 	_pTargetGraphicsObject->SetWorld(world);
 
-	submitUpdateRegistration();
-	submitDrawRegistration();
-	submitAlarmRegistration(_timer, AlarmID::ALARM_0);
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
+	_pAlarmComponent->submitRegistration(_timer);
 }
 
 Bomber::~Bomber()
@@ -66,7 +77,7 @@ void Bomber::alarm0()
 {
 	aquirePosition(_pTarget->getTankPosition());
 	fire();
-	submitAlarmRegistration(_timer, AlarmID::ALARM_0);
+	_pAlarmComponent->submitRegistration(_timer);
 }
 
 void Bomber::aquirePosition(const Vect& position)

@@ -23,14 +23,18 @@ public:
 	void setGameControllerToNotify(GameController*);
 
 private:
-	virtual void update() override;
-	virtual void draw2D() override;
-	virtual void alarm0() override;
+	void update();
+	void draw2D();
+	void alarm0();
 
 	void updateTimer();
 	std::string secondsToTime(float seconds);
 
 private:
+	UpdateComponent* _pUpdateComponent;
+	DrawComponent* _pDrawComponent;
+	AlarmComponent* _pAlarmComponent;
+
 	SpriteString* _pTimerSprite;
 	SpriteString* _pMessage;
 	float _triggerTime;

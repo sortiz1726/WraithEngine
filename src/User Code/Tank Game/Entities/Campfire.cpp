@@ -1,8 +1,11 @@
 #include "Campfire.h"
+
+#include "DrawComponent.h"
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "vmath.h"
 
 const float Campfire::adjustedScale = 0.5f;
@@ -33,6 +36,9 @@ void Campfire::InitiailizeCampfireGraphicsObject()
 	//Texture* pChimmneyTexture = TextureManager::GetTexture("ChimneyTexture");
 
 	//_pCampfireGraphicsObject = new GraphicsObject_TextureLight(pCampfireModel, pCampfireShader, pBrickWallTexture, pRoofTexture, pCabinTexture, pChimmneyTexture, lightColor, lightPosition);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 Campfire::~Campfire()
@@ -54,7 +60,7 @@ void Campfire::initialize(const Vect& position, const Vect& rotation, const Vect
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pCampfireGraphicsObject->SetWorld(world);
 
-	submitDrawRegistration();
+	_pDrawComponent->submitDrawRegistration();
 }
 
 void Campfire::draw()

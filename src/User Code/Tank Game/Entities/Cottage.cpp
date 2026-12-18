@@ -1,8 +1,12 @@
 #include "Cottage.h"
+
+#include "DrawComponent.h"
+#include "CollisionComponent.h"
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "Visualizer.h"
 #include "Colors.h"
 #include "vmath.h"
@@ -29,7 +33,8 @@ void Cottage::InitiailizeCottageGraphicsObject()
 
 	_pCottageGraphicsObject = new GraphicsObject_TextureLight(pCottageModel, pCottageShader, pCottageTexture, lightColor, lightPosition);
 
-	setColliderModel(_pCottageGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pCottageGraphicsObject->getModel(), VolumeType::OBB);
 
 	//Texture* pBrickWallTexture = TextureManager::GetTexture("BrickWallTexture");
 	//Texture* pRoofTexture = TextureManager::GetTexture("RoofTexture");
@@ -37,6 +42,9 @@ void Cottage::InitiailizeCottageGraphicsObject()
 	//Texture* pChimmneyTexture = TextureManager::GetTexture("ChimneyTexture");
 
 	//_pCottageGraphicsObject = new GraphicsObject_TextureLight(pCottageModel, pCottageShader, pBrickWallTexture, pRoofTexture, pCabinTexture, pChimmneyTexture, lightColor, lightPosition);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
 }
 
 Cottage::~Cottage()
@@ -57,11 +65,11 @@ void Cottage::initialize(const Vect& position, const Vect& rotation, const Vect&
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pCottageGraphicsObject->SetWorld(world);
-	setCollidableGroup<Cottage>();
-	updateCollisionData(_pCottageGraphicsObject->getWorld());
+	_pCollisionComponent->setCollisionGroup<Cottage>();
+	_pCollisionComponent->updateCollisionData(_pCottageGraphicsObject->getWorld());
 
-	submitDrawRegistration();
-	submitCollisionRegistration();
+	_pDrawComponent->submitDrawRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma region GameObject Properties

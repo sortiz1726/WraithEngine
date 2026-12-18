@@ -3,10 +3,14 @@
 #include "ShaderManager.h"
 #include "TextureManager.h"
 #include "SceneManager.h"
+#include "Scene.h"
 #include "Visualizer.h"
 #include "Colors.h"
 #include "MathTools.h"
 #include "vmath.h"
+#include "DrawComponent.h"
+#include "InputComponent.h"
+#include "CollisionComponent.h"
 
 const float WindMill::adjustedScale = 0.7f;
 
@@ -18,7 +22,14 @@ WindMill::WindMill()
 	_renderLevel(0)
 {
 	InitiailizeWindMillGraphicsObject();
-	setColliderModel(_pWindMillGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pWindMillGraphicsObject->getModel(), VolumeHierarchyType::OCTREE, 5);
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
 }
 
 void WindMill::InitiailizeWindMillGraphicsObject()
@@ -51,11 +62,11 @@ void WindMill::initialize(const Vect& position, const Vect& rotation, const Vect
 	
 	Matrix world = getLocalScaleMatrix() * getLocalRotationMatrix() * getLocalPositionMatrix();
 	_pWindMillGraphicsObject->SetWorld(world);
-	setCollidableGroup<WindMill>();
-	updateCollisionData(_pWindMillGraphicsObject->getWorld());
+	_pCollisionComponent->setCollisionGroup<WindMill>();
+	_pCollisionComponent->updateCollisionData(_pWindMillGraphicsObject->getWorld());
 
-	submitDrawRegistration();
-	submitCollisionRegistration();
+	_pDrawComponent->submitDrawRegistration();
+	_pCollisionComponent->submitCollisionRegistration();
 
 	//submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
 	//submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
@@ -84,7 +95,7 @@ void WindMill::keyPressed(AZUL_KEY key)
 {
 	if (key == AZUL_KEY::KEY_1) _renderLevel -= 1;
 	if (key == AZUL_KEY::KEY_2) _renderLevel += 1;
-	_renderLevel = MathTools::Clamp(_renderLevel, 0, getCollisionVolume().getMaxDepth());
+	_renderLevel = MathTools::Clamp(_renderLevel, 0, _pCollisionComponent->getCollisionVolume().getMaxDepth());
 }
 
 void WindMill::collision(Tank*)

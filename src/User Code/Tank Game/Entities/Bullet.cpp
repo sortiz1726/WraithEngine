@@ -13,6 +13,13 @@
 #include "Visualizer.h"
 #include "Colors.h"
 
+#include "SceneManager.h"
+#include "Scene.h"
+
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "AlarmComponent.h"
+
 const float Bullet::MAX_LIFESPAN = 10.0f;
 const float Bullet::ADJUSTED_SCALE = 5.0f;
 
@@ -30,7 +37,17 @@ Bullet::Bullet()
 
 	_pBulletGraphicsObject = new GraphicsObject_TextureLight(pBulletModel, pBulletShader, pBulletTexture, lightColor, lightPosition);
 
-	setColliderModel(_pBulletGraphicsObject->getModel(), VolumeType::OBB);
+	_pCollisionComponent = AddNewComponent<CollisionComponent>();
+	_pCollisionComponent->setColliderModel(_pBulletGraphicsObject->getModel(), VolumeType::OBB);
+
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
 }
 
 Bullet::~Bullet()
@@ -60,7 +77,7 @@ void Bullet::updateBulletWorldMatrix()
 {
 	Matrix world = _localScale * _localRotation * Matrix(TRANS, _localPosition);
 	_pBulletGraphicsObject->SetWorld(world);
-	updateCollisionData(_pBulletGraphicsObject->getWorld());
+	_pCollisionComponent->updateCollisionData(_pBulletGraphicsObject->getWorld());
 }
 
 #pragma region GameObject Properties
@@ -193,15 +210,15 @@ void Bullet::terrainCollision()
 // Scene Entry and Exit
 void Bullet::sceneExit()
 {
-	submitUpdateDeregistration();
-	submitDrawDeregistration();
+	_pUpdateComponent->submitDeregistration();
+	_pDrawComponent->submitDrawDeregistration();
 
-	if (isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_0);
+		_pAlarmComponent->submitDeregistration();
 	}
 
-	submitCollisionDeregistration();
+	_pCollisionComponent->submitCollisionDeregistration();
 
 	_pTankOwner = nullptr;
 
@@ -210,12 +227,12 @@ void Bullet::sceneExit()
 
 void Bullet::sceneEntry()
 {
-	submitUpdateRegistration();
-	submitDrawRegistration();
-	submitAlarmRegistration(Bullet::MAX_LIFESPAN, AlarmID::ALARM_0);
+	_pUpdateComponent->submitRegistration();
+	_pDrawComponent->submitDrawRegistration();
+	_pAlarmComponent->submitRegistration(Bullet::MAX_LIFESPAN);
 
-	setCollidableGroup<Bullet>();
-	submitCollisionRegistration();
+	_pCollisionComponent->setCollisionGroup<Bullet>();
+	_pCollisionComponent->submitCollisionRegistration();
 }
 
 #pragma endregion

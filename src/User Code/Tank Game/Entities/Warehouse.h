@@ -43,11 +43,14 @@ public:
 	Matrix getLocalScaleMatrix() const;
 
 private:
-	virtual void draw() override;
+	void draw();
 	virtual void sceneExit() override;
 
 	void updateWorldMatrix();
 private:
+	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
+
 	float _health;
 
 	DestroyMonitor* _pDestroyMonitor;

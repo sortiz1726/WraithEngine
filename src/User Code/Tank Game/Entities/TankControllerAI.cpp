@@ -7,7 +7,19 @@
 #include <algorithm>
 #include <cmath>
 
+#include "UpdateComponent.h"
+#include "AlarmComponent.h"
+
 const TankControlType TankControllerAI::CONTROL_TYPE = TankControlType::AI_CONTROL;
+
+TankControllerAI::TankControllerAI()
+{
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+
+	_pAlarmComponent = AddNewComponent<AlarmComponent>();
+	_pAlarmComponent->setCallback([this]() { alarm0(); });
+}
 
 void TankControllerAI::initialize()
 {
@@ -70,14 +82,14 @@ void TankControllerAI::alarm0()
 
 void TankControllerAI::resetFireBulletAlarm()
 {
-	submitAlarmRegistration(_fireDelay, AlarmID::ALARM_0);
+	_pAlarmComponent->submitRegistration(_fireDelay);
 }
 
 void TankControllerAI::cancelFireBulletAlarm()
 {
-	if (isRegisteredForAlarm(AlarmID::ALARM_0))
+	if (_pAlarmComponent->isRegisteredForAlarm())
 	{
-		submitAlarmDeregistration(AlarmID::ALARM_0);
+		_pAlarmComponent->submitDeregistration();
 	}
 }
 
@@ -109,13 +121,13 @@ Vect TankControllerAI::computeAimPosition(const Vect& targetPosition, const Vect
 
 void TankControllerAI::sceneEntry()
 {
-	submitUpdateRegistration();
+	_pUpdateComponent->submitRegistration();
 	resetFireBulletAlarm();
 }
 
 void TankControllerAI::sceneExit()
 {
-	submitUpdateDeregistration();
+	_pUpdateComponent->submitDeregistration();
 	cancelFireBulletAlarm();
 
 	_pTank = nullptr;

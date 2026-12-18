@@ -39,12 +39,15 @@ public:
 	void setColorRed();
 
 private:
-	virtual void draw() override;
+	void draw();
 	
 	virtual void sceneEntry() override;
 	virtual void sceneExit() override;
 
 private:
+	DrawComponent* _pDrawComponent;
+	CollisionComponent* _pCollisionComponent;
+
 	DestinationMonitor* _pDestinationMonitor;
 
 	// internals

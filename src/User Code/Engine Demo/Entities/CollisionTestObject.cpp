@@ -1,17 +1,30 @@
 #include "CollisionTestObject.h"
-#include "CollisionVolumeOBB.h"
-#include "CollisionVolumeOctree.h"
+
+// include Resource Managers header files
 #include "ModelManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
+
+// include Scene header files
 #include "SceneManager.h"
-#include "Visualizer.h"
+#include "Scene.h"
+
+// include Collision header files
+#include "CollisionVolumeOBB.h"
+#include "CollisionVolumeOctree.h"
+
+// include Tool header files
 #include "Colors.h"
-#include "TimeManager.h"
 #include "MathTools.h"
+#include "TimeManager.h"
 #include "Triangle.h"
+#include "Visualizer.h"
 #include "vmath.h"
 
+// include Component header files
+#include "UpdateComponent.h"
+#include "DrawComponent.h"
+#include "InputComponent.h"
 
 // global variables just for testin, just used to testing
 CollisionVolumeOctree* pGlobalOctree;
@@ -37,10 +50,18 @@ CollisionTestObject::CollisionTestObject()
 
 	_pLeaflessTreeGraphicsObject = new GraphicsObject_TextureLight(pLeaflessTreeModel, pLeaflessTreeShader, pLeaflessTreeTexture, lightColor, lightPosition);
 	
-	submitUpdateRegistration();
-	submitDrawRegistration();
-	submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
-	submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
+	_pUpdateComponent = AddNewComponent<UpdateComponent>();
+	_pUpdateComponent->setCallback([this](){ update(); });
+	_pUpdateComponent->submitRegistration();
+
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback([this]() { draw(); });
+	_pDrawComponent->submitDrawRegistration();
+
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_1, InputEvent::KEY_PRESS);
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_2, InputEvent::KEY_PRESS);
 }
 
 CollisionTestObject::~CollisionTestObject()

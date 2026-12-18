@@ -14,10 +14,11 @@ public:
 	WorldAxes& operator=(WorldAxes&&) = default;
 	~WorldAxes();
 
-	// Inherited via GameObject Properites
-	virtual void draw() override;
+	void draw();
 
 private:
+	DrawComponent* _pDrawComponent;
+
 	GraphicsObject_ColorNoTexture* _pGraphicsObject_Axes;
 };
 

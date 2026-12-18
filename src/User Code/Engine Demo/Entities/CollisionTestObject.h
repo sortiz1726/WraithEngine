@@ -17,19 +17,23 @@ public:
 	~CollisionTestObject();
 
 private:
-	virtual void update() override;
-	virtual void draw() override;
-	virtual void keyPressed(AZUL_KEY) override;
+	void update();
+	void draw();
+	void keyPressed(AZUL_KEY key);
 
 	void checkKeyboardInput();
 
 	void drawTriangle(const Triangle&);
 
 private:
+	DrawComponent* _pDrawComponent;
+	InputComponent* _pInputComponent;
+
 	CollisionVolumeOBB* _pOBB;
 	GraphicsObject_TextureLight* _pLeaflessTreeGraphicsObject;
 	
 	Matrix _world;
+	UpdateComponent* _pUpdateComponent;
 };
 #endif // !_CollisionTestObject
 

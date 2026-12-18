@@ -1,4 +1,7 @@
 #include "MainMenuController.h"
+
+#include "DrawComponent.h"
+#include "InputComponent.h"
 #include "Sprite.h"
 #include "SpriteString.h"
 #include "SpriteFontManager.h"
@@ -54,9 +57,13 @@ MainMenuController::MainMenuController()
 	pSpriteString->set(pFont, "PRESS ENTER TO START", (Wraith::GetWindowWidth() / 2) - pSpriteString->getWidth() / 2, xPositionMessage);
 	_messages.push_back(pSpriteString);
 
+	_pDrawComponent = AddNewComponent<DrawComponent>();
+	_pDrawComponent->setCallback2D([this]() { draw2D(); });
+	_pDrawComponent->submitDraw2DRegistration();
 
-	submitDraw2DRegistration();
-	submitKeyRegistration(AZUL_KEY::KEY_ENTER, InputEvent::KEY_PRESS);
+	_pInputComponent = AddNewComponent<InputComponent>();
+	_pInputComponent->setkeyPressedCallback([this](AZUL_KEY key) { keyPressed(key); });
+	_pInputComponent->submitKeyRegistration(AZUL_KEY::KEY_ENTER, InputEvent::KEY_PRESS);
 }
 
 MainMenuController::~MainMenuController()
