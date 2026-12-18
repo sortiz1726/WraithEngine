@@ -4,7 +4,7 @@
 #include <functional>
 
 #include "GameComponent.h"
-#include "UpdatableManager.h"
+#include "UpdateManager.h"
 #include "RegistrationStates.h"
 
 class UpdateRegistrationCommand;
@@ -12,12 +12,12 @@ class UpdateDeregistrationCommand;
 
 /**********************************************************************************************//**
  * <summary> UpdateComponent control update callback and registration/deregistration. </summary>
- *	\ingroup UPDATABLE_INTERNALS
+ *	\ingroup UPDATE_INTERNALS
  * <remarks> </remarks>
  **************************************************************************************************/
 class UpdateComponent : public GameComponent
 {
-	friend class UpdatableAttorney;
+	friend class UpdateComponentAttorney;
 
 public:
 	using UpdateCallback = std::function<void()>;
@@ -63,19 +63,19 @@ public:
 
 private:
 	// Setter/Getters of Terminate Reference
-	void setDeleteReference(const UpdatableManager::StorageListReference& deleteReference) { _deleteReference = deleteReference; };
-	UpdatableManager::StorageListReference getDeleteReference() const { return _deleteReference; };
+	void setDeleteReference(const UpdateManager::StorageListReference& deleteReference) { _deleteReference = deleteReference; };
+	UpdateManager::StorageListReference getDeleteReference() const { return _deleteReference; };
 
 	/**********************************************************************************************//**
 	 * <summary> Registers to the current scene.</summary>
-	 * \ingroup UPDATABLE_INTERNALS
+	 * \ingroup UPDATE_INTERNALS
 	 * <remarks> DELAYED called with a command. NOT called by the user. </remarks>
 	 **************************************************************************************************/
 	void registerToScene();
 
 	/**********************************************************************************************//**
 	 * <summary> Deregisters from the current scene.</summary>
-	 * \ingroup UPDATABLE_INTERNALS
+	 * \ingroup UPDATE_INTERNALS
 	 * <remarks> DELAYED called with a command. NOT called by the user. </remarks>
 	 **************************************************************************************************/
 	void deregisterFromScene();
@@ -84,7 +84,7 @@ private:
 	 * <summary> Update callback for this object.</summary>
 	 * \ingroup UPDATE
 	 *
-	 * <remarks> To be implemented by user in object derived from GameObject (NOT directly derived from Updatable).
+	 * <remarks> To call user's callback for update as set via UpdateComponent::setCallback()
 	 * 			 Called ONLY by current active scene.
 	 * 			 </remarks>
 	 **************************************************************************************************/
@@ -93,7 +93,7 @@ private:
 private:
 	UpdateCallback _callback;
 
-	UpdatableManager::StorageListReference _deleteReference;
+	UpdateManager::StorageListReference _deleteReference;
 
 	UpdateRegistrationCommand* _pUpdateRegistrationCommand;
 	UpdateDeregistrationCommand* _pUpdateDeregistrationCommand;
@@ -104,10 +104,10 @@ private:
 #endif // !_UpdateComponent
 
 // For personal debugging
-#ifndef Updatable_DEBUG
-#define Updatable_DEBUG false
-#endif // !Updatable_DEBUG
+#ifndef UpdateComponent_DEBUG
+#define UpdateComponent_DEBUG false
+#endif // !UpdateComponent_DEBUG
 
 //-----------------------------------------------------------------------------------------------------------------------------
-//  UPDATABLE COMMENT TEMPLATE
+//  UPDATE COMPONENT COMMENT TEMPLATE
 //-----------------------------------------------------------------------------------------------------------------------------

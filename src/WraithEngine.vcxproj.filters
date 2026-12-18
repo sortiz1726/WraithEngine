@@ -430,15 +430,6 @@
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Collidable\Collision Volumes\Collision Volume Octree">
       <UniqueIdentifier>{28659b8c-962a-45b5-a265-72a10f8ef04c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable">
-      <UniqueIdentifier>{3aa7f196-e671-4e28-8338-fd11c2adf1e8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Attorney">
-      <UniqueIdentifier>{82d1bbd0-6d35-4ac4-9729-b73ce1cc0cd4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Commands">
-      <UniqueIdentifier>{a51afd57-4b9b-4aa9-ac73-64829ff4e0c2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Game Object\Includes">
       <UniqueIdentifier>{bd2377f7-d1bc-494e-bd70-b81bbcb45902}</UniqueIdentifier>
     </Filter>
@@ -489,6 +480,9 @@
     </Filter>
     <Filter Include="Application\Wraith Engine\Entities\Sprites\Sprite String\Private">
       <UniqueIdentifier>{96745bed-cd3c-4c77-ac28-d7de3859ccbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Wraith Engine\Entities\Game Component\Private\Commands">
+      <UniqueIdentifier>{a51afd57-4b9b-4aa9-ac73-64829ff4e0c2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -702,7 +696,7 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\AssetManagers\SpriteFontManager.h">
       <Filter>Application\Wraith Engine\Managers\Assets\Sprite Font Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Wraith Engine\src\UpdatableManager.h">
+    <ClInclude Include="Wraith Engine\src\UpdateManager.h">
       <Filter>Application\Wraith Engine\Managers\Game Object\Update</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\Drawable2DManager.h">
@@ -751,13 +745,10 @@
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Drawable\Attorney</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\UpdateDeregistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\UpdateRegistrationCommand.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Commands</Filter>
-    </ClInclude>
-    <ClInclude Include="Wraith Engine\src\UpdatableAttorney.h">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Attorney</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClInclude>
     <ClInclude Include="Wraith Engine\src\AlarmDeregistrationCommand.h">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands</Filter>
@@ -1293,6 +1284,9 @@
     <ClInclude Include="Wraith Engine\include\WraithEngine\Sprites\SpriteString.h">
       <Filter>Application\Wraith Engine\Entities\Sprites\Sprite String\Includes</Filter>
     </ClInclude>
+    <ClInclude Include="Wraith Engine\src\UpdateComponentAttorney.h">
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Attorney</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\dist\GLFW\lib\GLFW_Debug.lib">
@@ -1363,7 +1357,7 @@
     <ClCompile Include="Wraith Engine\src\TimeManager.cpp">
       <Filter>Application\Wraith Engine\Tools\Time Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Wraith Engine\src\UpdatableManager.cpp">
+    <ClCompile Include="Wraith Engine\src\UpdateManager.cpp">
       <Filter>Application\Wraith Engine\Managers\Game Object\Update</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\Visualizer.cpp">
@@ -1412,10 +1406,10 @@
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Drawable\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\UpdateDeregistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\UpdateRegistrationCommand.cpp">
-      <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Updatable\Commands</Filter>
+      <Filter>Application\Wraith Engine\Entities\Game Component\Private\Commands</Filter>
     </ClCompile>
     <ClCompile Include="Wraith Engine\src\AlarmDeregistrationCommand.cpp">
       <Filter>Application\Wraith Engine\Entities\Game Object\Private\Properties\Alarmable\Commands</Filter>

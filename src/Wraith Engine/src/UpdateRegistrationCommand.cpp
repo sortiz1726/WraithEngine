@@ -1,13 +1,13 @@
 #include "UpdateRegistrationCommand.h"
-#include "UpdatableAttorney.h"
+#include "UpdateComponentAttorney.h"
 
-UpdateRegistrationCommand::UpdateRegistrationCommand(UpdateComponent* pUpdatable)
-	: _pUpdatable(pUpdatable)
+UpdateRegistrationCommand::UpdateRegistrationCommand(UpdateComponent* pUpdateComponent)
+	: _pUpdateComponent(pUpdateComponent)
 {
-	assert(_pUpdatable != nullptr);
+	assert(_pUpdateComponent != nullptr);
 }
 
 void UpdateRegistrationCommand::execute()
 {
-	UpdatableAttorney::RegistrationAccess::RegisterToScene(_pUpdatable);
+	UpdateComponentAttorney::RegistrationAccess::RegisterToScene(_pUpdateComponent);
 }

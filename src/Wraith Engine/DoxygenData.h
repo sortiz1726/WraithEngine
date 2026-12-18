@@ -1509,7 +1509,7 @@ The main purpose of this object is to help user compose what they need for their
 
 */
 
-/** \defgroup UPDATABLE_INTERNALS Updatable Internals
+/** \defgroup UPDATE_INTERNALS Update Internals
 \ingroup GAMEOBJECT_INTERNALS
 \brief Resposible for registration and deregistration. As well having callback for update
 

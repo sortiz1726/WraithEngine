@@ -378,8 +378,8 @@
     <ClInclude Include="Wraith Engine\src\TRAIterator.h" />
     <ClInclude Include="Wraith Engine\src\TextureManagerAttorney.h" />
     <ClInclude Include="Wraith Engine\src\TimeManagerAttorney.h" />
-    <ClInclude Include="Wraith Engine\src\UpdatableAttorney.h" />
-    <ClInclude Include="Wraith Engine\src\UpdatableManager.h" />
+    <ClInclude Include="Wraith Engine\src\UpdateComponentAttorney.h" />
+    <ClInclude Include="Wraith Engine\src\UpdateManager.h" />
     <ClInclude Include="Wraith Engine\src\UpdateComponent.h" />
     <ClInclude Include="Wraith Engine\src\UpdateDeregistrationCommand.h" />
     <ClInclude Include="Wraith Engine\src\UpdateRegistrationCommand.h" />
@@ -578,7 +578,7 @@
     <ClCompile Include="Wraith Engine\src\TextureManager.cpp" />
     <ClCompile Include="Wraith Engine\src\TimeManager.cpp" />
     <ClCompile Include="Wraith Engine\src\Triangle.cpp" />
-    <ClCompile Include="Wraith Engine\src\UpdatableManager.cpp" />
+    <ClCompile Include="Wraith Engine\src\UpdateManager.cpp" />
     <ClCompile Include="Wraith Engine\src\UpdateComponent.cpp" />
     <ClCompile Include="Wraith Engine\src\UpdateDeregistrationCommand.cpp" />
     <ClCompile Include="Wraith Engine\src\UpdateRegistrationCommand.cpp" />

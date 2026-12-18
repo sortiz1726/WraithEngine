@@ -1,5 +1,5 @@
-#ifndef _UpdateDeregistrationCommand
-#define _UpdateDeregistrationCommand
+#ifndef WRAITH_UPDATE_DEREGISTRATION_COMMAND_H
+#define WRAITH_UPDATE_DEREGISTRATION_COMMAND_H
 
 #include "SceneRegistrationCommand.h"
 
@@ -7,8 +7,8 @@ class UpdateComponent;
 
 /**********************************************************************************************//**
  * <summary> A update deregistration command.</summary>
- * \ingroup UPDATABLE_INTERNALS
- * <remarks> Responsible for calling on Updatable::deregisterFromScene(). </remarks>
+ * \ingroup UPDATE_INTERNALS
+ * <remarks> Responsible for calling on UpdateComponent::deregisterFromScene(). </remarks>
  **************************************************************************************************/
 class UpdateDeregistrationCommand : public SceneRegistrationCommand
 {
@@ -23,27 +23,27 @@ public:
 
 
 	/**********************************************************************************************//**
-	* <summary> Constructor getting a pointer to a Updatable.</summary>
+	* <summary> Constructor getting a pointer to a UpdateComponent.</summary>
 	*
-	* <remarks> Initialzed ONLY by Updatable::Updatable(). </remarks>
+	* <remarks> Initialzed ONLY by UpdateComponent::UpdateComponent(). </remarks>
 	*
-	* <param name="pUpdatable"> an Updatable pointer.</param>
+	* <param name="pUpdateComponent"> an UpdateComponent pointer.</param>
 	**************************************************************************************************/
-	UpdateDeregistrationCommand(UpdateComponent* pUpdatable);
+	UpdateDeregistrationCommand(UpdateComponent* pUpdateComponent);
 
 	// Inherited via SceneRegistrationCommand
 	
 	/**********************************************************************************************//**
-	 * <summary> Calls on Updatable::registerFromScene() to its current Updatable pointer.</summary>
+	 * <summary> Calls on UpdateComponent::registerFromScene() to its current UpdateComponent pointer.</summary>
 	 *
 	 * <remarks> Called ONLY by SceneRegistrationBroker::executeCommands(). </remarks>
 	 **************************************************************************************************/
 	virtual void execute() override;
 
 private:
-	UpdateComponent* _pUpdatable;
+	UpdateComponent* _pUpdateComponent;
 };
-#endif // !_UpdateDeregistrationCommand
+#endif // !WRAITH_UPDATE_DEREGISTRATION_COMMAND_H
 
 //-----------------------------------------------------------------------------------------------------------------------------
 // UpdateDeregistrationCommand Comment Template

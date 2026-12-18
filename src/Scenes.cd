@@ -29,58 +29,51 @@
       <Method Name="submitCommand" Hidden="true" />
       <Method Name="update" Hidden="true" />
     </Members>
-    <AssociationLine Name="_alarmableManager" Type="AlarmableManager" FixedFromPoint="true" FixedToPoint="true">
+    <AssociationLine Name="_sceneRegistrationBroker" Type="SceneRegistrationBroker" FixedFromPoint="true">
       <Path>
-        <Point X="6.75" Y="3.5" />
-        <Point X="12.875" Y="3.5" />
-        <Point X="12.875" Y="4.25" />
-      </Path>
-    </AssociationLine>
-    <AssociationLine Name="_collisionManager" Type="CollisionManager" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="6.75" Y="3.5" />
-        <Point X="18.75" Y="3.5" />
-        <Point X="18.75" Y="4.25" />
+        <Point X="6.75" Y="1.235" />
+        <Point X="8.75" Y="1.235" />
       </Path>
     </AssociationLine>
     <AssociationLine Name="_drawableManager" Type="DrawableManager" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="6.75" Y="3.5" />
-        <Point X="10.625" Y="3.5" />
+        <Point X="6.75" Y="3.354" />
+        <Point X="10.625" Y="3.354" />
         <Point X="10.625" Y="4.25" />
+      </Path>
+    </AssociationLine>
+    <AssociationLine Name="_alarmableManager" Type="AlarmableManager" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="6.75" Y="3.354" />
+        <Point X="12.875" Y="3.354" />
+        <Point X="12.875" Y="4.25" />
       </Path>
     </AssociationLine>
     <AssociationLine Name="_keyboardEventManager" Type="KeyboardEventManager" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="6.75" Y="3.5" />
-        <Point X="15.625" Y="3.5" />
+        <Point X="6.75" Y="3.354" />
+        <Point X="15.625" Y="3.354" />
         <Point X="15.625" Y="4.25" />
       </Path>
     </AssociationLine>
-    <AssociationLine Name="_sceneRegistrationBroker" Type="SceneRegistrationBroker" FixedFromPoint="true">
+    <AssociationLine Name="_collisionManager" Type="CollisionManager" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="6.75" Y="1.25" />
-        <Point X="8.75" Y="1.25" />
-      </Path>
-    </AssociationLine>
-    <AssociationLine Name="_updatableManager" Type="UpdatableManager" FixedFromPoint="true" FixedToPoint="true">
-      <Path>
-        <Point X="6.75" Y="3.5" />
-        <Point X="8.562" Y="3.5" />
-        <Point X="8.562" Y="4.25" />
+        <Point X="6.75" Y="3.354" />
+        <Point X="18.75" Y="3.354" />
+        <Point X="18.75" Y="4.25" />
       </Path>
     </AssociationLine>
     <TypeIdentifier>
-      <HashCode>SCBABAAAAAAIQA8AoAMAUKAAyAIABADAAAQgAgDEgAI=</HashCode>
+      <HashCode>SCBABAAAAAAIAA8AoAMAUKAAyAIABADAAAQgAgDEgAo=</HashCode>
       <FileName>Wraith Engine\include\WraithEngine\Scenes\Scene.h</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Field Name="_alarmableManager" />
-      <Field Name="_collisionManager" />
-      <Field Name="_drawableManager" />
-      <Field Name="_keyboardEventManager" />
       <Field Name="_sceneRegistrationBroker" />
-      <Field Name="_updatableManager" />
+      <Field Name="_drawableManager" />
+      <Field Name="_alarmableManager" />
+      <Field Name="_keyboardEventManager" />
+      <Field Name="_collisionManager" />
+      <Field Name="_updateManager" />
     </ShowAsAssociation>
   </Class>
   <Class Name="SceneRegistrationBroker">
@@ -174,11 +167,6 @@
           <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\AlarmableManager\AlarmableManager.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
-      <Typedef Name="AlarmableManager::AlarmEvent" Collapsed="true">
-        <TypeIdentifier>
-          <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\AlarmableManager\AlarmableManager.h</NewMemberFileName>
-        </TypeIdentifier>
-      </Typedef>
       <Typedef Name="AlarmableManager::TimeLine" Collapsed="true">
         <TypeIdentifier>
           <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\AlarmableManager\AlarmableManager.h</NewMemberFileName>
@@ -203,8 +191,6 @@
       <Method Name="CollisionManager" Hidden="true" />
       <Method Name="deinitializeCollisionGroups" Hidden="true" />
       <Method Name="deinitializeCollisionTestCommands" Hidden="true" />
-      <Method Name="getCollidableGroup" Hidden="true" />
-      <Method Name="getCollisionTypeID" Hidden="true" />
       <Field Name="ID_UNDEFINED" Hidden="true" />
       <Method Name="isValidIndex" Hidden="true" />
       <Field Name="MAX_GROUP_SIZE" Hidden="true" />
@@ -231,7 +217,7 @@
       </Typedef>
     </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AABEBCgAAgAAQAAAAACAKAAAAAAAAgCAAAEwAgCAAAE=</HashCode>
+      <HashCode>AAAABCgAAgAAQAAAAACAKAAAAAAAAgCAAAEgAgCgEAE=</HashCode>
       <FileName>Wraith Engine\src\CollisionManager.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -291,28 +277,28 @@
       <FileName>Wraith Engine\src\KeyboardEventManager.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="UpdatableManager">
-    <Position X="7.75" Y="4.25" Width="1.75" />
+  <Class Name="UpdateManager">
+    <Position X="7.5" Y="4.25" Width="2" />
     <Members>
-      <Method Name="~UpdatableManager" Hidden="true" />
+      <Method Name="~UpdateManager" Hidden="true" />
       <Method Name="operator=" Hidden="true" />
-      <Method Name="UpdatableManager" Hidden="true" />
+      <Method Name="UpdateManager" Hidden="true" />
     </Members>
     <NestedTypes>
-      <Typedef Name="UpdatableManager::StorageList" Collapsed="true">
+      <Typedef Name="UpdateManager::StorageList" Collapsed="true">
         <TypeIdentifier>
           <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\UpdatableManager\UpdatableManager.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
-      <Typedef Name="UpdatableManager::StorageListReference" Collapsed="true">
+      <Typedef Name="UpdateManager::StorageListReference" Collapsed="true">
         <TypeIdentifier>
           <NewMemberFileName>Wraith Engine\Managers\Gameplay Managers\UpdatableManager\UpdatableManager.h</NewMemberFileName>
         </TypeIdentifier>
       </Typedef>
     </NestedTypes>
     <TypeIdentifier>
-      <HashCode>CAAAAAAAAAAKAAAAAAAAEACAAgAAAAAAAAAgAAAAAAA=</HashCode>
-      <FileName>Wraith Engine\src\UpdatableManager.h</FileName>
+      <HashCode>CAAAAAAABAAKAAAAAAAAAACAAAAAAAAQAAAgAAAAAAA=</HashCode>
+      <FileName>Wraith Engine\src\UpdateManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Font Name="Segoe UI" Size="9" />

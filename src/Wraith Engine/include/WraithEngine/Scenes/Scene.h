@@ -6,7 +6,7 @@
 #include "AzulCore.h"
 #include "CameraManager.h"
 #include "SceneRegistrationBroker.h"
-#include "UpdatableManager.h"
+#include "UpdateManager.h"
 #include "DrawableManager.h"
 #include "AlarmableManager.h"
 #include "KeyboardEventManager.h"
@@ -243,7 +243,7 @@ private:
 private:
 	CameraManager _cameraManager;
 	SceneRegistrationBroker _sceneRegistrationBroker;
-	UpdatableManager _updatableManager;
+	UpdateManager _updateManager;
 	DrawableManager _drawableManager;
 	AlarmableManager _alarmableManager;
 	KeyboardEventManager _keyboardEventManager;

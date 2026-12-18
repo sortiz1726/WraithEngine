@@ -13,7 +13,7 @@ UpdateComponent::UpdateComponent()
 
 UpdateComponent::~UpdateComponent()
 {
-	//Updatable::DebugPrint("Destructor Called");
+	//UpdateComponent::DebugPrint("Destructor Called");
 	delete _pUpdateRegistrationCommand;
 	delete _pUpdateDeregistrationCommand;
 }
@@ -60,20 +60,20 @@ void UpdateComponent::update()
 	}
 }
 
-//constexpr std::string = "Updatable_DEBUG: ";
+//constexpr std::string = "UpdateComponent_DEBUG: ";
 //
-//void Updatable::DebugPrint(const std::string& message)
+//void UpdateComponent::DebugPrint(const std::string& message)
 //{
 //	(void(message));
-//#if Updatable_DEBUG
+//#if UpdateComponent_DEBUG
 //	if (message.size() == 0)
 //	{
 //		Trace::out("\n");
 //	}
 //	else
 //	{
-//		std::string finalMessage = Updatable::DEBUG_TITLE_MESSAGE + message + std::string("\n");
+//		std::string finalMessage = UpdateComponent::DEBUG_TITLE_MESSAGE + message + std::string("\n");
 //		Trace::out("%s", finalMessage.c_str());
 //	}
-//#endif // !Updatable_DEBUG
+//#endif // !UpdateComponent_DEBUG
 //}

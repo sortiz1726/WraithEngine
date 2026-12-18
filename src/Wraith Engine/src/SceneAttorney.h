@@ -46,13 +46,13 @@ public:
 
 		static void SubmitCommand(Scene* pScene, SceneRegistrationCommand* pCommand) { pScene->submitCommand(pCommand); }
 
-		static void RegisterEntity(Scene* pScene, UpdateComponent* pUpdatable) { pScene->registerEntity(pUpdatable); }
+		static void RegisterEntity(Scene* pScene, UpdateComponent* pUpdateComponent) { pScene->registerEntity(pUpdateComponent); }
 		static void RegisterEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->registerEntity(pDrawComponent); }
 		static void Register2DEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->register2DEntity(pDrawComponent); }
 		static void RegisterEntity(Scene* pScene, AlarmComponent* pAlarmComponent, float timeDelay) { pScene->registerEntity(pAlarmComponent, timeDelay); }
 		static void RegisterEntity(Scene* pScene, InputComponent* pInputComponent, AZUL_KEY key, InputEvent eventType) { pScene->registerEntity(pInputComponent, key, eventType); }
 
-		static void DeregisterEntity(Scene* pScene, UpdateComponent* pUpdatable) { pScene->deregisterEntity(pUpdatable); }
+		static void DeregisterEntity(Scene* pScene, UpdateComponent* pUpdateComponent) { pScene->deregisterEntity(pUpdateComponent); }
 		static void DeregisterEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->deregisterEntity(pDrawComponent); }
 		static void Deregister2DEntity(Scene* pScene, DrawComponent* pDrawComponent) { pScene->deregister2DEntity(pDrawComponent); }
 		static void DeregisterEntity(Scene* pScene, AlarmComponent* pAlarmComponent) { pScene->deregisterEntity(pAlarmComponent); }

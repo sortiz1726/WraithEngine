@@ -25,7 +25,7 @@ void Scene::update()
 	_collisionManager.processCollisions();
 
 	// Start next frame
-	_updatableManager.processEntities();
+	_updateManager.processEntities();
 }
 
 void Scene::draw()
@@ -98,15 +98,15 @@ void Scene::submitCommand(SceneRegistrationCommand* pCommand)
 // Entity Registration/Deregistration
 //-----------------------------------------------------------------------------------------------------------------------------
 
-// ---> Updatable
-void Scene::registerEntity(UpdateComponent* pUpdatable)
+// ---> UpdateComponent
+void Scene::registerEntity(UpdateComponent* pUpdateComponent)
 {
-	_updatableManager.registerEntity(pUpdatable);
+	_updateManager.registerEntity(pUpdateComponent);
 }
 
-void Scene::deregisterEntity(UpdateComponent* pUpdatable)
+void Scene::deregisterEntity(UpdateComponent* pUpdateComponent)
 {
-	_updatableManager.deregisterEntity(pUpdatable);
+	_updateManager.deregisterEntity(pUpdateComponent);
 }
 
 // ---> Drawable
